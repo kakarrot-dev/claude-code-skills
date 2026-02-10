@@ -764,3 +764,60 @@ Medium close-up shot of an Asian woman in her 30s, framed with rule of thirds, e
 ```
 
 ---
+
+## Testing Recommendations
+
+**Test each platform:**
+- Kling: Test with 1 image and 2 images (first/last frame)
+- Seedance: Test camera movement descriptions
+- Veo: Test with audio requirements
+- Sora: Test single image Storyboard mode
+
+**Test each scene type:**
+- 人物场景: Portrait with facial expressions
+- 风景场景: Landscape with atmospheric effects
+- 产品场景: Product rotation/reveal
+- 动物场景: Pet with natural behaviors
+
+**Test iteration:**
+- Request motion adjustment
+- Request lighting change
+- Request camera angle modification
+- Verify only requested parts change
+
+## Integration with Other Skills
+
+**Complements:**
+- `@image-prompt-generator` - For still image generation (not video)
+- Can use image-prompt-generator output images as video-prompt-generator input
+
+**Workflow:**
+```
+User → image-prompt-generator → Generate reference image
+     → video-prompt-generator → Animate the image
+```
+
+## Success Metrics
+
+**Skill succeeds when:**
+- ✅ Platform info is current (fetched at runtime)
+- ✅ Scene type correctly identified (人物/风景/产品/动物)
+- ✅ Prompt uses professional cinematography terminology
+- ✅ Output is bilingual (Chinese + English)
+- ✅ Structured sections + complete paragraph both provided
+- ✅ Platform-specific format correctly applied
+- ✅ User can iterate until satisfied
+- ✅ Generated video (when user creates it) matches prompt intent
+
+**Quality indicators:**
+- Uses specific equipment names (85mm f/1.8, not "telephoto lens")
+- Includes physics details (SSS, Fresnel, motion blur)
+- Describes motion with timing (2s transition, 0.3s eye lead)
+- References cinematography (Rembrandt lighting, dolly-in, rule of thirds)
+- Specifies technical params (24fps, 4K, 4500K color temp)
+
+---
+
+**Version:** 1.0
+**Last Updated:** 2026-02-10
+**Status:** Implementation Complete
