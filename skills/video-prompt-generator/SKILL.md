@@ -646,3 +646,121 @@ Medium close-up shot of an Asian woman in her 30s, framed with rule of thirds, e
 - Reference frame rate (24fps natural blur)
 
 ---
+
+## Edge Cases & Error Handling
+
+### Platform Update Failures
+
+**If WebSearch fails to fetch platform info:**
+
+```
+⚠️ 无法获取最新平台信息，使用基准知识（可能不是最新）
+
+继续使用以下基准信息：
+• Kling AI 3.0 - 支持首尾帧，15秒，4K
+• Seedance 2.0 - 支持首尾帧，强镜头语言
+• Veo 3.1 - 支持首尾帧，720p/1080p
+• Sora 2 - Storyboard模式，4/8/12秒
+```
+
+**Proceed with baseline** from Platform Capabilities Reference table
+
+### Image Analysis Failures
+
+**If Read tool cannot access image:**
+
+```
+❌ 无法读取图片：{error_message}
+
+请检查：
+• 路径是否正确
+• 文件是否存在
+• 是否有读取权限
+• URL 是否可访问
+
+请重新提供图片地址：
+```
+
+**If image is very low quality/unclear:**
+
+```
+⚠️ 图片质量较低，可能影响分析准确性
+
+检测到的问题：{resolution/blur/noise}
+
+建议：
+• 提供更高分辨率图片以获得最佳效果
+• 继续使用当前图片（提示词可能不够精确）
+
+是否继续？
+```
+
+### Ambiguous Scene Type
+
+**If scene contains multiple types (混合场景):**
+
+```
+🔍 检测到混合场景：{detected_elements}
+
+主要元素：
+• 人物：{percentage}%
+• 风景：{percentage}%
+• 产品：{percentage}%
+
+将应用混合策略，平衡各元素描述权重。
+主要聚焦：{primary_element}
+```
+
+**Strategy:** Identify primary subject, apply that scene strategy, incorporate other elements as secondary
+
+### User Provides Invalid Input
+
+**If platform selection not 1-4:**
+
+```
+❌ 无效选择，请输入 1-4 之间的数字
+
+请重新选择目标平台：
+```
+
+**If creative direction unclear:**
+
+```
+我理解你希望：{paraphrased_intent}
+
+是否正确？如果不对，请更详细说明你期望的：
+• 情绪/氛围
+• 动作风格
+• 镜头感觉
+```
+
+### Iteration Adjustment Unclear
+
+**If user says "adjust" but doesn't specify what:**
+
+```
+请告诉我具体需要调整什么方面：
+
+• 动作（速度、幅度、节奏）
+• 光影（色温、光质、氛围）
+• 镜头（角度、运动方式、焦距）
+• 细节（增加什么、删除什么）
+
+或直接描述期望的改变：
+```
+
+### Platform Limitations
+
+**If user requests unsupported feature:**
+
+```
+⚠️ {Platform} 当前不支持：{requested_feature}
+
+替代方案：
+• {Alternative_1}
+• {Alternative_2}
+
+是否采用替代方案？
+```
+
+---
