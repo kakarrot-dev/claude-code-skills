@@ -498,3 +498,93 @@ An Asian woman in her early 30s, with delicate skin texture showing subtle pores
 - Music mood: score style, rhythm matching
 
 ---
+
+## Platform-Specific Prompt Structures
+
+### Kling AI (可灵)
+
+**Core Formula:** 主体 + 运动 + 场景
+
+**Characteristics:**
+- Supports multi-subject multi-motion, list sequentially
+- Image-to-video: scene exists, focus on subject + motion
+- Not sensitive to numbers, avoid specific quantities
+- Difficult with complex physics (bouncing balls)
+
+**Structure:**
+```
+[Detailed subject] + [Motion description] + [Scene environment (simplified for image-to-video)]
+```
+
+**Example:**
+```
+一位年轻女性，穿着白色连衣裙，长发随风飘动，缓慢转身微笑，柔和的自然光照射，温暖的午后氛围。镜头缓慢推进，85mm镜头，浅景深。
+```
+
+### Seedance (字节)
+
+**Core Structure:** Subject + Motion, Background + Motion, Camera + Motion
+
+**Characteristics:**
+- Strong camera language: pan, aerial, zoom, track, follow, handheld
+- Detailed character: appearance, clothing, posture
+- Multi-shot transitions: "Cut to" / "Camera switching"
+- No negative prompts support
+
+**Structure:**
+```
+[Subject + Motion] + [Background + Motion] + [Camera + Motion]
+```
+
+**Example:**
+```
+一位30岁亚洲女性，穿着米色毛衣，缓慢转头面向镜头，微笑浮现。背景是柔和的室内窗光，光线温暖。相机缓慢dolly-in推进，85mm镜头，浅景深，斯坦尼康级别稳定运动。
+```
+
+### Google Veo 3.1
+
+**Core Elements:** Subject + Cinematography + Audio
+
+**Characteristics:**
+- Understands professional cinematography and film production terms
+- Supports detailed Cinematography (camera movement, composition, lens/focus)
+- Supports synchronized audio generation
+- 720p/1080p output
+
+**Structure:**
+```
+Subject: [detailed description]
+Cinematography: [camera movement + composition + lens specs + lighting]
+Audio: [SFX + ambient + music mood] (optional)
+```
+
+**Example:**
+```
+Subject: An Asian woman in her 30s, wearing a beige cashmere sweater, slowly turning her head towards camera with a gentle smile emerging.
+
+Cinematography: 85mm medium telephoto lens, f/1.8 aperture, shallow depth of field with creamy bokeh. Slow dolly-in camera movement, Steadicam-smooth. Soft natural window light from 45-degree left, warm color temperature 4500K, Rembrandt lighting style.
+
+Audio: Subtle ambient room tone, soft fabric rustle, gentle breathing.
+```
+
+### OpenAI Sora 2
+
+**Core Method:** Describe like storyboard shots
+
+**Characteristics:**
+- Recommend storyboard description: framing + DOF + motion beats + lighting/palette
+- Shorter clips more reliable, suggest stitching 4-8s segments
+- Supports Storyboard mode, frame-by-frame construction
+- 4/8/12s duration options
+
+**Structure:**
+```
+[Camera framing] + [DOF control] + [Motion beats] + [Lighting and palette]
+```
+
+**Example:**
+```
+Medium close-up shot of an Asian woman in her 30s, framed with rule of thirds, eyes on upper third line. Shallow depth of field, f/1.8, background softly blurred. She slowly turns her head from profile to frontal view over 2 seconds, smile gradually forming. Soft window light from left at 4500K, warm golden hour palette, natural skin tones. 24fps cinematic motion blur.
+```
+
+---
