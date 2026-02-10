@@ -1,0 +1,4 @@
+{
+  "name": "image-prompt-generator",
+  "description": "Use when generating image prompts for AI models like Gemini Image, especially when dealing with reference images requiring subject consistency, photorealistic quality, or avoiding AI-generated aesthetics"
+}
