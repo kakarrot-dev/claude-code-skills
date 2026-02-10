@@ -387,3 +387,114 @@ An Asian woman in her early 30s, with delicate skin texture showing subtle pores
 ```
 
 ---
+
+## Cinema-Grade Analysis Framework
+
+### Layer 1: Visual Elements
+
+**人物 Character:**
+- Face: bone structure, skin texture (pores, fine lines, sheen), micro-expressions (eyes, mouth corners)
+- Body: physique, postural tension, muscle state, breathing movement
+- Clothing: material physics (weight, drape, wrinkles), wear details
+- Hair: strand texture, light transmission, dynamic response (wind, inertia)
+
+**环境 Environment:**
+- Spatial structure: depth, perspective, architectural details
+- Materials: metal reflections, wood grain, fabric weave, glass transmission, water ripples
+- Atmospheric: fog particles, volumetric light, suspended dust, heat distortion
+- Time/weather: light angle, color temperature, seasonal traits
+
+**产品 Product:**
+- Material quality: metallic sheen, fabric texture, transparency, reflections
+- Detail close-ups: product features, brand elements, craftsmanship
+- Light effects: highlights, reflections, shadows, contours
+
+**动物 Animal:**
+- Fur/feather texture: fluffiness, sheen, detail
+- Natural motion: gait, running, jumping, behavioral patterns
+- Expression: eyes, ears, tail, body language
+
+### Layer 2: Cinematography
+
+**Focal Length:**
+- Wide (16-35mm): exaggerated perspective, environmental narrative
+- Standard (35-50mm): natural view, human eye perspective
+- Portrait (50-85mm): close-up, emotional capture
+- Telephoto (85-200mm+): compressed space, subject isolation
+
+**Aperture & DOF:**
+- f/1.4-2.8: shallow DOF, subject isolation, creamy bokeh
+- f/4-5.6: moderate DOF, subject + environment
+- f/8-16: deep DOF, landscape narrative
+
+**Frame Rate:**
+- 24fps: cinema standard, natural motion blur
+- 48-60fps: smooth motion, sports/action
+- 120fps+: slow-motion, time expansion, detail magnification
+
+**Camera Movement:**
+- Dolly/Zoom: emotional intensification, focus shift
+- Pan/Tilt: spatial reveal, relationship establishment
+- Tracking: character accompaniment, dynamic narrative
+- Crane/Jib: perspective change, grandeur
+- Handheld: documentary feel, tension
+- Steadicam: smooth long-take, immersive follow
+- Aerial/Drone: god's eye view, spatial majesty
+
+### Layer 3: Lighting Aesthetics
+
+**Lighting Setup:**
+- Key Light: primary illumination, defines shape and texture
+- Fill Light: shadow fill, contrast control
+- Rim/Back Light: subject separation, edge definition
+- Ambient: atmosphere, tonal unity
+
+**Light Quality:**
+- Hard light: strong shadows, high contrast, dramatic
+- Soft light: gentle transitions, low contrast, natural
+- Directionality: top/side/bottom light emotional cues
+
+**Color Science:**
+- Color temperature: warm (sunset, indoor) vs cool (dawn, hospital)
+- Color mood: orange-teal contrast, monochrome
+- LUT/Grading: film emulation, LOG color space, DaVinci style
+- Film stock: Kodak Portra, Fuji Velvia, Cinestill
+
+### Layer 4: Physical Realism
+
+**Motion Physics:**
+- Inertia & weight: acceleration, deceleration, momentum preservation
+- Gravity response: falling, parabola, landing cushion
+- Collision feedback: contact deformation, bounce, energy transfer
+
+**Micro Realism:**
+- Motion blur: direction, speed visualization
+- Focus breathing: DOF micro-adjustment during focus change
+- Lens distortion: wide barrel, tele pincushion
+- Chromatic aberration & diffraction: optical physics
+
+**Material Interaction:**
+- SSS (Subsurface Scattering): skin, candles, marble semi-transparency
+- Fresnel reflection: edge reflection enhancement (water, glass, leather)
+- AO (Ambient Occlusion): crevice darkness, contact shadows
+- GI (Global Illumination): indirect light bounce, color bleeding
+
+### Layer 5: Narrative & Emotion
+
+**Emotional Design:**
+- Camera height: eye-level (equality), low-angle (noble), high-angle (smallness)
+- Motion speed: slow push (tension), fast whip (chaos)
+- Focus control: rack focus shifts attention, defocus expresses confusion
+- Negative space: compositional void, loneliness
+
+**Time Control:**
+- Slow motion: detail magnification, emotional extension, dramatic climax
+- Fast motion: time compression, passage sense, montage
+- Freeze frame: time freeze, key moment
+
+**Sound Design (Veo/Seedance 2.0):**
+- Ambient layers: distant (city noise), mid (voices), close (breathing)
+- Sync SFX: footsteps, fabric rustle, wind, water
+- Music mood: score style, rhythm matching
+
+---
