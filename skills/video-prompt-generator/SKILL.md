@@ -588,3 +588,61 @@ Medium close-up shot of an Asian woman in her 30s, framed with rule of thirds, e
 ```
 
 ---
+
+## Best Practices
+
+### Always Do
+
+✅ **Fetch platform updates at start** - Ensures prompts match latest capabilities
+✅ **Analyze images with vision** - Don't guess, use Read tool to see actual content
+✅ **Identify scene type first** - Apply appropriate strategy (人物/风景/产品/动物)
+✅ **Ask creative direction** - User intent shapes the prompt
+✅ **Use professional terminology** - Specific lens/camera/lighting terms
+✅ **Provide bilingual output** - Chinese + English for all sections
+✅ **Include complete prompt** - Structured sections + ready-to-paste paragraph
+✅ **Support iteration** - Allow refinement until satisfied
+
+### Never Do
+
+❌ **Skip platform capability check** - Outdated info = wrong prompts
+❌ **Assume scene type** - Always analyze image to determine
+❌ **Use vague equipment terms** - "professional camera" → specify "85mm f/1.8"
+❌ **Omit physics/realism** - SSS, Fresnel, motion blur make it cinema-grade
+❌ **Ignore platform differences** - Each has unique prompt structure
+❌ **Generate without creative input** - Must understand user's intended mood/style
+❌ **Provide only English or only Chinese** - Must be bilingual
+
+## Common Mistakes (Anti-Patterns)
+
+| Mistake | What Happens | Solution |
+|---------|--------------|----------|
+| Skipping WebSearch | Uses outdated platform info | Always search at startup |
+| Not identifying scene | Generic prompt, not optimized | Classify: 人物/风景/产品/动物 |
+| Vague cinematography | Lacks professional quality | Use specific: "85mm f/1.8 dolly-in" |
+| Missing physics details | Output looks artificial | Add SSS, Fresnel, motion blur, AO |
+| Single language only | User can't use on both platforms | Always bilingual CN+EN |
+| No iterative support | Can't refine if not perfect | Allow adjustment requests |
+| Wrong platform structure | Platform rejects or misinterprets | Follow platform-specific format |
+
+## Critical Success Factors
+
+**For Photorealistic Output:**
+- Specify real camera equipment (Leica M10, 85mm f/1.4)
+- Include film stock references (Kodak Portra 400)
+- Describe micro-details (pores, fabric weave, individual hair strands)
+- Add physical realism (SSS, Fresnel, AO, motion blur)
+- Use specific lighting ratios and color temps (4500K, Rembrandt style)
+
+**For Facial/Subject Consistency:**
+- Explicitly state "preserve facial features exactly" for first/last frame
+- Describe bone structure, not just "pretty face"
+- Include micro-expressions and natural imperfections
+- Specify motion inertia (eyes lead, head follows, hair lags)
+
+**For Natural Motion:**
+- Describe acceleration curves (slow start, accelerate, decelerate)
+- Include secondary motion (breathing, hair, fabric)
+- Specify timing (0.3s eye lead, 0.2s hair lag)
+- Reference frame rate (24fps natural blur)
+
+---
