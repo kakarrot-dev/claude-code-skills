@@ -245,3 +245,145 @@ Audio: [sound effects + ambient + music] (optional)
 **Loop** until user says "满意"
 
 ---
+
+## Output Format
+
+### Structured Bilingual Template
+
+```markdown
+# 🎬 Video Prompt - {Platform Name}
+
+## 📋 基本信息 | Basic Info
+- **平台 Platform**: {Platform + Version}
+- **场景类型 Scene Type**: {人物/风景/产品/动物/混合}
+- **图片模式 Image Mode**: {单图/首尾帧}
+- **创意方向 Creative Direction**: {mood, motion, style, narrative}
+
+---
+
+## 📸 主体描述 | Subject Description
+
+### 中文
+{Detailed subject description in Chinese: visual features, textures, details, emotional state, narrative role}
+
+### English
+{Detailed subject description in English}
+
+---
+
+## 🎬 动作设计 | Motion & Dynamics
+
+### 中文
+{Motion description in Chinese: primary motion (speed curve, inertia, weight), secondary motion (breathing, micro-expressions), timing control (fps, slow-motion)}
+
+### English
+{Motion description in English}
+
+---
+
+## 🎥 镜头语言 | Cinematography
+
+### 中文
+{Cinematography in Chinese: lens specs (focal length, aperture, DOF), camera movement (trajectory, speed), composition (rule of thirds, visual balance), narrative function}
+
+### English
+{Cinematography in English}
+
+---
+
+## 💡 光影设计 | Lighting & Atmosphere
+
+### 中文
+{Lighting in Chinese: lighting setup (key/fill/rim), light quality (hard/soft, direction), color science (color temp, grading style, LUT references), atmospheric effects}
+
+### English
+{Lighting in English}
+
+---
+
+## 🎨 真实感增强 | Realism Enhancement
+
+### 中文
+{Realism in Chinese: physical accuracy (motion physics, material interaction), micro details (SSS, Fresnel, AO, GI), optical properties (motion blur, distortion, chromatic aberration), natural elements}
+
+### English
+{Realism in English}
+
+---
+
+## 🎵 声音设计 | Sound Design
+*(Only for Veo/Seedance 2.0)*
+
+### 中文
+{Sound in Chinese: ambient layers, sync sound effects, music mood}
+
+### English
+{Sound in English}
+
+---
+
+## ⚙️ 技术参数建议 | Technical Parameters
+
+- **时长 Duration**: {suggested duration}
+- **分辨率 Resolution**: {suggested resolution}
+- **宽高比 Aspect Ratio**: {suggested ratio}
+- **帧率 Frame Rate**: {suggested fps}
+- **平台优化 Platform Optimization**: {platform-specific tips}
+
+---
+
+## 📝 完整提示词 | Complete Prompt
+
+### 中文版
+{Natural flowing paragraph combining all sections above in Chinese, ready to paste into platform}
+
+### English Version
+{Natural flowing paragraph combining all sections above in English, ready to paste into platform}
+
+---
+
+## 🔄 调整建议 | Adjustment Options
+
+如需优化，可以：
+- ✨ 加强/减弱某个动作 Strengthen/weaken motion
+- 🎨 改变光影氛围或色调 Change lighting/color mood
+- 📹 调整镜头运动方式 Adjust camera movement
+- ⏱️ 修改动作速度或时长 Modify motion speed/duration
+- 💫 增加/删除某些细节 Add/remove details
+
+请告诉我需要调整的方向！
+```
+
+### Example: Character Scene
+
+**Example output for reference** (人物场景示例):
+
+```markdown
+# 🎬 Video Prompt - Kling AI 3.0
+
+## 📋 基本信息
+- 平台：Kling AI 3.0
+- 场景类型：人物场景
+- 图片模式：首尾帧（2张）
+- 创意方向：温馨、缓慢优雅、电影感、叙事性
+
+## 📸 主体描述 | Subject Description
+
+### 中文
+一位30岁左右的亚洲女性，细腻的皮肤质感可见微弱的毛孔和自然光泽，深棕色眼眸中透出温柔的情感，目光注视镜头外的某处，嘴角微扬带着若有若无的微笑。齐肩黑色直发，发丝纹理清晰，边缘有自然的光线穿透效果。穿着米色羊绒毛衣，材质柔软蓬松，有轻微的编织纹理和自然褶皱，展现真实的面料重量感。
+
+### English
+An Asian woman in her early 30s, with delicate skin texture showing subtle pores and natural luminosity. Deep brown eyes convey gentle emotion, gazing beyond the camera with a barely-there smile at the corners of her mouth. Shoulder-length straight black hair with visible strand texture and natural light transmission at the edges. Wearing a beige cashmere sweater with soft, fluffy texture, visible knit patterns and natural wrinkles that convey authentic fabric weight.
+
+## 🎬 动作设计 | Motion & Dynamics
+
+### 中文
+【首帧→尾帧过渡】主动作：头部缓慢从45度侧面转向正面（2秒），遵循自然的颈部转动惯性，先慢后快再减速。次要动作：眼神提前0.3秒先行，随后头部跟随；发丝因惯性滞后0.2秒飘动，展现真实的物理重量感。微表情：微笑逐渐加深，眼角产生自然的细纹，眼神从思考状态过渡到专注凝视。呼吸节奏：胸腔轻微起伏（24fps节奏），肩膀有微妙的上下律动。
+
+### English
+【First→Last Frame】Primary: Head slowly turns from 45° profile to frontal (2s), natural neck rotation inertia - slow start, accelerate, decelerate. Secondary: Eyes lead 0.3s ahead, hair lags 0.2s due to inertia showing real physical weight. Micro-expressions: Smile deepens gradually, natural crow's feet at eye corners, gaze transitions from contemplative to focused. Breathing: Subtle chest rise/fall (24fps), delicate shoulder movement.
+
+[... continue with other sections ...]
+```
+
+---
