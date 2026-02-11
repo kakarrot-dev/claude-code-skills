@@ -14,12 +14,13 @@
 - 生成适合 Gemini Image 的双语提示词
 
 **2. pm** (`/pm`)
-- AI 产品经理 Skill 团队
-- 包含 4 个协作子 skills：
-  - `pm:brainstorming-and-audit` - 需求分析与功能审查
-  - `pm:solution-designer` - 方案设计师
-  - `pm:documentation-manager` - 文档管理器
-  - `pm:prototype-developer` - 原型开发器
+- AI 产品经理 Skill 团队（v3.0）
+- 模块化架构 + 智能记忆系统
+- 包含 4 个角色：
+  - 产品经理 - 主入口，协调者
+  - `pm:architect` - 需求架构师
+  - `pm:designer` - 产品设计师
+  - `pm:developer` - 原型工程师
 
 ## 目录结构
 

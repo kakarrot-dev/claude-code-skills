@@ -1,6 +1,5 @@
 {
   "name": "pm",
-  "version": "2.0.0",
-  "description": "产品 AI 团队 - 从需求分析到原型代码一条龙",
-  "triggers": ["/pm", "产品经理", "产品AI团队"]
+  "version": "3.0.0",
+  "description": "产品 AI 团队 - 模块化协作 + 智能记忆"
 }
