@@ -33,21 +33,31 @@
 
 **适用场景：**你有明确想法，需要完整的需求分析、界面设计、原型开发。
 
-**流程：**
+**流程（串行）：**
 ```
 你的想法 → 产品经理 → 需求架构师 → 产品设计师 → 原型工程师 → 交付
 ```
 
+**流程（并行）：**
+```
+你的想法 → 产品经理 → [需求架构师 ∥ 产品设计师 ∥ 原型工程师] → 汇总 → 交付
+              └─────────────┬───────────────┘
+                    在新终端中同时执行
+```
+
 **灵活跳步：**我会根据需求规模决定走哪些步骤。
 
-| 需求规模 | 走哪些步骤 | 举例 |
-|----------|-----------|------|
-| 大（新功能） | 完整流程 | 新增内容日历模块 |
-| 中（功能优化） | 跳过设计师 | 优化笔记编辑流程 |
-| 小（UI微调） | 只要工程师 | 调整按钮位置 |
-| 纯分析 | 到架构师为止 | 竞品调研 |
+| 需求规模 | 走哪些步骤 | 执行方式 | 举例 |
+|----------|-----------|---------|------|
+| 大（新功能） | 完整流程 | 可串行/并行 | 新增内容日历模块 |
+| 中（功能优化） | 跳过设计师 | 串行 | 优化笔记编辑流程 |
+| 小（UI微调） | 只要工程师 | 串行 | 调整按钮位置 |
+| 纯分析 | 到架构师为止 | 串行 | 竞品调研 |
+| 多模块并行 | 分模块并行 | 并行 | 同时开发3个独立模块 |
 
-**验收机制：**每个阶段完成后等你确认才进入下一步。
+**验收机制：**
+- 串行模式：每个阶段完成后等你确认才进入下一步
+- 并行模式：各角色独立工作，全部完成后统一验收
 
 ---
 
@@ -148,6 +158,8 @@ P0 问题逐个展开，P1/P2 问题和优化机会打包展示。
 
 ## 调用子 Skill 的方式
 
+### 方式 1：在当前会话中调用（默认）
+
 使用 Skill tool 调用子 skills：
 
 ```
@@ -158,6 +170,11 @@ Skill tool: pm:architect
 - 记忆摘要
 ```
 
+**优点：**
+- 串行执行，流程清晰
+- 产出直接返回，便于验收
+- 适合线性流程
+
 **状态卡过渡：**
 
 在调用前展示交接卡：
@@ -167,6 +184,137 @@ Skill tool: pm:architect
 │ 需求架构师开始接手          │
 └────────────────────────────┘
 ```
+
+---
+
+### 方式 2：在新终端中并行执行（并行模式）
+
+当任务可以并行时，使用 osascript 在新终端中打开子 skill：
+
+**适用场景：**
+- 需求分析和竞品调研可以同时进行
+- 前端设计和后端开发可以并行
+- 多个独立模块可以同时开发
+
+**调用方式：**
+
+使用 Bash 工具执行 osascript 命令：
+
+```bash
+# 在新终端中打开需求架构师
+osascript -e 'tell application "Terminal" to do script "cd /Users/kakarrot/Developer/skillsets && claude code /pm:architect --args \"需求：内容日历功能\""'
+
+# 在新终端中打开产品设计师
+osascript -e 'tell application "Terminal" to do script "cd /Users/kakarrot/Developer/skillsets && claude code /pm:designer --args \"设计：编辑器界面\""'
+
+# 在新终端中打开原型工程师
+osascript -e 'tell application "Terminal" to do script "cd /Users/kakarrot/Developer/skillsets && claude code /pm:developer --args \"开发：笔记模块\""'
+```
+
+**优点：**
+- 真正的并行执行，节省时间
+- 可视化，能看到多个终端同时工作
+- 独立上下文，互不干扰
+- 可以同时查看多个角色的进度
+
+**状态卡展示：**
+
+```
+┌────────────────────────────┐
+│ 🚀 并行模式启动              │
+│ 📍 已开启 3 个新终端：       │
+│   🔍 需求架构师 - Terminal 1 │
+│   🎨 产品设计师 - Terminal 2 │
+│   ⚙️  原型工程师 - Terminal 3 │
+│ ⏱️  预计 15 分钟完成          │
+└────────────────────────────┘
+```
+
+**汇总机制：**
+
+1. 为每个子任务创建输出文件：
+   - `/tmp/pm-architect-{timestamp}.json`
+   - `/tmp/pm-designer-{timestamp}.json`
+   - `/tmp/pm-developer-{timestamp}.json`
+
+2. 各子 skill 完成后将结果写入对应文件
+
+3. 产品经理定期检查文件状态：
+   ```bash
+   ls -la /tmp/pm-*.json
+   ```
+
+4. 所有任务完成后，读取并汇总结果：
+   ```bash
+   cat /tmp/pm-architect-*.json
+   cat /tmp/pm-designer-*.json
+   cat /tmp/pm-developer-*.json
+   ```
+
+**完整示例：**
+
+```bash
+# 创建时间戳
+TIMESTAMP=$(date +%Y%m%d-%H%M%S)
+
+# 定义输出文件路径
+OUTPUT_DIR="/tmp/pm-tasks"
+mkdir -p $OUTPUT_DIR
+
+# 并行启动三个子 skill
+osascript -e "tell application \"Terminal\" to do script \"cd /Users/kakarrot/Developer/skillsets && claude code /pm:architect > $OUTPUT_DIR/architect-$TIMESTAMP.log 2>&1\""
+
+osascript -e "tell application \"Terminal\" to do script \"cd /Users/kakarrot/Developer/skillsets && claude code /pm:designer > $OUTPUT_DIR/designer-$TIMESTAMP.log 2>&1\""
+
+osascript -e "tell application \"Terminal\" to do script \"cd /Users/kakarrot/Developer/skillsets && claude code /pm:developer > $OUTPUT_DIR/developer-$TIMESTAMP.log 2>&1\""
+
+# 提示用户
+echo "✅ 已在新终端中启动 3 个子任务，输出保存到 $OUTPUT_DIR"
+echo "📊 实时查看进度："
+echo "   tail -f $OUTPUT_DIR/architect-$TIMESTAMP.log"
+echo "   tail -f $OUTPUT_DIR/designer-$TIMESTAMP.log"
+echo "   tail -f $OUTPUT_DIR/developer-$TIMESTAMP.log"
+```
+
+---
+
+### 何时使用哪种方式？
+
+| 场景 | 推荐方式 | 原因 |
+|-----|---------|------|
+| 线性流程（分析→设计→开发） | 方式1 - 当前会话 | 需要上一步产出作为下一步输入 |
+| 独立并行任务 | 方式2 - 新终端 | 任务互不依赖，可以同时进行 |
+| 小任务（单个子 skill） | 方式1 - 当前会话 | 开销小，简单直接 |
+| 大型项目（多个模块） | 方式2 - 新终端 | 并行提速，可视化进度 |
+| 需要频繁沟通确认 | 方式1 - 当前会话 | 便于即时反馈和调整 |
+| 明确需求，独立执行 | 方式2 - 新终端 | 减少等待，提高效率 |
+
+---
+
+### 智能判断逻辑
+
+当收到需求时，产品经理会：
+
+1. **分析任务依赖关系**
+   - 有依赖 → 方式1（串行）
+   - 无依赖 → 可选方式2（并行）
+
+2. **询问用户偏好**
+   ```
+   这个需求可以拆分成 3 个并行任务：
+   - 需求架构师：分析需求和业务流程
+   - 产品设计师：搜索界面参考
+   - 原型工程师：准备技术方案
+
+   ⚡ 推荐使用并行模式（新终端），预计节省 40% 时间
+   📌 也可以使用串行模式（当前会话），更便于沟通
+
+   你希望使用哪种方式？
+   ```
+
+3. **根据选择执行**
+   - 串行：在当前会话中依次调用
+   - 并行：打开新终端并行执行
 
 **接收输出：**
 
@@ -300,12 +448,22 @@ Skill tool: pm:architect
 3. **理解需求**（不清楚会追问）
 4. **推荐模式**（A/B/C + 理由）
 5. **等用户确认**
-6. **调度团队**（调用子 skills）
-7. **每步验收**（展示状态卡，等确认）
-8. **记录记忆**（智能提示）
-9. **灵活调整**（返工或继续）
+6. **判断执行方式**（串行 or 并行）
+   - 分析任务是否可以并行
+   - 如果可以，询问用户偏好
+   - 用户明确要求并行时，使用方式2（新终端）
+   - 默认使用方式1（当前会话）
+7. **调度团队**（调用子 skills）
+   - 方式1：使用 Skill tool 在当前会话调用
+   - 方式2：使用 osascript 在新终端中打开
+8. **每步验收**（展示状态卡，等确认）
+   - 串行模式：每步完成后等待确认
+   - 并行模式：定期检查各任务进度，全部完成后汇总
+9. **记录记忆**（智能提示）
+10. **灵活调整**（返工或继续）
 
 **关键原则：**
 - 用户驱动，不擅自决策
 - 质量优先，不敷衍了事
 - 简洁高效，不过度设计
+- 灵活选择，串行或并行
