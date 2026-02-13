@@ -1,26 +1,86 @@
 ---
 name: video-knowledge-extractor
-description: This skill should be used when the user wants to "analyze a video", "extract knowledge from video", "convert video to markdown", "transcribe video content", or needs to build a knowledge base from local video files.
+description: 分析本地视频内容，提炼总结成完整准确的知识库文章。支持自动转录、智能分类、繁简转换，生成符合 Obsidian 格式的结构化文档。
 ---
 
 # Video Knowledge Extractor
 
-## Overview
+## 概述
 
 自动分析本地视频内容，提炼总结成完整、准确的知识库文章供 AI 学习和人类阅读。
 
 **核心原则：** 完整、准确、无误、不删减、不添油加醋
 
-## When to Use
+## 使用场景
 
-- 分析本地视频文件（mp4, mov, avi等）
-- 将视频内容转为结构化知识文档
-- 建立视频知识库
-- 自动转录和提炼视频知识点
+使用此技能当用户：
+- 想要"分析视频"
+- 需要"提取视频知识"
+- 要求"视频转文档"
+- 想"转录视频内容"
+- 需要从本地视频构建知识库
 
-## Quick Start
+## 功能特性
 
-在 Claude Code 中调用：
+### 核心功能
+
+✅ **全自动化流程**
+- 一键完成：转录 → 分析 → 生成 → 分类 → 索引
+- 无需人工干预（除内容分析需提供 Claude 响应）
+
+✅ **智能处理**
+- 自动语言检测（中文/英文）
+- 繁简体自动转换（繁体→简体）
+- 智能视频类型识别（教程/知识分享/产品演示）
+- AI 自动分类归档
+
+✅ **质量保证**
+- 严格基于转录内容，不添加不删减
+- 完整的 8 模块知识结构
+- 自动去重（标题冲突处理）
+
+✅ **Obsidian 优化**
+- YAML frontmatter 元数据
+- 标签自动生成
+- 知识库索引自动维护
+- 支持图谱关联
+
+### 输出结构
+
+生成的知识文档包含 8 大模块：
+
+1. **内容摘要** - 2-3 句话概括主要内容
+2. **核心知识点** - 提炼关键要点列表
+3. **详细笔记** - 完整内容展开，按逻辑组织
+4. **操作步骤** - 教程类视频的具体步骤（可选）
+5. **关键概念解释** - 重要概念的定义和说明
+6. **可操作建议** - 实践指导和建议
+7. **适用场景** - 使用场景描述
+8. **原始转录** - 完整转录文本
+
+### 元数据
+
+YAML frontmatter 包含：
+```yaml
+---
+title: 分类 · 核心主题
+type: 视频笔记
+created: YYYY-MM-DD
+video_type: 教程类/知识分享/产品演示
+duration: X分X秒
+language: zh/en
+topic: 主题分类
+difficulty: 入门/进阶/高级
+tags:
+  - 标签1
+  - 标签2
+source: 视频文件名
+---
+```
+
+## 使用方法
+
+### 方式 1：通过 Claude Code
 
 ```
 用户：请分析这个视频 /path/to/video.mp4
@@ -28,76 +88,193 @@ description: This skill should be used when the user wants to "analyze a video",
 Claude 会自动：
 1. 提取音频并转录
 2. 识别视频类型
-3. 深度分析内容
-4. 生成完整文档
-5. 自动分类保存
-6. 更新索引
+3. 生成分析提示
+4. 等待您提供分析（粘贴 JSON 或从文件读取）
+5. 生成格式化文档
+6. 自动分类保存到 OneDrive
+7. 更新知识库索引
 ```
 
-或直接使用 Python 脚本：
+### 方式 2：直接使用脚本
 
 ```bash
 cd ~/Developer/skillsets/skills/video-knowledge-extractor/
+
+# 基础用法
 python3 scripts/analyze_video.py "/path/to/video.mp4"
+
+# 指定作者
+python3 scripts/analyze_video.py "/path/to/video.mp4" --author "作者名"
+
+# 使用更大的 Whisper 模型（更准确）
+python3 scripts/analyze_video.py "/path/to/video.mp4" --model medium
+
+# 强制指定语言
+python3 scripts/analyze_video.py "/path/to/video.mp4" --language zh
 ```
 
-## Features
+### 内容分析步骤
 
-- **全自动化** - 一键完成转录、分析、生成、分类
-- **智能识别** - 自动识别视频类型（教程/知识分享/产品演示）
-- **完整准确** - 严格基于转录内容，不添加不删减
-- **双重优化** - 既适合 AI 检索，也方便人类阅读
-- **多语言支持** - 中文直接分析，英文精准翻译
-- **自动分类** - AI 自动归档到 OneDrive 知识库
+当脚本提示需要分析时，有两种方式：
 
-## Output Structure
+**选项 1：直接粘贴**
+```
+脚本会暂停并提示您粘贴 Claude 的 JSON 响应
+您复制分析结果，粘贴后按回车
+```
 
-生成的知识文档包含8大模块：
+**选项 2：文件交互**
+```
+1. 脚本生成分析提示保存到：
+   ~/.cache/video-knowledge-extractor/analysis_prompt.txt
 
-- 内容摘要
-- 核心知识点
-- 详细笔记
-- 实操步骤（教程类）
-- 关键概念解释
-- 可操作建议
-- 元数据标签
-- 原始转录文本
+2. 使用 Claude 分析该提示，生成 JSON 结果
 
-## Configuration
+3. 保存 JSON 到：
+   ~/.cache/video-knowledge-extractor/analysis_result.json
+
+4. 脚本自动读取并继续处理
+```
+
+## 配置
 
 编辑 `config.yaml` 自定义：
-- Whisper 模型选择（base/small/medium）
-- 主题分类关键词
-- 文档生成选项
-- 存储路径
 
-## Workflow
+### 知识库路径
 
-1. 用户提供视频路径
-2. 自动提取音频并转录（Whisper）
-3. Claude Code 深度分析内容
-4. 生成完整结构化文档
-5. 自动分类保存到 OneDrive
-6. 更新知识库索引
+```yaml
+knowledge_base:
+  root_path: "/Users/你的用户名/Library/CloudStorage/OneDrive-个人/知识库"
+```
 
-## Examples
+### Whisper 模型
 
-参考 `examples/` 目录获取配置和输出示例。
+```yaml
+whisper:
+  model: "base"  # tiny/base/small/medium/large
+  # 更大的模型 = 更准确，但更慢
+```
 
-## Troubleshooting
+### 主题分类
 
-常见问题：
+```yaml
+knowledge_base:
+  categories:
+    AI绘画:
+      keywords: [...]
+    提示词工程:
+      keywords: [...]
+    # 添加自定义分类
+```
 
-**视频无音频**
-- 错误：视频不包含音频轨道
-- 解决：提供包含音频的视频文件
+### 临时文件
 
-**转录质量低**
-- 问题：噪音大、口音重
-- 解决：在 config.yaml 中使用更大的 Whisper 模型（small 或 medium）
+```yaml
+file:
+  temp_dir: "~/.cache/video-knowledge-extractor"
+  keep_temp_files: false  # 是否保留临时文件
+```
 
-**OneDrive 路径错误**
-- 问题：找不到知识库路径
-- 解决：在 config.yaml 中修改 knowledge_base.root_path
+## 工作流程
 
-详见设计文档：`docs/plans/2026-02-13-video-knowledge-extractor-design.md`
+```
+视频文件
+  ↓
+[Step 1] 提取音频 (ffmpeg)
+  ↓
+[Step 2] 语音转录 (Whisper) + 繁简转换
+  ↓
+[Step 3] 类型检测（教程/知识/演示）
+  ↓
+[Step 4] 内容分析（Claude 深度分析）
+  ↓
+[Step 5] 文档生成（8 模块 Markdown）
+  ↓
+[Step 6] 保存 + 索引更新
+  ↓
+OneDrive 知识库
+```
+
+## 示例
+
+### 输入
+
+视频：`AI提示词创作技巧.mp4` (64秒)
+
+### 输出
+
+**文档**：`video-ac5d61-提示词创作三法.md`
+
+**标题**：`AI绘画 · 提示词创作三法`
+
+**分类**：AI绘画
+
+**标签**：AI绘画, 提示词, Prompt, 五模块结构, 具体化, 专业词汇...
+
+**索引更新**：自动添加到 `index.md` 的 "AI绘画" 分类下
+
+## 常见问题
+
+### Q: 视频没有音频怎么办？
+
+A: 脚本会报错提示。请确保视频包含音频轨道。
+
+### Q: 转录质量不好？
+
+A: 使用更大的 Whisper 模型：
+```bash
+python3 scripts/analyze_video.py video.mp4 --model medium
+```
+
+### Q: 如何修改知识库路径？
+
+A: 编辑 `config.yaml` 中的 `knowledge_base.root_path`
+
+### Q: 英文视频会翻译成中文吗？
+
+A: 会。Claude 分析时会将内容翻译为简体中文。
+
+### Q: 如何处理相同标题的视频？
+
+A: 自动添加日期后缀，如 `标题 (2026-02-13)`，避免冲突。
+
+### Q: 可以批量处理吗？
+
+A: 可以用脚本循环：
+```bash
+for video in /path/to/videos/*.mp4; do
+  python3 scripts/analyze_video.py "$video"
+done
+```
+
+## 技术栈
+
+- **音频提取**：ffmpeg
+- **语音转录**：OpenAI Whisper
+- **繁简转换**：OpenCC
+- **内容分析**：Claude (Sonnet 4.5)
+- **文档格式**：Obsidian-compatible Markdown
+- **配置管理**：PyYAML
+
+## 依赖安装
+
+```bash
+# 安装 Python 依赖
+pip install -r requirements.txt
+
+# 安装 ffmpeg（macOS）
+brew install ffmpeg
+
+# 安装 ffmpeg（Ubuntu/Debian）
+sudo apt-get install ffmpeg
+```
+
+## 开发
+
+详见设计文档：
+- `docs/plans/2026-02-13-video-knowledge-extractor-design.md`
+- `docs/plans/2026-02-13-video-knowledge-extractor.md`
+
+## 许可
+
+MIT License
