@@ -1,84 +1,82 @@
 # Video Knowledge Extractor
 
-A Python-based tool that extracts knowledge from video files using OpenAI Whisper for transcription and Claude AI for content analysis.
+自动分析本地视频内容，提炼总结成完整准确的知识库文章。
 
-## Features
+## 快速开始
 
-- Audio extraction from video files using ffmpeg
-- Automatic speech-to-text transcription using OpenAI Whisper
-- Video type detection (tutorial, interview, presentation, etc.)
-- Topic classification and summarization
-- Automated knowledge document generation
+### 1. 安装依赖
 
-## Requirements
-
-- Python 3.8 or higher
-- ffmpeg (for audio extraction)
-- macOS or Linux (Windows support may require manual setup)
-
-## Installation
-
-1. Clone this repository:
 ```bash
-git clone <repository-url>
-cd <repository-name>
+cd ~/Developer/skillsets/skills/video-knowledge-extractor/
+pip install -r requirements.txt
+
+# macOS 用户
+brew install ffmpeg
+
+# Linux 用户
+sudo apt-get install ffmpeg
 ```
 
-2. Run the setup script:
+### 2. 配置知识库路径
+
+编辑 `config.yaml`：
+
+```yaml
+knowledge_base:
+  root_path: "/Users/你的用户名/Library/CloudStorage/OneDrive-个人/知识库"
+```
+
+### 3. 分析视频
+
 ```bash
-chmod +x setup.sh
-./setup.sh
+python3 scripts/analyze_video.py "/path/to/video.mp4"
 ```
 
-The setup script will:
-- Validate your Python version (3.8+ required)
-- Install Python dependencies from requirements.txt
-- Check for ffmpeg and install it via Homebrew on macOS (if needed)
-- Download the Whisper base model
+### 4. 提供内容分析
 
-### Manual Installation (if setup.sh fails)
+当脚本提示需要分析时：
+- 粘贴 Claude 的 JSON 响应
+- 或保存到 `~/.cache/video-knowledge-extractor/analysis_result.json`
 
-If the automated setup fails, you can install dependencies manually:
+## 功能特性
 
-1. Install ffmpeg:
-   - macOS: `brew install ffmpeg`
-   - Linux: `sudo apt-get install ffmpeg` or `sudo yum install ffmpeg`
+- ✅ 自动语音转录（Whisper）
+- ✅ 繁简体自动转换
+- ✅ 智能分类归档
+- ✅ Obsidian 格式优化
+- ✅ 自动索引维护
+- ✅ 标题去重处理
 
-2. Install Python dependencies:
-```bash
-pip3 install -r requirements.txt
+## 输出格式
+
+```yaml
+---
+title: 分类 · 核心主题
+type: 视频笔记
+created: YYYY-MM-DD
+tags:
+  - 标签1
+  - 标签2
+---
+
+# 分类 · 核心主题
+
+## 内容摘要
+...
+
+## 核心知识点
+...
+
+## 详细笔记
+...
 ```
 
-3. Download Whisper model:
-```bash
-python3 -c "import whisper; whisper.load_model('base')"
-```
+## 文档
 
-## Usage
+- [完整使用指南](SKILL.md)
+- [设计文档](../../docs/plans/2026-02-13-video-knowledge-extractor-design.md)
+- [实现计划](../../docs/plans/2026-02-13-video-knowledge-extractor.md)
 
-(Documentation will be added as features are implemented)
+## 许可
 
-## Project Structure
-
-```
-.
-├── setup.sh              # Automated setup script
-├── requirements.txt      # Python dependencies
-├── config.yaml          # Configuration file
-├── logs/                # Log files directory
-└── tmp/                 # Temporary files directory
-```
-
-## Dependencies
-
-- openai-whisper: Speech-to-text transcription
-- ffmpeg-python: Audio extraction from video files
-- PyYAML: Configuration file handling
-
-## License
-
-(Add your license information here)
-
-## Contributing
-
-(Add contribution guidelines here)
+MIT License
