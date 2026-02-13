@@ -149,14 +149,10 @@ def optimize_title(original_title: str, topic: str) -> str:
     simplified = original_title
 
     # Remove topic keywords from title to avoid redundancy
-    # For example: "AI绘画" topic + "AI提示词..." title -> remove "AI" from title
-    topic_keywords = topic.split()
-    for keyword in topic_keywords:
-        if keyword in simplified and simplified != keyword:
-            # Only remove if it makes the title shorter and still meaningful
-            test_title = simplified.replace(keyword, '').strip()
-            if len(test_title) > 3:  # Keep minimum length
-                simplified = test_title
+    # For example: "AI绘画" topic + "AI提示词..." title -> remove "AI" prefix
+    if topic.startswith('AI') and simplified.startswith('AI'):
+        # Remove "AI" from the beginning of title to avoid redundancy
+        simplified = simplified[2:].strip()
 
     # Also check for common redundant patterns
     redundant_patterns = [
