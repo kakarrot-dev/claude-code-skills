@@ -1,0 +1,110 @@
+# Video Knowledge Extractor Configuration
+
+# Knowledge Base Settings
+knowledge_base:
+  root_path: "/Users/kakarrot/Library/CloudStorage/OneDrive-个人/知识库"
+
+  # Topic Categories
+  categories:
+    AI绘画:
+      keywords: ["Stable Diffusion", "Flux", "Midjourney", "DALL-E", "ComfyUI",
+                 "LoRA", "Checkpoint", "提示词", "AI绘画", "图像生成", "Controlnet"]
+
+    AI视频生成:
+      keywords: ["Sora", "Runway", "Kling", "Pika", "Gen-2", "视频生成",
+                 "AI视频", "动画", "Luma", "Veo"]
+
+    编程开发:
+      keywords: ["Python", "JavaScript", "React", "Vue", "Node.js", "API",
+                 "代码", "编程", "开发", "Git", "Docker", "TypeScript"]
+
+    产品设计:
+      keywords: ["Figma", "UI", "UX", "原型", "设计", "交互", "用户体验",
+                 "界面设计", "产品经理", "Sketch"]
+
+    提示词工程:
+      keywords: ["Prompt", "提示词", "GPT", "Claude", "LLM", "AI对话",
+                 "指令工程", "Prompt Engineering"]
+
+    其他:
+      keywords: []
+
+  classification_threshold: 2
+
+# Whisper Settings
+whisper:
+  model: "base"
+  language: "auto"
+  task: "transcribe"
+  temperature: 0.0
+  beam_size: 5
+  best_of: 5
+  initial_prompt: ""
+
+# Audio Processing
+audio:
+  format: "wav"
+  sample_rate: 16000
+  channels: 1
+  noise_reduction: false
+  volume_normalization: false
+
+# Analysis Settings
+analysis:
+  strict_mode: true
+  type_detection:
+    enabled: true
+    confidence_threshold: 0.6
+  modules:
+    summary: true
+    key_points: true
+    detailed_notes: true
+    steps: true
+    concepts: true
+    suggestions: true
+    metadata: true
+    original_transcript: true
+  translation:
+    enabled: true
+    keep_original: true
+    target_language: "zh-CN"
+
+# File Handling
+file:
+  naming_pattern: "video-{video_id}-{title_keywords}.md"
+  conflict_strategy: "auto_rename"
+  keep_temp_files: false
+  temp_dir: "/tmp/video_knowledge_extractor"
+
+# Index Settings
+index:
+  auto_update: true
+  include_sections:
+    - "by_topic"
+    - "by_date"
+    - "by_source"
+    - "statistics"
+  recent_updates_limit: 10
+
+# Performance
+performance:
+  max_workers: 2
+  timeout:
+    audio_extraction: 300
+    transcription: 1800
+    analysis: 600
+  max_memory_mb: 4096
+
+# Logging
+logging:
+  level: "INFO"
+  log_file: "logs/video_analysis.log"
+  error_log: "logs/errors/{date}.log"
+  format: "[{timestamp}] {level} - {message}"
+  retention_days: 30
+
+# Experimental Features
+experimental:
+  batch_processing: false
+  use_subagent: false
+  auto_summary: false
