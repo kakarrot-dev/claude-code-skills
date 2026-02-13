@@ -1,6 +1,5 @@
 """Video type detection based on content analysis"""
 
-import re
 from utils import log_info
 
 # Type detection keywords
@@ -22,18 +21,17 @@ TYPE_KEYWORDS = {
     ]
 }
 
-def detect_video_type(text: str, threshold: float = 0.6) -> dict:
+def detect_video_type(text: str) -> dict:
     """
     Detect video type based on content
 
     Args:
         text: Transcript text
-        threshold: Confidence threshold
 
     Returns:
         dict with 'type', 'confidence', and 'keywords'
     """
-    if not text:
+    if not text or not isinstance(text, str):
         return {
             'type': '其他',
             'confidence': 0.0,
