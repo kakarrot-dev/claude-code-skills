@@ -122,11 +122,16 @@ def format_suggestions(suggestions: list) -> str:
 
 
 def format_keywords(keywords: list) -> str:
-    """Format keywords as comma-separated list with backticks"""
+    """Format keywords as YAML list for Obsidian tags"""
     if not keywords:
-        return "（无关键词）"
+        return "[]"
 
-    return ", ".join([f"`{kw}`" for kw in keywords])
+    # Return as YAML list format
+    formatted = []
+    for kw in keywords:
+        formatted.append(f"  - {kw}")
+
+    return "\n" + "\n".join(formatted)
 
 
 def generate_document(
@@ -188,29 +193,31 @@ def generate_document(
     metadata = analysis.get('metadata', {})
     difficulty = metadata.get('difficulty', '未分类')
     keywords = metadata.get('keywords', [])
-    keywords_formatted = format_keywords(keywords)
+    tags_formatted = format_keywords(keywords)
     scenarios = metadata.get('scenarios', '通用')
+
+    # Get current date
+    current_date = get_date()
 
     # Fill template
     document = template.format(
         title=analysis['title'],
+        date=current_date,
         video_type=video_type.get('type', '其他'),
-        timestamp=timestamp,
         duration=duration_str,
         language=transcript.get('language', 'zh'),
+        topic=topic,
+        difficulty=difficulty,
+        tags_list=tags_formatted,
+        video_filename=video_filename,
         summary=analysis['summary'],
         key_points=key_points_formatted,
         detailed_notes=analysis['detailed_notes'],
         steps_section=steps_section,
         concepts=concepts_formatted,
         suggestions=suggestions_formatted,
-        topic=topic,
-        difficulty=difficulty,
-        keywords=keywords_formatted,
         scenarios=scenarios,
-        transcript_language=transcript.get('language', 'zh'),
         original_transcript=transcript.get('text', ''),
-        video_filename=video_filename,
         generation_timestamp=timestamp
     )
 
