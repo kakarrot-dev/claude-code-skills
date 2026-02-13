@@ -1,7 +1,10 @@
 # Video Knowledge Extractor Configuration
+version: "1.0"
 
 # Knowledge Base Settings
 knowledge_base:
+  # ⚠️ REQUIRED: Update this path to match your OneDrive knowledge base location
+  # Default: ~/Library/CloudStorage/OneDrive-个人/知识库
   root_path: "/Users/kakarrot/Library/CloudStorage/OneDrive-个人/知识库"
 
   # Topic Categories
@@ -29,17 +32,17 @@ knowledge_base:
     其他:
       keywords: []
 
-  classification_threshold: 2
+  classification_threshold: 2  # Minimum keyword matches required for topic classification
 
 # Whisper Settings
 whisper:
-  model: "base"
-  language: "auto"
-  task: "transcribe"
-  temperature: 0.0
-  beam_size: 5
-  best_of: 5
-  initial_prompt: ""
+  model: "base"  # Options: tiny, base, small, medium, large (larger = more accurate, slower)
+  language: "auto"  # 'auto' for detection, or force specific: 'zh', 'en', etc.
+  task: "transcribe"  # 'transcribe' or 'translate'
+  temperature: 0.0  # 0.0 = deterministic, higher = more random
+  beam_size: 5  # Beam search width (higher = better quality, slower)
+  best_of: 5  # Number of candidates to consider
+  initial_prompt: ""  # Optional hint for better transcription
 
 # Audio Processing
 audio:
@@ -74,7 +77,7 @@ file:
   naming_pattern: "video-{video_id}-{title_keywords}.md"
   conflict_strategy: "auto_rename"
   keep_temp_files: false
-  temp_dir: "/tmp/video_knowledge_extractor"
+  temp_dir: "~/.cache/video-knowledge-extractor"  # User-specific temp directory
 
 # Index Settings
 index:
@@ -88,23 +91,23 @@ index:
 
 # Performance
 performance:
-  max_workers: 2
+  max_workers: 2  # Number of parallel workers
   timeout:
-    audio_extraction: 300
-    transcription: 1800
-    analysis: 600
-  max_memory_mb: 4096
+    audio_extraction: 300  # Seconds (5 minutes)
+    transcription: 1800  # Seconds (30 minutes)
+    analysis: 600  # Seconds (10 minutes)
+  max_memory_mb: 4096  # Maximum memory usage (4GB)
 
 # Logging
 logging:
   level: "INFO"
-  log_file: "logs/video_analysis.log"
-  error_log: "logs/errors/{date}.log"
+  log_file: "logs/video_analysis.log"  # Relative to skill directory
+  error_log: "logs/errors/{date}.log"  # Relative to skill directory
   format: "[{timestamp}] {level} - {message}"
   retention_days: 30
 
-# Experimental Features
+# Experimental Features (use at your own risk)
 experimental:
-  batch_processing: false
-  use_subagent: false
-  auto_summary: false
+  batch_processing: false  # Process multiple videos in parallel
+  use_subagent: false  # Delegate analysis to sub-agents
+  auto_summary: false  # Generate executive summaries automatically
