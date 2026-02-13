@@ -1,0 +1,245 @@
+"""
+Document generator for video knowledge extractor
+
+Converts analysis JSON to formatted Markdown using template
+"""
+
+import os
+import json
+from datetime import datetime
+from utils import log_info, log_error, get_timestamp, get_date
+
+
+def load_template(template_path: str = None) -> str:
+    """
+    Load document template
+
+    Args:
+        template_path: Path to template file
+
+    Returns:
+        Template content as string
+
+    Raises:
+        FileNotFoundError: If template file not found
+    """
+    if template_path is None:
+        current_dir = os.path.dirname(os.path.abspath(__file__))
+        template_path = os.path.join(
+            os.path.dirname(current_dir),
+            'templates',
+            'document_template.md'
+        )
+
+    if not os.path.exists(template_path):
+        raise FileNotFoundError(f"Template not found: {template_path}")
+
+    with open(template_path, 'r', encoding='utf-8') as f:
+        return f.read()
+
+
+def format_key_points(key_points: list) -> str:
+    """Format key points as numbered list"""
+    if not key_points:
+        return "（无核心知识点）"
+
+    lines = []
+    for i, point in enumerate(key_points, 1):
+        lines.append(f"{i}. {point}")
+
+    return "\n".join(lines)
+
+
+def format_steps(steps: list) -> str:
+    """
+    Format operation steps section
+
+    Args:
+        steps: List of step dicts with number, title, operation, parameters, notes
+
+    Returns:
+        Formatted steps section or empty string if no steps
+    """
+    if not steps or len(steps) == 0:
+        return ""  # No steps section for non-tutorial videos
+
+    lines = ["## 操作步骤\n"]
+
+    for step in steps:
+        step_num = step.get('number', 1)
+        title = step.get('title', '')
+        operation = step.get('operation', '')
+        parameters = step.get('parameters', '')
+        notes = step.get('notes', '')
+
+        lines.append(f"### 步骤 {step_num}: {title}\n")
+
+        if operation:
+            lines.append(f"**操作：** {operation}\n")
+
+        if parameters:
+            lines.append(f"**参数：** {parameters}\n")
+
+        if notes:
+            lines.append(f"**注意：** {notes}\n")
+
+    return "\n".join(lines)
+
+
+def format_concepts(concepts: list) -> str:
+    """
+    Format key concepts with definitions
+
+    Args:
+        concepts: List of concept dicts with name and definition
+
+    Returns:
+        Formatted concepts section
+    """
+    if not concepts:
+        return "（无关键概念）"
+
+    lines = []
+    for concept in concepts:
+        name = concept.get('name', '')
+        definition = concept.get('definition', '')
+        lines.append(f"### {name}\n")
+        lines.append(f"{definition}\n")
+
+    return "\n".join(lines)
+
+
+def format_suggestions(suggestions: list) -> str:
+    """Format actionable suggestions as bullet list"""
+    if not suggestions:
+        return "（无建议）"
+
+    lines = []
+    for suggestion in suggestions:
+        lines.append(f"- {suggestion}")
+
+    return "\n".join(lines)
+
+
+def format_keywords(keywords: list) -> str:
+    """Format keywords as comma-separated list with backticks"""
+    if not keywords:
+        return "（无关键词）"
+
+    return ", ".join([f"`{kw}`" for kw in keywords])
+
+
+def generate_document(
+    analysis: dict,
+    transcript: dict,
+    video_type: dict,
+    topic: str,
+    video_path: str,
+    template_path: str = None
+) -> str:
+    """
+    Generate formatted Markdown document from analysis
+
+    Args:
+        analysis: Analysis result dict from Claude
+        transcript: Original transcript dict
+        video_type: Video type detection result
+        topic: Classified topic category
+        video_path: Original video file path
+        template_path: Optional custom template path
+
+    Returns:
+        Formatted Markdown document string
+
+    Raises:
+        ValueError: If required fields missing from analysis
+        FileNotFoundError: If template not found
+    """
+    # Validate analysis has required fields
+    required_fields = ['title', 'summary', 'key_points', 'detailed_notes']
+    for field in required_fields:
+        if field not in analysis:
+            raise ValueError(f"Missing required field in analysis: {field}")
+
+    # Load template
+    template = load_template(template_path)
+
+    # Extract video filename
+    video_filename = os.path.basename(video_path)
+
+    # Get current timestamp
+    timestamp = get_timestamp()
+
+    # Format duration
+    duration_sec = transcript.get('duration', 0)
+    duration_str = f"{duration_sec:.0f}秒"
+    if duration_sec >= 60:
+        minutes = int(duration_sec // 60)
+        seconds = int(duration_sec % 60)
+        duration_str = f"{minutes}分{seconds}秒"
+
+    # Format each section
+    key_points_formatted = format_key_points(analysis.get('key_points', []))
+    steps_section = format_steps(analysis.get('steps', []))
+    concepts_formatted = format_concepts(analysis.get('concepts', []))
+    suggestions_formatted = format_suggestions(analysis.get('suggestions', []))
+
+    # Get metadata
+    metadata = analysis.get('metadata', {})
+    difficulty = metadata.get('difficulty', '未分类')
+    keywords = metadata.get('keywords', [])
+    keywords_formatted = format_keywords(keywords)
+    scenarios = metadata.get('scenarios', '通用')
+
+    # Fill template
+    document = template.format(
+        title=analysis['title'],
+        video_type=video_type.get('type', '其他'),
+        timestamp=timestamp,
+        duration=duration_str,
+        language=transcript.get('language', 'zh'),
+        summary=analysis['summary'],
+        key_points=key_points_formatted,
+        detailed_notes=analysis['detailed_notes'],
+        steps_section=steps_section,
+        concepts=concepts_formatted,
+        suggestions=suggestions_formatted,
+        topic=topic,
+        difficulty=difficulty,
+        keywords=keywords_formatted,
+        scenarios=scenarios,
+        transcript_language=transcript.get('language', 'zh'),
+        original_transcript=transcript.get('text', ''),
+        video_filename=video_filename,
+        generation_timestamp=timestamp
+    )
+
+    return document
+
+
+def save_document(document: str, output_path: str) -> None:
+    """
+    Save generated document to file
+
+    Args:
+        document: Formatted Markdown document
+        output_path: Output file path
+
+    Raises:
+        OSError: If file cannot be written
+    """
+    if not output_path:
+        raise ValueError("output_path cannot be empty")
+
+    # Ensure output directory exists
+    output_dir = os.path.dirname(output_path)
+    if output_dir and not os.path.exists(output_dir):
+        os.makedirs(output_dir, exist_ok=True)
+
+    try:
+        with open(output_path, 'w', encoding='utf-8') as f:
+            f.write(document)
+        log_info(f"Document saved to: {output_path}")
+    except (OSError, IOError) as e:
+        log_error(f"Failed to save document: {e}")
+        raise
