@@ -134,6 +134,33 @@ def format_keywords(keywords: list) -> str:
     return "\n" + "\n".join(formatted)
 
 
+def optimize_title(original_title: str, topic: str) -> str:
+    """
+    Optimize title to format: [分类] 核心主题
+
+    Args:
+        original_title: Original title from analysis
+        topic: Topic category
+
+    Returns:
+        Optimized title in format: topic · core_subject
+    """
+    # Remove common filler words to shorten title
+    filler_words = ['的', '了', '和', '与', '或', '及', '等', '之', '个', '种']
+
+    # Simplify title by removing redundant words
+    simplified = original_title
+
+    # Remove topic name from title if it's redundant
+    if topic in simplified and len(simplified) > len(topic) + 3:
+        simplified = simplified.replace(topic, '').strip()
+
+    # Combine with topic
+    optimized = f"{topic} · {simplified}"
+
+    return optimized
+
+
 def generate_document(
     analysis: dict,
     transcript: dict,
@@ -199,9 +226,12 @@ def generate_document(
     # Get current date
     current_date = get_date()
 
+    # Optimize title for Obsidian
+    optimized_title = optimize_title(analysis['title'], topic)
+
     # Fill template
     document = template.format(
-        title=analysis['title'],
+        title=optimized_title,
         date=current_date,
         video_type=video_type.get('type', '其他'),
         duration=duration_str,
