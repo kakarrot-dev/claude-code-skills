@@ -154,17 +154,20 @@ def main():
         topic = classify_topic(transcript['text'], config)
         log_info(f"Topic classified as: {topic}")
 
+        # Get knowledge base root
+        knowledge_base_root = os.path.expanduser(config['knowledge_base']['root_path'])
+
         # Generate markdown document
         document = generate_document(
             analysis,
             transcript,
             type_result,
             topic,
-            args.video_path
+            args.video_path,
+            knowledge_base_root
         )
 
         # Determine output path
-        knowledge_base_root = os.path.expanduser(config['knowledge_base']['root_path'])
         document_filename = generate_filename(args.video_path, topic, transcript['text'])
         output_path = os.path.join(knowledge_base_root, document_filename)
 

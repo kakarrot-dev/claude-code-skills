@@ -134,7 +134,63 @@ def format_keywords(keywords: list) -> str:
     return "\n" + "\n".join(formatted)
 
 
-def optimize_title(original_title: str, topic: str) -> str:
+def check_title_exists(title: str, knowledge_base_root: str) -> bool:
+    """
+    Check if a document with the same title already exists
+
+    Args:
+        title: Document title to check
+        knowledge_base_root: Root path of knowledge base
+
+    Returns:
+        True if title exists, False otherwise
+    """
+    import glob
+
+    if not os.path.exists(knowledge_base_root):
+        return False
+
+    # Search for markdown files with this title in frontmatter
+    pattern = os.path.join(knowledge_base_root, "*.md")
+    for filepath in glob.glob(pattern):
+        try:
+            with open(filepath, 'r', encoding='utf-8') as f:
+                content = f.read()
+                # Check if title exists in YAML frontmatter
+                if f"title: {title}" in content:
+                    return True
+        except (OSError, IOError):
+            continue
+
+    return False
+
+
+def make_title_unique(title: str, knowledge_base_root: str, created_date: str) -> str:
+    """
+    Make title unique by adding date suffix if duplicate exists
+
+    Args:
+        title: Original title
+        knowledge_base_root: Root path of knowledge base
+        created_date: Document creation date (YYYY-MM-DD)
+
+    Returns:
+        Unique title
+    """
+    if not check_title_exists(title, knowledge_base_root):
+        return title
+
+    # Add date suffix to make it unique
+    unique_title = f"{title} ({created_date})"
+
+    # If still exists (unlikely), add counter
+    counter = 2
+    while check_title_exists(unique_title, knowledge_base_root):
+        unique_title = f"{title} ({created_date}-{counter})"
+        counter += 1
+
+    log_info(f"Title conflict detected, using: {unique_title}")
+    return unique_title
     """
     Optimize title to format: [分类] 核心主题
 
@@ -179,6 +235,7 @@ def generate_document(
     video_type: dict,
     topic: str,
     video_path: str,
+    knowledge_base_root: str = None,
     template_path: str = None
 ) -> str:
     """
@@ -190,6 +247,7 @@ def generate_document(
         video_type: Video type detection result
         topic: Classified topic category
         video_path: Original video file path
+        knowledge_base_root: Root path of knowledge base (for duplicate check)
         template_path: Optional custom template path
 
     Returns:
@@ -240,6 +298,10 @@ def generate_document(
 
     # Optimize title for Obsidian
     optimized_title = optimize_title(analysis['title'], topic)
+
+    # Make title unique if duplicate exists
+    if knowledge_base_root:
+        optimized_title = make_title_unique(optimized_title, knowledge_base_root, current_date)
 
     # Fill template
     document = template.format(
