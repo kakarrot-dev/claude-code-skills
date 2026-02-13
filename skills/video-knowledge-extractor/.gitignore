@@ -8,14 +8,14 @@ env/
 venv/
 
 # Logs
-logs/
+logs/*.log
 *.log
 
 # Temporary files
 tmp/
 *.tmp
 *.wav
-*.json
+tmp/*.json
 
 # OS
 .DS_Store
