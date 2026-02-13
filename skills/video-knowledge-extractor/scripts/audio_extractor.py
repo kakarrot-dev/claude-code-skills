@@ -1,8 +1,28 @@
 """Audio extraction from video files using ffmpeg"""
 
 import subprocess
+from subprocess import TimeoutExpired
 import os
-from utils import log_info, log_error, ensure_dir
+from utils import log_info, log_error, log_warning, ensure_dir, load_config
+
+# Module-level config cache
+_config = None
+
+def _get_config():
+    """Get cached config or load it"""
+    global _config
+    if _config is None:
+        _config = load_config()
+    return _config
+
+def check_ffmpeg_installed() -> bool:
+    """Check if ffmpeg and ffprobe are installed and available"""
+    try:
+        subprocess.run(['ffmpeg', '-version'], capture_output=True, check=True, timeout=5)
+        subprocess.run(['ffprobe', '-version'], capture_output=True, check=True, timeout=5)
+        return True
+    except (subprocess.CalledProcessError, FileNotFoundError, TimeoutExpired):
+        return False
 
 def check_video_has_audio(video_path: str) -> bool:
     """
@@ -14,6 +34,10 @@ def check_video_has_audio(video_path: str) -> bool:
     Returns:
         True if video has audio, False otherwise
     """
+    if not check_ffmpeg_installed():
+        log_error("ffmpeg/ffprobe not found in PATH")
+        return False
+
     try:
         cmd = [
             'ffprobe',
@@ -27,7 +51,7 @@ def check_video_has_audio(video_path: str) -> bool:
         result = subprocess.run(cmd, capture_output=True, text=True, timeout=30)
         return result.stdout.strip() == 'audio'
 
-    except Exception as e:
+    except (subprocess.CalledProcessError, FileNotFoundError, TimeoutExpired) as e:
         log_error(f"Failed to check audio track: {e}")
         return False
 
@@ -47,8 +71,16 @@ def extract_audio(video_path: str, output_path: str = None) -> str:
         RuntimeError: If extraction fails
     """
     # Validate input
+    if not video_path:
+        raise ValueError("video_path cannot be empty")
     if not os.path.exists(video_path):
         raise FileNotFoundError(f"Video file not found: {video_path}")
+    if not os.path.isfile(video_path):
+        raise ValueError(f"Path is not a file: {video_path}")
+
+    # Check ffmpeg availability
+    if not check_ffmpeg_installed():
+        raise RuntimeError("ffmpeg/ffprobe not found in PATH")
 
     # Check for audio track
     if not check_video_has_audio(video_path):
@@ -56,22 +88,26 @@ def extract_audio(video_path: str, output_path: str = None) -> str:
 
     # Generate output path if not provided
     if output_path is None:
-        temp_dir = "/tmp/video_knowledge_extractor"
+        config = load_config()
+        temp_dir = os.path.expanduser(config['file']['temp_dir'])
         ensure_dir(temp_dir)
         video_name = os.path.splitext(os.path.basename(video_path))[0]
         output_path = os.path.join(temp_dir, f"{video_name}.wav")
 
-    log_info(f"🎙️  Extracting audio from: {os.path.basename(video_path)}")
+    log_info(f"Extracting audio from: {os.path.basename(video_path)}")
 
     try:
-        # ffmpeg command: extract audio as WAV, 16kHz, mono
+        # Get config for audio settings
+        config = _get_config()
+
+        # ffmpeg command: extract audio as WAV with configured settings
         cmd = [
             'ffmpeg',
             '-i', video_path,
             '-vn',  # No video
             '-acodec', 'pcm_s16le',  # PCM 16-bit
-            '-ar', '16000',  # 16kHz sample rate
-            '-ac', '1',  # Mono
+            '-ar', str(config['audio']['sample_rate']),  # From config
+            '-ac', str(config['audio']['channels']),      # From config
             '-y',  # Overwrite output file
             output_path
         ]
@@ -94,11 +130,18 @@ def extract_audio(video_path: str, output_path: str = None) -> str:
         if audio_size == 0:
             raise RuntimeError("Output audio file is empty")
 
-        log_info(f"✅ Audio extracted: {audio_size / 1024 / 1024:.1f} MB")
+        log_info(f"Audio extracted: {audio_size / 1024 / 1024:.1f} MB")
         return output_path
 
     except subprocess.TimeoutExpired:
         raise RuntimeError("Audio extraction timed out (5 minutes)")
     except Exception as e:
+        # Cleanup partial file on failure
+        if output_path and os.path.exists(output_path):
+            try:
+                os.remove(output_path)
+                log_warning(f"Cleaned up partial file: {output_path}")
+            except Exception:
+                pass  # Ignore cleanup errors
         log_error(f"Audio extraction failed: {e}")
         raise
