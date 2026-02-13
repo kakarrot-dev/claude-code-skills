@@ -1,4 +1,0 @@
-{
-  "name": "video-knowledge-extractor",
-  "description": "分析本地视频内容，提炼总结成完整准确的知识库文章。支持自动转录、智能分类、繁简转换，生成符合 Obsidian 格式的结构化文档。"
-}

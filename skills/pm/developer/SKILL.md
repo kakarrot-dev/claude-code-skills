@@ -195,7 +195,6 @@ export function ComponentName({ ...props }: ComponentNameProps) {
 1. **遵循规范** - 严格遵循项目的目录结构和代码规范
 2. **复用优先** - 优先复用现有组件，不重复造轮子
 3. **Mock 质量** - Mock 数据要真实，覆盖多种场景
-4. **移动优先** - 优先保证移动端体验
 5. **提交规范** - Commit message 要清晰，代码要通过 lint
 
 ---

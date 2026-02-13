@@ -1,4 +1,4 @@
-# Video Knowledge Extractor Configuration
+# Obsidian Knowledge Writer Configuration
 version: "1.0"
 
 # Knowledge Base Settings
@@ -79,7 +79,7 @@ file:
   naming_pattern: "video-{video_id}-{title_keywords}.md"
   conflict_strategy: "auto_rename"
   keep_temp_files: false
-  temp_dir: "~/.cache/video-knowledge-extractor"  # User-specific temp directory
+  temp_dir: "~/.cache/obsidian-knowledge-writer"  # User-specific temp directory
 
 # Index Settings
 index:
