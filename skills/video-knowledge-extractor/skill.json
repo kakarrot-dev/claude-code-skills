@@ -1,0 +1,5 @@
+{
+  "name": "video-knowledge-extractor",
+  "version": "1.0.0",
+  "description": "This skill should be used when the user wants to \"analyze a video\", \"extract knowledge from video\", \"convert video to markdown\", \"transcribe video content\", or needs to build a knowledge base from local video files. Fully automated: transcription + deep analysis + intelligent categorization."
+}
