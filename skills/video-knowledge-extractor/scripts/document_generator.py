@@ -145,15 +145,31 @@ def optimize_title(original_title: str, topic: str) -> str:
     Returns:
         Optimized title in format: topic · core_subject
     """
-    # Remove common filler words to shorten title
-    filler_words = ['的', '了', '和', '与', '或', '及', '等', '之', '个', '种']
-
     # Simplify title by removing redundant words
     simplified = original_title
 
-    # Remove topic name from title if it's redundant
-    if topic in simplified and len(simplified) > len(topic) + 3:
-        simplified = simplified.replace(topic, '').strip()
+    # Remove topic keywords from title to avoid redundancy
+    # For example: "AI绘画" topic + "AI提示词..." title -> remove "AI" from title
+    topic_keywords = topic.split()
+    for keyword in topic_keywords:
+        if keyword in simplified and simplified != keyword:
+            # Only remove if it makes the title shorter and still meaningful
+            test_title = simplified.replace(keyword, '').strip()
+            if len(test_title) > 3:  # Keep minimum length
+                simplified = test_title
+
+    # Also check for common redundant patterns
+    redundant_patterns = [
+        ('能力提升', ''),  # "能力提升" is implied
+        ('方法', '法'),     # "方法" -> "法"
+    ]
+
+    for pattern, replacement in redundant_patterns:
+        if pattern in simplified:
+            simplified = simplified.replace(pattern, replacement)
+
+    # Clean up extra spaces
+    simplified = ' '.join(simplified.split())
 
     # Combine with topic
     optimized = f"{topic} · {simplified}"
