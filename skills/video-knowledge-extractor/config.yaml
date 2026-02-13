@@ -11,7 +11,9 @@ knowledge_base:
   categories:
     AI绘画:
       keywords: ["Stable Diffusion", "Flux", "Midjourney", "DALL-E", "ComfyUI",
-                 "LoRA", "Checkpoint", "提示词", "AI绘画", "图像生成", "Controlnet"]
+                 "LoRA", "Checkpoint", "提示词", "AI绘画", "图像生成", "Controlnet",
+                 "AI图", "构图", "光线", "镜头", "视觉", "参数", "风格", "艺术",
+                 "画面", "色彩", "质感"]
 
     AI视频生成:
       keywords: ["Sora", "Runway", "Kling", "Pika", "Gen-2", "视频生成",
@@ -27,7 +29,7 @@ knowledge_base:
 
     提示词工程:
       keywords: ["Prompt", "提示词", "GPT", "Claude", "LLM", "AI对话",
-                 "指令工程", "Prompt Engineering"]
+                 "指令工程", "Prompt Engineering", "指令优化", "提示", "AI交互"]
 
     其他:
       keywords: []
