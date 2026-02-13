@@ -8,7 +8,7 @@ import os
 import whisper
 
 # Local
-from utils import log_info, log_error, log_warning, load_config
+from utils import log_info, log_error, log_warning, load_config, traditional_to_simplified
 
 # Constants
 MIN_TRANSCRIPT_LENGTH = 50  # Minimum characters for quality check
@@ -153,6 +153,13 @@ def transcribe_audio(audio_path: str, config: dict = None) -> dict:
         # Check quality
         if len(transcript['text']) < MIN_TRANSCRIPT_LENGTH:
             log_warning("Transcription is very short, audio quality may be low")
+
+        # Convert traditional Chinese to simplified (if language is Chinese)
+        if detected_lang and detected_lang.startswith('zh'):
+            log_info("Converting traditional Chinese to simplified...")
+            transcript['text'] = traditional_to_simplified(transcript['text'])
+            for segment in transcript['segments']:
+                segment['text'] = traditional_to_simplified(segment['text'])
 
         return transcript
 

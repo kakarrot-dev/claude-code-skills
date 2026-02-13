@@ -7,6 +7,14 @@ import re
 from datetime import datetime
 from pathlib import Path
 
+try:
+    from opencc import OpenCC
+    _opencc_available = True
+    _converter = None
+except ImportError:
+    _opencc_available = False
+    _converter = None
+
 # Timestamp format constants
 TIMESTAMP_FORMAT = "%Y-%m-%d %H:%M:%S"
 DATE_FORMAT = "%Y-%m-%d"
@@ -83,3 +91,38 @@ def log_warning(message: str) -> None:
     """Log warning message"""
     timestamp = datetime.now().strftime(TIMESTAMP_FORMAT)
     print(f"[{timestamp}] WARN - {message}")
+
+def traditional_to_simplified(text: str) -> str:
+    """Convert traditional Chinese to simplified Chinese
+
+    Args:
+        text: Text containing traditional Chinese characters
+
+    Returns:
+        Text with traditional Chinese converted to simplified
+
+    Raises:
+        ImportError: If opencc library is not available
+    """
+    global _converter, _opencc_available
+
+    # Handle None and empty strings
+    if text is None or text == "":
+        return text if text is not None else ""
+
+    # Check if opencc is available
+    if not _opencc_available:
+        log_warning("opencc library not available, skipping traditional to simplified conversion")
+        return text
+
+    try:
+        # Initialize converter lazily (only once)
+        if _converter is None:
+            _converter = OpenCC('t2s')  # Traditional to Simplified
+
+        # Convert and return
+        return _converter.convert(text)
+    except Exception as e:
+        log_warning(f"Failed to convert traditional to simplified: {e}")
+        return text  # Return original text on error
+
