@@ -191,6 +191,9 @@ def make_title_unique(title: str, knowledge_base_root: str, created_date: str) -
 
     log_info(f"Title conflict detected, using: {unique_title}")
     return unique_title
+
+
+def optimize_title(original_title: str, topic: str) -> str:
     """
     Optimize title to format: [分类] 核心主题
 
