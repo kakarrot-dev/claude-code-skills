@@ -1,75 +1,75 @@
 ---
 name: video-prompt-generator
-description: Generate cinema-grade video prompts from images for Kling/Seedance/Veo/Sora - intelligent scene analysis, bilingual output, platform-optimized
+description: 当用户需要从图片生成视频提示词时使用，适用于Kling/Seedance/Veo/Sora等AI视频生成平台，提供智能场景分析、双语输出、平台优化的电影级提示词
 ---
 
-# Video Prompt Generator
+# 视频提示词生成器
 
-## Overview
+## 概述
 
-Generate professional, cinema-grade video prompts from images for AI video generation platforms. Analyzes images with cinematography expertise, applies platform-specific best practices, and produces bilingual structured prompts optimized for photorealistic output.
+为AI视频生成平台从图片生成专业电影级视频提示词。运用摄影专业知识分析图片，应用平台特定最佳实践，输出优化的照片级真实感双语结构化提示词。
 
-## When to Use
+## 使用场景
 
-Use when:
-- User requests video prompts for AI video generation
-- Converting images to video (image-to-video)
-- Targeting: Kling AI, Seedance, Google Veo, or OpenAI Sora
-- Need cinema-grade realism and consistency
-- First/last frame transitions (where supported)
+适用于：
+- 用户请求AI视频生成提示词
+- 图片转视频（image-to-video）
+- 目标平台：Kling AI、Seedance、Google Veo或OpenAI Sora
+- 需要电影级真实感和一致性
+- 首尾帧过渡（支持的平台）
 
-## Core Features
+## 核心功能
 
-- **Dynamic Platform Updates**: Auto-fetch latest capabilities and prompt guidelines for all platforms
-- **Intelligent Scene Analysis**: Automatically identifies scene type (人物/风景/产品/动物) and applies specialized strategies
-- **Cinema-Grade Framework**: 5-layer analysis (visual elements, cinematography, lighting, physics, narrative)
-- **Bilingual Output**: Structured Chinese + English prompts
-- **Smart Input Adaptation**: Handles 1-2 images based on platform first/last frame support
-- **Iterative Refinement**: Supports prompt adjustment until satisfied
+- **动态平台更新**：自动获取所有平台的最新功能和提示词指南
+- **智能场景分析**：自动识别场景类型（人物/风景/产品/动物）并应用专门策略
+- **电影级框架**：5层分析（视觉元素、摄影、光线、物理、叙事）
+- **双语输出**：结构化中英文提示词
+- **智能输入适配**：根据平台首尾帧支持处理1-2张图片
+- **迭代优化**：支持提示词调整直到满意
 
-## Platform Capabilities Reference
+## 平台能力参考
 
-Platform capabilities are fetched dynamically at runtime. Baseline knowledge:
+平台能力在运行时动态获取。基准知识：
 
-| Platform | First/Last Frame | Max Duration | Resolution | Specialty |
-|----------|------------------|--------------|------------|-----------|
-| Kling AI | ✅ Yes | 15s | 4K | Multi-subject motion, audio sync |
-| Seedance | ✅ Yes | - | - | Camera language, detailed character |
-| Veo 3.1 | ✅ Yes | - | 720p/1080p | Professional terminology, sync audio |
-| Sora 2 | ⚠️ Storyboard | 4/8/12s | Various | Multi-frame sequences |
+| 平台 | 首尾帧 | 最长时长 | 分辨率 | 特长 |
+|------|--------|---------|--------|------|
+| Kling AI | ✅ 支持 | 15秒 | 4K | 多主体动作，音频同步 |
+| Seedance | ✅ 支持 | - | - | 镜头语言，详细人物 |
+| Veo 3.1 | ✅ 支持 | - | 720p/1080p | 专业术语，同步音频 |
+| Sora 2 | ⚠️ 分镜 | 4/8/12秒 | 多种 | 多帧序列 |
 
 ---
 
-## Workflow
+## 工作流程
 
-### Phase 1: Startup & Platform Update
+### 阶段1：启动&平台更新
 
-**Announce at start:**
+**启动时宣布：**
 ```
-🎬 Video Prompt Generator
-摄影级视频提示词生成器
+🎬 视频提示词生成器
+Video Prompt Generator
 
 正在获取最新平台信息... ⏳
 ```
 
-**Action: Fetch latest platform capabilities**
+**操作：获取最新平台能力**
 
-Use WebSearch tool with these queries (parallel):
+使用WebSearch工具并行查询：
 - `"Kling AI {version} 2026 prompt guide first last frame"`
 - `"Seedance 2.0 2026 image-to-video prompt best practices"`
 - `"Google Veo 3.1 2026 first last frame cinematography"`
 - `"OpenAI Sora 2 2026 storyboard prompt guide"`
 
-**Extract from results:**
-- Current version number
-- First/last frame support status
-- Max duration and resolution
-- Core prompt structure requirements
-- New features
+**从结果中提取：**
+- 当前版本号
+- 首尾帧支持状态
+- 最长时长和分辨率
+- 核心提示词结构要求
+- 新功能
 
-**If search fails:** Use baseline knowledge from Platform Capabilities Reference table above
+**如果搜索失败：**使用上方平台能力参考表中的基准知识
 
-**Present to user:**
+**向用户呈现：**
 ```
 ✅ 平台信息已更新（2026-MM-DD）
 
@@ -78,12 +78,12 @@ Use WebSearch tool with these queries (parallel):
    • 最长 {duration}，{resolution}
    • 核心：主体 + 运动 + 场景
 
-[Similar blocks for other platforms]
+[其他平台类似]
 ```
 
-### Phase 2: Platform Selection
+### 阶段2：平台选择
 
-**Prompt user:**
+**提示用户：**
 ```
 请选择目标平台：
 
@@ -95,62 +95,62 @@ Use WebSearch tool with these queries (parallel):
 请输入选择（1-4）：
 ```
 
-**Store selection:** Remember chosen platform for later steps
+**存储选择：**记住选中的平台供后续步骤使用
 
-### Phase 3: Image Input
+### 阶段3：图片输入
 
-**Logic:**
+**逻辑：**
 ```
-IF platform IN [Kling, Seedance, Veo]:
-    ASK: "提供几张图片？
+如果 平台是 [Kling, Seedance, Veo]：
+    询问："提供几张图片？
           1. 单图生视频（1张）
           2. 首尾帧过渡（2张）"
 
-    IF user chooses 2:
-        REQUEST: "请提供第一帧图片地址（本地路径或URL）："
-        REQUEST: "请提供最后一帧图片地址（本地路径或URL）："
-    ELSE:
-        REQUEST: "请提供图片地址（本地路径或URL）："
+    如果 用户选择2：
+        请求："请提供第一帧图片地址（本地路径或URL）："
+        请求："请提供最后一帧图片地址（本地路径或URL）："
+    否则：
+        请求："请提供图片地址（本地路径或URL）："
 
-ELSE IF platform == Sora:
-    NOTIFY: "Sora 使用 Storyboard 模式，仅支持单图输入"
-    REQUEST: "请提供图片地址（本地路径或URL）："
+否则如果 平台是 Sora：
+    通知："Sora使用Storyboard模式，仅支持单图输入"
+    请求："请提供图片地址（本地路径或URL）："
 ```
 
-**Use Read tool** to analyze provided image(s)
+**使用Read工具**分析提供的图片
 
-### Phase 4: Image Analysis & Scene Recognition
+### 阶段4：图片分析&场景识别
 
-**Analyze image using Claude's vision:**
+**使用Claude视觉分析图片：**
 
-**Identify scene type:**
-- 人物场景: Faces, bodies, gestures present
-- 风景场景: Natural/architectural elements, no people
-- 产品场景: Products, objects, commercial items
-- 动物场景: Animals, pets
-- 混合场景: Multiple categories
+**识别场景类型：**
+- 人物场景：有人脸、身体、手势
+- 风景场景：自然/建筑元素，无人物
+- 产品场景：产品、物品、商业物件
+- 动物场景：动物、宠物
+- 混合场景：多种类别
 
-**Extract:**
-- Visual elements: subject, background, materials, colors
-- Lighting: direction, quality (hard/soft), color temperature
-- Composition: framing, perspective, depth
-- Existing motion/emotion cues
+**提取：**
+- 视觉元素：主体、背景、材质、色彩
+- 光线：方向、质量（硬/软）、色温
+- 构图：取景、视角、景深
+- 现有的动作/情感线索
 
-**Present analysis:**
+**呈现分析：**
 ```
 🔍 图片分析结果：
 
-场景类型：{scene_type}
-主体：{subject_description}
-环境：{environment}
-光影：{lighting_analysis}
-构图：{composition}
-材质：{materials}
+场景类型：{场景类型}
+主体：{主体描述}
+环境：{环境}
+光影：{光线分析}
+构图：{构图}
+材质：{材质}
 ```
 
-### Phase 5: Creative Direction Inquiry
+### 阶段5：创意方向询问
 
-**Ask user (multi-select or custom):**
+**询问用户（多选或自定义）：**
 
 **1. 情绪/氛围：**
 - 欢快 / 悲伤 / 紧张 / 温馨 / 史诗感 / 神秘 / 浪漫
@@ -168,61 +168,61 @@ ELSE IF platform == Sora:
 - 叙事性 / 抽象艺术 / 写实记录 / 情感表达
 - 自定义：_______
 
-**Store responses** for prompt generation
+**存储回答**用于提示词生成
 
-### Phase 6: Generate Cinema-Grade Prompt
+### 阶段6：生成电影级提示词
 
-**Apply scene-specific strategy** based on identified type:
+**根据识别的类型应用场景特定策略：**
 
-**人物场景 Strategy:**
-- Emphasize: facial features, skin texture, micro-expressions
-- Detail: clothing physics, hair dynamics, breathing
-- Priority: facial consistency, natural motion inertia
+**人物场景策略：**
+- 强调：面部特征、皮肤质感、微表情
+- 细节：服装物理、头发动态、呼吸
+- 优先级：面部一致性、自然运动惯性
 
-**风景场景 Strategy:**
-- Emphasize: atmospheric effects, light changes, spatial depth
-- Detail: camera movement (dolly, crane, aerial), natural dynamics
-- Priority: environmental realism, seasonal characteristics
+**风景场景策略：**
+- 强调：大气效果、光线变化、空间景深
+- 细节：镜头运动（推轨、摇臂、航拍）、自然动态
+- 优先级：环境真实感、季节特征
 
-**产品场景 Strategy:**
-- Emphasize: material properties, reflections, texture
-- Detail: rotation/reveal motions, macro details
-- Priority: surface quality, lighting highlights
+**产品场景策略：**
+- 强调：材质属性、反射、纹理
+- 细节：旋转/展示动作、微距细节
+- 优先级：表面质量、光线高光
 
-**动物场景 Strategy:**
-- Emphasize: fur/feather texture, natural behaviors
-- Detail: gait, motion physics, eye contact
-- Priority: authentic animal movement
+**动物场景策略：**
+- 强调：毛发/羽毛纹理、自然行为
+- 细节：步态、运动物理、眼神交流
+- 优先级：真实的动物运动
 
-**Apply platform-specific prompt structure:**
+**应用平台特定提示词结构：**
 
-**Kling Format:**
+**Kling格式：**
 ```
-[主体详细描述] + [动作描述] + [场景环境（如图生视频则简化）]
-```
-
-**Seedance Format:**
-```
-[Subject + Motion] + [Background + Motion] + [Camera + Motion]
+[主体详细描述] + [动作描述] + [场景环境（图生视频则简化）]
 ```
 
-**Veo Format:**
+**Seedance格式：**
 ```
-Subject: [detailed description]
-Cinematography: [lens specs + movement + composition + lighting]
-Audio: [sound effects + ambient + music] (optional)
+[主体+运动] + [背景+运动] + [镜头+运动]
 ```
 
-**Sora Format:**
+**Veo格式：**
 ```
-[Camera framing] + [Depth of field] + [Motion beats] + [Lighting and palette]
+Subject: [详细描述]
+Cinematography: [镜头参数+运动+构图+光线]
+Audio: [音效+环境音+音乐] (可选)
 ```
 
-**Generate bilingual structured output** (see Output Format below)
+**Sora格式：**
+```
+[镜头取景] + [景深] + [运动节奏] + [光线和色调]
+```
 
-### Phase 7: Iterative Refinement
+**生成双语结构化输出**（见下方输出格式）
 
-**Present prompt and ask:**
+### 阶段7：迭代优化
+
+**呈现提示词并询问：**
 ```
 ✅ 提示词已生成！
 
@@ -232,592 +232,389 @@ Audio: [sound effects + ambient + music] (optional)
 • 需要调整 - 告诉我具体调整方向
 ```
 
-**If "需要调整":**
+**如果"需要调整"：**
 
-**Identify adjustment type from user feedback:**
-- 动作相关: "太慢"/"太快"/"加强XX动作" → Adjust motion description
-- 光影相关: "太暖"/"太冷"/"更戏剧化" → Modify lighting/color
-- 镜头相关: "换个角度"/"改变运动方式" → Change cinematography
-- 细节相关: "加强XX"/"删除XX" → Add/remove specific elements
+**从用户反馈识别调整类型：**
+- 动作相关："太慢"/"太快"/"加强XX动作" → 调整运动描述
+- 光影相关："太暖"/"太冷"/"更戏剧化" → 修改光线/色彩
+- 镜头相关："换个角度"/"改变运动方式" → 改变摄影
+- 细节相关："加强XX"/"删除XX" → 添加/删除特定元素
 
-**Regenerate** only the affected sections, keep rest unchanged
+**重新生成**仅受影响的部分，其余保持不变
 
-**Loop** until user says "满意"
+**循环**直到用户说"满意"
 
 ---
 
-## Output Format
+## 输出格式
 
-### Structured Bilingual Template
+### 结构化双语模板
 
 ```markdown
-# 🎬 Video Prompt - {Platform Name}
+# 🎬 视频提示词 - {平台名称}
 
 ## 📋 基本信息 | Basic Info
-- **平台 Platform**: {Platform + Version}
+- **平台 Platform**: {平台+版本}
 - **场景类型 Scene Type**: {人物/风景/产品/动物/混合}
 - **图片模式 Image Mode**: {单图/首尾帧}
-- **创意方向 Creative Direction**: {mood, motion, style, narrative}
+- **创意方向 Creative Direction**: {情绪, 动作, 风格, 叙事}
 
 ---
 
 ## 📸 主体描述 | Subject Description
 
 ### 中文
-{Detailed subject description in Chinese: visual features, textures, details, emotional state, narrative role}
+{中文详细主体描述：视觉特征、纹理、细节、情感状态、叙事角色}
 
 ### English
-{Detailed subject description in English}
+{英文详细主体描述}
 
 ---
 
 ## 🎬 动作设计 | Motion & Dynamics
 
 ### 中文
-{Motion description in Chinese: primary motion (speed curve, inertia, weight), secondary motion (breathing, micro-expressions), timing control (fps, slow-motion)}
+{中文运动描述：主要动作（速度曲线、惯性、重量）、次要动作（呼吸、微表情）、时间控制（帧率、慢动作）}
 
 ### English
-{Motion description in English}
+{英文运动描述}
 
 ---
 
 ## 🎥 镜头语言 | Cinematography
 
 ### 中文
-{Cinematography in Chinese: lens specs (focal length, aperture, DOF), camera movement (trajectory, speed), composition (rule of thirds, visual balance), narrative function}
+{中文摄影：镜头参数（焦距、光圈、景深）、镜头运动（轨迹、速度）、构图（三分法、视觉平衡）、叙事功能}
 
 ### English
-{Cinematography in English}
+{英文摄影}
 
 ---
 
 ## 💡 光影设计 | Lighting & Atmosphere
 
 ### 中文
-{Lighting in Chinese: lighting setup (key/fill/rim), light quality (hard/soft, direction), color science (color temp, grading style, LUT references), atmospheric effects}
+{中文光线：光线布置（主光/补光/轮廓光）、光线质量（硬/软、方向）、色彩科学（色温、调色风格、LUT参考）、大气效果}
 
 ### English
-{Lighting in English}
+{英文光线}
 
 ---
 
 ## 🎨 真实感增强 | Realism Enhancement
 
 ### 中文
-{Realism in Chinese: physical accuracy (motion physics, material interaction), micro details (SSS, Fresnel, AO, GI), optical properties (motion blur, distortion, chromatic aberration), natural elements}
+{中文真实感：物理准确性（运动物理、材质交互）、微观细节（SSS、菲涅尔、AO、GI）、光学属性（运动模糊、畸变、色差）、自然元素}
 
 ### English
-{Realism in English}
+{英文真实感}
 
 ---
 
 ## 🎵 声音设计 | Sound Design
-*(Only for Veo/Seedance 2.0)*
+*（仅Veo/Seedance 2.0）*
 
 ### 中文
-{Sound in Chinese: ambient layers, sync sound effects, music mood}
+{中文声音：环境层、同步音效、音乐情绪}
 
 ### English
-{Sound in English}
+{英文声音}
 
 ---
 
 ## ⚙️ 技术参数建议 | Technical Parameters
 
-- **时长 Duration**: {suggested duration}
-- **分辨率 Resolution**: {suggested resolution}
-- **宽高比 Aspect Ratio**: {suggested ratio}
-- **帧率 Frame Rate**: {suggested fps}
-- **平台优化 Platform Optimization**: {platform-specific tips}
+- **时长 Duration**: {建议时长}
+- **分辨率 Resolution**: {建议分辨率}
+- **宽高比 Aspect Ratio**: {建议比例}
+- **帧率 Frame Rate**: {建议帧率}
+- **平台优化 Platform Optimization**: {平台特定提示}
 
 ---
 
 ## 📝 完整提示词 | Complete Prompt
 
 ### 中文版
-{Natural flowing paragraph combining all sections above in Chinese, ready to paste into platform}
+{将以上所有章节整合的自然段落，可直接粘贴到平台}
 
 ### English Version
-{Natural flowing paragraph combining all sections above in English, ready to paste into platform}
+{英文版自然段落}
 
 ---
 
 ## 🔄 调整建议 | Adjustment Options
 
 如需优化，可以：
-- ✨ 加强/减弱某个动作 Strengthen/weaken motion
-- 🎨 改变光影氛围或色调 Change lighting/color mood
-- 📹 调整镜头运动方式 Adjust camera movement
-- ⏱️ 修改动作速度或时长 Modify motion speed/duration
-- 💫 增加/删除某些细节 Add/remove details
+- ✨ 加强/减弱某个动作
+- 🎨 改变光影氛围或色调
+- 📹 调整镜头运动方式
+- ⏱️ 修改动作速度或时长
+- 💫 增加/删除某些细节
 
 请告诉我需要调整的方向！
 ```
 
-### Example: Character Scene
+---
 
-**Example output for reference** (人物场景示例):
+## 电影级分析框架
 
-```markdown
-# 🎬 Video Prompt - Kling AI 3.0
+### 第1层：视觉元素
 
-## 📋 基本信息
-- 平台：Kling AI 3.0
-- 场景类型：人物场景
-- 图片模式：首尾帧（2张）
-- 创意方向：温馨、缓慢优雅、电影感、叙事性
+**人物：**
+- 面部：骨骼结构、皮肤质感（毛孔、细纹、光泽）、微表情（眼睛、嘴角）
+- 身体：体型、姿态张力、肌肉状态、呼吸运动
+- 服装：材质物理（重量、褶皱、垂坠）、磨损细节
+- 头发：发丝纹理、光线穿透、动态响应（风、惯性）
 
-## 📸 主体描述 | Subject Description
+**环境：**
+- 空间结构：景深、透视、建筑细节
+- 材质：金属反射、木纹、织物编织、玻璃透射、水波纹
+- 大气：雾粒子、体积光、悬浮尘埃、热扭曲
+- 时间/天气：光线角度、色温、季节特征
 
-### 中文
-一位30岁左右的亚洲女性，细腻的皮肤质感可见微弱的毛孔和自然光泽，深棕色眼眸中透出温柔的情感，目光注视镜头外的某处，嘴角微扬带着若有若无的微笑。齐肩黑色直发，发丝纹理清晰，边缘有自然的光线穿透效果。穿着米色羊绒毛衣，材质柔软蓬松，有轻微的编织纹理和自然褶皱，展现真实的面料重量感。
+**产品：**
+- 材质质量：金属光泽、织物纹理、透明度、反射
+- 细节特写：产品特征、品牌元素、工艺
+- 光效：高光、反射、阴影、轮廓
 
-### English
-An Asian woman in her early 30s, with delicate skin texture showing subtle pores and natural luminosity. Deep brown eyes convey gentle emotion, gazing beyond the camera with a barely-there smile at the corners of her mouth. Shoulder-length straight black hair with visible strand texture and natural light transmission at the edges. Wearing a beige cashmere sweater with soft, fluffy texture, visible knit patterns and natural wrinkles that convey authentic fabric weight.
+**动物：**
+- 毛发/羽毛纹理：蓬松度、光泽、细节
+- 自然运动：步态、奔跑、跳跃、行为模式
+- 表情：眼神、耳朵、尾巴、肢体语言
 
-## 🎬 动作设计 | Motion & Dynamics
+### 第2层：摄影
 
-### 中文
-【首帧→尾帧过渡】主动作：头部缓慢从45度侧面转向正面（2秒），遵循自然的颈部转动惯性，先慢后快再减速。次要动作：眼神提前0.3秒先行，随后头部跟随；发丝因惯性滞后0.2秒飘动，展现真实的物理重量感。微表情：微笑逐渐加深，眼角产生自然的细纹，眼神从思考状态过渡到专注凝视。呼吸节奏：胸腔轻微起伏（24fps节奏），肩膀有微妙的上下律动。
+**焦距：**
+- 广角（16-35mm）：夸张透视、环境叙事
+- 标准（35-50mm）：自然视野、人眼视角
+- 人像（50-85mm）：特写、情感捕捉
+- 长焦（85-200mm+）：压缩空间、主体隔离
 
-### English
-【First→Last Frame】Primary: Head slowly turns from 45° profile to frontal (2s), natural neck rotation inertia - slow start, accelerate, decelerate. Secondary: Eyes lead 0.3s ahead, hair lags 0.2s due to inertia showing real physical weight. Micro-expressions: Smile deepens gradually, natural crow's feet at eye corners, gaze transitions from contemplative to focused. Breathing: Subtle chest rise/fall (24fps), delicate shoulder movement.
+**光圈&景深：**
+- f/1.4-2.8：浅景深、主体隔离、奶油焦外
+- f/4-5.6：适中景深、主体+环境
+- f/8-16：深景深、风景叙事
 
-[... continue with other sections ...]
-```
+**帧率：**
+- 24fps：电影标准、自然运动模糊
+- 48-60fps：流畅运动、体育/动作
+- 120fps+：慢动作、时间扩展、细节放大
+
+**镜头运动：**
+- 推拉/变焦：情感强化、焦点转移
+- 摇移：空间揭示、关系建立
+- 跟踪：角色陪伴、动态叙事
+- 摇臂：视角变化、宏伟感
+- 手持：纪录片感、紧张感
+- 斯坦尼康：流畅长镜头、沉浸跟随
+- 航拍/无人机：俯瞰视角、空间宏伟
+
+### 第3层：光线美学
+
+**光线布置：**
+- 主光：主要照明、定义形状和纹理
+- 补光：阴影填充、对比控制
+- 轮廓/背光：主体分离、边缘定义
+- 环境光：氛围、色调统一
+
+**光线质量：**
+- 硬光：强烈阴影、高对比、戏剧性
+- 软光：柔和过渡、低对比、自然
+- 方向性：顶光/侧光/底光情感暗示
+
+**色彩科学：**
+- 色温：暖（日落、室内）vs 冷（黎明、医院）
+- 色彩情绪：橙蓝对比、单色
+- LUT/调色：胶片模拟、LOG色彩空间、达芬奇风格
+- 胶片：柯达Portra、富士Velvia、电影胶片
+
+### 第4层：物理真实感
+
+**运动物理：**
+- 惯性&重量：加速、减速、动量保持
+- 重力响应：下落、抛物线、着陆缓冲
+- 碰撞反馈：接触变形、反弹、能量转移
+
+**微观真实感：**
+- 运动模糊：方向、速度可视化
+- 焦点呼吸：对焦改变时景深微调
+- 镜头畸变：广角桶形、长焦枕形
+- 色差&衍射：光学物理
+
+**材质交互：**
+- SSS（次表面散射）：皮肤、蜡烛、大理石半透明
+- 菲涅尔反射：边缘反射增强（水、玻璃、皮革）
+- AO（环境光遮蔽）：缝隙阴影、接触阴影
+- GI（全局光照）：间接光反弹、颜色渗透
+
+### 第5层：叙事&情感
+
+**情感设计：**
+- 镜头高度：平视（平等）、仰角（崇高）、俯角（渺小）
+- 运动速度：慢推（紧张）、快速摇（混乱）
+- 焦点控制：变焦转移注意、失焦表达困惑
+- 负空间：构图留白、孤独感
+
+**时间控制：**
+- 慢动作：细节放大、情感延展、戏剧高潮
+- 快动作：时间压缩、流逝感、蒙太奇
+- 定格：时间冻结、关键瞬间
+
+**声音设计（Veo/Seedance 2.0）：**
+- 环境层：远景（城市噪音）、中景（人声）、近景（呼吸）
+- 同步音效：脚步、布料摩擦、风声、水声
+- 音乐情绪：配乐风格、节奏匹配
 
 ---
 
-## Cinema-Grade Analysis Framework
+## 平台特定提示词结构
 
-### Layer 1: Visual Elements
+### Kling AI（可灵）
 
-**人物 Character:**
-- Face: bone structure, skin texture (pores, fine lines, sheen), micro-expressions (eyes, mouth corners)
-- Body: physique, postural tension, muscle state, breathing movement
-- Clothing: material physics (weight, drape, wrinkles), wear details
-- Hair: strand texture, light transmission, dynamic response (wind, inertia)
+**核心公式：** 主体 + 运动 + 场景
 
-**环境 Environment:**
-- Spatial structure: depth, perspective, architectural details
-- Materials: metal reflections, wood grain, fabric weave, glass transmission, water ripples
-- Atmospheric: fog particles, volumetric light, suspended dust, heat distortion
-- Time/weather: light angle, color temperature, seasonal traits
+**特点：**
+- 支持多主体多动作，顺序列出
+- 图生视频：场景已存在，专注主体+运动
+- 对数字不敏感，避免具体数量
+- 复杂物理困难（弹跳球）
 
-**产品 Product:**
-- Material quality: metallic sheen, fabric texture, transparency, reflections
-- Detail close-ups: product features, brand elements, craftsmanship
-- Light effects: highlights, reflections, shadows, contours
-
-**动物 Animal:**
-- Fur/feather texture: fluffiness, sheen, detail
-- Natural motion: gait, running, jumping, behavioral patterns
-- Expression: eyes, ears, tail, body language
-
-### Layer 2: Cinematography
-
-**Focal Length:**
-- Wide (16-35mm): exaggerated perspective, environmental narrative
-- Standard (35-50mm): natural view, human eye perspective
-- Portrait (50-85mm): close-up, emotional capture
-- Telephoto (85-200mm+): compressed space, subject isolation
-
-**Aperture & DOF:**
-- f/1.4-2.8: shallow DOF, subject isolation, creamy bokeh
-- f/4-5.6: moderate DOF, subject + environment
-- f/8-16: deep DOF, landscape narrative
-
-**Frame Rate:**
-- 24fps: cinema standard, natural motion blur
-- 48-60fps: smooth motion, sports/action
-- 120fps+: slow-motion, time expansion, detail magnification
-
-**Camera Movement:**
-- Dolly/Zoom: emotional intensification, focus shift
-- Pan/Tilt: spatial reveal, relationship establishment
-- Tracking: character accompaniment, dynamic narrative
-- Crane/Jib: perspective change, grandeur
-- Handheld: documentary feel, tension
-- Steadicam: smooth long-take, immersive follow
-- Aerial/Drone: god's eye view, spatial majesty
-
-### Layer 3: Lighting Aesthetics
-
-**Lighting Setup:**
-- Key Light: primary illumination, defines shape and texture
-- Fill Light: shadow fill, contrast control
-- Rim/Back Light: subject separation, edge definition
-- Ambient: atmosphere, tonal unity
-
-**Light Quality:**
-- Hard light: strong shadows, high contrast, dramatic
-- Soft light: gentle transitions, low contrast, natural
-- Directionality: top/side/bottom light emotional cues
-
-**Color Science:**
-- Color temperature: warm (sunset, indoor) vs cool (dawn, hospital)
-- Color mood: orange-teal contrast, monochrome
-- LUT/Grading: film emulation, LOG color space, DaVinci style
-- Film stock: Kodak Portra, Fuji Velvia, Cinestill
-
-### Layer 4: Physical Realism
-
-**Motion Physics:**
-- Inertia & weight: acceleration, deceleration, momentum preservation
-- Gravity response: falling, parabola, landing cushion
-- Collision feedback: contact deformation, bounce, energy transfer
-
-**Micro Realism:**
-- Motion blur: direction, speed visualization
-- Focus breathing: DOF micro-adjustment during focus change
-- Lens distortion: wide barrel, tele pincushion
-- Chromatic aberration & diffraction: optical physics
-
-**Material Interaction:**
-- SSS (Subsurface Scattering): skin, candles, marble semi-transparency
-- Fresnel reflection: edge reflection enhancement (water, glass, leather)
-- AO (Ambient Occlusion): crevice darkness, contact shadows
-- GI (Global Illumination): indirect light bounce, color bleeding
-
-### Layer 5: Narrative & Emotion
-
-**Emotional Design:**
-- Camera height: eye-level (equality), low-angle (noble), high-angle (smallness)
-- Motion speed: slow push (tension), fast whip (chaos)
-- Focus control: rack focus shifts attention, defocus expresses confusion
-- Negative space: compositional void, loneliness
-
-**Time Control:**
-- Slow motion: detail magnification, emotional extension, dramatic climax
-- Fast motion: time compression, passage sense, montage
-- Freeze frame: time freeze, key moment
-
-**Sound Design (Veo/Seedance 2.0):**
-- Ambient layers: distant (city noise), mid (voices), close (breathing)
-- Sync SFX: footsteps, fabric rustle, wind, water
-- Music mood: score style, rhythm matching
-
----
-
-## Platform-Specific Prompt Structures
-
-### Kling AI (可灵)
-
-**Core Formula:** 主体 + 运动 + 场景
-
-**Characteristics:**
-- Supports multi-subject multi-motion, list sequentially
-- Image-to-video: scene exists, focus on subject + motion
-- Not sensitive to numbers, avoid specific quantities
-- Difficult with complex physics (bouncing balls)
-
-**Structure:**
+**结构：**
 ```
-[Detailed subject] + [Motion description] + [Scene environment (simplified for image-to-video)]
+[详细主体] + [运动描述] + [场景环境（图生视频简化）]
 ```
 
-**Example:**
+**示例：**
 ```
 一位年轻女性，穿着白色连衣裙，长发随风飘动，缓慢转身微笑，柔和的自然光照射，温暖的午后氛围。镜头缓慢推进，85mm镜头，浅景深。
 ```
 
-### Seedance (字节)
+### Seedance（字节）
 
-**Core Structure:** Subject + Motion, Background + Motion, Camera + Motion
+**核心结构：** 主体+运动，背景+运动，镜头+运动
 
-**Characteristics:**
-- Strong camera language: pan, aerial, zoom, track, follow, handheld
-- Detailed character: appearance, clothing, posture
-- Multi-shot transitions: "Cut to" / "Camera switching"
-- No negative prompts support
+**特点：**
+- 强镜头语言：摇移、航拍、变焦、跟踪、跟随、手持
+- 详细人物：外观、服装、姿态
+- 多镜头转场："切至"/"镜头切换"
+- 不支持负面提示词
 
-**Structure:**
+**结构：**
 ```
-[Subject + Motion] + [Background + Motion] + [Camera + Motion]
+[主体+运动] + [背景+运动] + [镜头+运动]
 ```
 
-**Example:**
+**示例：**
 ```
 一位30岁亚洲女性，穿着米色毛衣，缓慢转头面向镜头，微笑浮现。背景是柔和的室内窗光，光线温暖。相机缓慢dolly-in推进，85mm镜头，浅景深，斯坦尼康级别稳定运动。
 ```
 
 ### Google Veo 3.1
 
-**Core Elements:** Subject + Cinematography + Audio
+**核心元素：** Subject + Cinematography + Audio
 
-**Characteristics:**
-- Understands professional cinematography and film production terms
-- Supports detailed Cinematography (camera movement, composition, lens/focus)
-- Supports synchronized audio generation
-- 720p/1080p output
+**特点：**
+- 理解专业摄影和电影制作术语
+- 支持详细Cinematography（镜头运动、构图、镜头/焦点）
+- 支持同步音频生成
+- 720p/1080p输出
 
-**Structure:**
+**结构：**
 ```
-Subject: [detailed description]
-Cinematography: [camera movement + composition + lens specs + lighting]
-Audio: [SFX + ambient + music mood] (optional)
-```
-
-**Example:**
-```
-Subject: An Asian woman in her 30s, wearing a beige cashmere sweater, slowly turning her head towards camera with a gentle smile emerging.
-
-Cinematography: 85mm medium telephoto lens, f/1.8 aperture, shallow depth of field with creamy bokeh. Slow dolly-in camera movement, Steadicam-smooth. Soft natural window light from 45-degree left, warm color temperature 4500K, Rembrandt lighting style.
-
-Audio: Subtle ambient room tone, soft fabric rustle, gentle breathing.
+Subject: [详细描述]
+Cinematography: [镜头运动+构图+镜头参数+光线]
+Audio: [音效+环境音+音乐情绪]（可选）
 ```
 
 ### OpenAI Sora 2
 
-**Core Method:** Describe like storyboard shots
+**核心方法：** 像分镜稿一样描述
 
-**Characteristics:**
-- Recommend storyboard description: framing + DOF + motion beats + lighting/palette
-- Shorter clips more reliable, suggest stitching 4-8s segments
-- Supports Storyboard mode, frame-by-frame construction
-- 4/8/12s duration options
+**特点：**
+- 推荐分镜描述：取景+景深+运动节奏+光线/色调
+- 较短片段更可靠，建议拼接4-8秒片段
+- 支持Storyboard模式，逐帧构建
+- 4/8/12秒时长选项
 
-**Structure:**
+**结构：**
 ```
-[Camera framing] + [DOF control] + [Motion beats] + [Lighting and palette]
-```
-
-**Example:**
-```
-Medium close-up shot of an Asian woman in her 30s, framed with rule of thirds, eyes on upper third line. Shallow depth of field, f/1.8, background softly blurred. She slowly turns her head from profile to frontal view over 2 seconds, smile gradually forming. Soft window light from left at 4500K, warm golden hour palette, natural skin tones. 24fps cinematic motion blur.
+[镜头取景] + [景深控制] + [运动节奏] + [光线和色调]
 ```
 
 ---
 
-## Best Practices
+## 最佳实践
 
-### Always Do
+### 始终执行
 
-✅ **Fetch platform updates at start** - Ensures prompts match latest capabilities
-✅ **Analyze images with vision** - Don't guess, use Read tool to see actual content
-✅ **Identify scene type first** - Apply appropriate strategy (人物/风景/产品/动物)
-✅ **Ask creative direction** - User intent shapes the prompt
-✅ **Use professional terminology** - Specific lens/camera/lighting terms
-✅ **Provide bilingual output** - Chinese + English for all sections
-✅ **Include complete prompt** - Structured sections + ready-to-paste paragraph
-✅ **Support iteration** - Allow refinement until satisfied
+✅ **启动时获取平台更新** - 确保提示词匹配最新功能
+✅ **用视觉分析图片** - 不要猜测，使用Read工具查看实际内容
+✅ **先识别场景类型** - 应用适当策略（人物/风景/产品/动物）
+✅ **询问创意方向** - 用户意图塑造提示词
+✅ **使用专业术语** - 具体镜头/相机/光线术语
+✅ **提供双语输出** - 所有章节中英文
+✅ **包含完整提示词** - 结构化章节+即用段落
+✅ **支持迭代** - 允许优化直到满意
 
-### Never Do
+### 绝不执行
 
-❌ **Skip platform capability check** - Outdated info = wrong prompts
-❌ **Assume scene type** - Always analyze image to determine
-❌ **Use vague equipment terms** - "professional camera" → specify "85mm f/1.8"
-❌ **Omit physics/realism** - SSS, Fresnel, motion blur make it cinema-grade
-❌ **Ignore platform differences** - Each has unique prompt structure
-❌ **Generate without creative input** - Must understand user's intended mood/style
-❌ **Provide only English or only Chinese** - Must be bilingual
+❌ **跳过平台能力检查** - 过时信息=错误提示词
+❌ **假设场景类型** - 始终分析图片确定
+❌ **使用模糊设备术语** - "专业相机"→指定"85mm f/1.8"
+❌ **省略物理/真实感** - SSS、菲涅尔、运动模糊造就电影级
+❌ **忽略平台差异** - 每个都有独特提示词结构
+❌ **不询问创意输入就生成** - 必须理解用户意图的情绪/风格
+❌ **只提供英文或只提供中文** - 必须双语
 
-## Common Mistakes (Anti-Patterns)
+## 常见错误（反模式）
 
-| Mistake | What Happens | Solution |
-|---------|--------------|----------|
-| Skipping WebSearch | Uses outdated platform info | Always search at startup |
-| Not identifying scene | Generic prompt, not optimized | Classify: 人物/风景/产品/动物 |
-| Vague cinematography | Lacks professional quality | Use specific: "85mm f/1.8 dolly-in" |
-| Missing physics details | Output looks artificial | Add SSS, Fresnel, motion blur, AO |
-| Single language only | User can't use on both platforms | Always bilingual CN+EN |
-| No iterative support | Can't refine if not perfect | Allow adjustment requests |
-| Wrong platform structure | Platform rejects or misinterprets | Follow platform-specific format |
+| 错误 | 发生情况 | 解决方案 |
+|------|---------|---------|
+| 跳过WebSearch | 使用过时平台信息 | 启动时始终搜索 |
+| 不识别场景 | 通用提示词，未优化 | 分类：人物/风景/产品/动物 |
+| 模糊摄影 | 缺乏专业质量 | 使用具体："85mm f/1.8 dolly-in" |
+| 缺少物理细节 | 输出看起来人工 | 添加SSS、菲涅尔、运动模糊、AO |
+| 单一语言 | 用户无法在两个平台使用 | 始终双语CN+EN |
+| 不支持迭代 | 不完美无法优化 | 允许调整请求 |
+| 错误平台结构 | 平台拒绝或误解 | 遵循平台特定格式 |
 
-## Critical Success Factors
+## 关键成功因素
 
-**For Photorealistic Output:**
-- Specify real camera equipment (Leica M10, 85mm f/1.4)
-- Include film stock references (Kodak Portra 400)
-- Describe micro-details (pores, fabric weave, individual hair strands)
-- Add physical realism (SSS, Fresnel, AO, motion blur)
-- Use specific lighting ratios and color temps (4500K, Rembrandt style)
+**照片级真实输出：**
+- 指定真实相机设备（Leica M10、85mm f/1.4）
+- 包含胶片参考（柯达Portra 400）
+- 描述微观细节（毛孔、织物编织、单根发丝）
+- 添加物理真实感（SSS、菲涅尔、AO、运动模糊）
+- 使用具体光比和色温（4500K、伦勃朗风格）
 
-**For Facial/Subject Consistency:**
-- Explicitly state "preserve facial features exactly" for first/last frame
-- Describe bone structure, not just "pretty face"
-- Include micro-expressions and natural imperfections
-- Specify motion inertia (eyes lead, head follows, hair lags)
+**面部/主体一致性：**
+- 对首尾帧明确声明"精确保留面部特征"
+- 描述骨骼结构，不只是"漂亮脸蛋"
+- 包含微表情和自然瑕疵
+- 指定运动惯性（眼先行、头跟随、发滞后）
 
-**For Natural Motion:**
-- Describe acceleration curves (slow start, accelerate, decelerate)
-- Include secondary motion (breathing, hair, fabric)
-- Specify timing (0.3s eye lead, 0.2s hair lag)
-- Reference frame rate (24fps natural blur)
+**自然运动：**
+- 描述加速曲线（慢启动、加速、减速）
+- 包含次要运动（呼吸、头发、织物）
+- 指定时间（0.3秒眼先行、0.2秒发滞后）
+- 参考帧率（24fps自然模糊）
 
 ---
 
-## Edge Cases & Error Handling
+## 与其他技能集成
 
-### Platform Update Failures
+**互补：**
+- `image-prompt-generator` - 用于静态图像生成（非视频）
+- 可以使用image-prompt-generator输出图像作为video-prompt-generator输入
 
-**If WebSearch fails to fetch platform info:**
-
+**工作流：**
 ```
-⚠️ 无法获取最新平台信息，使用基准知识（可能不是最新）
-
-继续使用以下基准信息：
-• Kling AI 3.0 - 支持首尾帧，15秒，4K
-• Seedance 2.0 - 支持首尾帧，强镜头语言
-• Veo 3.1 - 支持首尾帧，720p/1080p
-• Sora 2 - Storyboard模式，4/8/12秒
-```
-
-**Proceed with baseline** from Platform Capabilities Reference table
-
-### Image Analysis Failures
-
-**If Read tool cannot access image:**
-
-```
-❌ 无法读取图片：{error_message}
-
-请检查：
-• 路径是否正确
-• 文件是否存在
-• 是否有读取权限
-• URL 是否可访问
-
-请重新提供图片地址：
-```
-
-**If image is very low quality/unclear:**
-
-```
-⚠️ 图片质量较低，可能影响分析准确性
-
-检测到的问题：{resolution/blur/noise}
-
-建议：
-• 提供更高分辨率图片以获得最佳效果
-• 继续使用当前图片（提示词可能不够精确）
-
-是否继续？
-```
-
-### Ambiguous Scene Type
-
-**If scene contains multiple types (混合场景):**
-
-```
-🔍 检测到混合场景：{detected_elements}
-
-主要元素：
-• 人物：{percentage}%
-• 风景：{percentage}%
-• 产品：{percentage}%
-
-将应用混合策略，平衡各元素描述权重。
-主要聚焦：{primary_element}
-```
-
-**Strategy:** Identify primary subject, apply that scene strategy, incorporate other elements as secondary
-
-### User Provides Invalid Input
-
-**If platform selection not 1-4:**
-
-```
-❌ 无效选择，请输入 1-4 之间的数字
-
-请重新选择目标平台：
-```
-
-**If creative direction unclear:**
-
-```
-我理解你希望：{paraphrased_intent}
-
-是否正确？如果不对，请更详细说明你期望的：
-• 情绪/氛围
-• 动作风格
-• 镜头感觉
-```
-
-### Iteration Adjustment Unclear
-
-**If user says "adjust" but doesn't specify what:**
-
-```
-请告诉我具体需要调整什么方面：
-
-• 动作（速度、幅度、节奏）
-• 光影（色温、光质、氛围）
-• 镜头（角度、运动方式、焦距）
-• 细节（增加什么、删除什么）
-
-或直接描述期望的改变：
-```
-
-### Platform Limitations
-
-**If user requests unsupported feature:**
-
-```
-⚠️ {Platform} 当前不支持：{requested_feature}
-
-替代方案：
-• {Alternative_1}
-• {Alternative_2}
-
-是否采用替代方案？
+用户 → image-prompt-generator → 生成参考图
+     → video-prompt-generator → 动画化图片
 ```
 
 ---
 
-## Testing Recommendations
-
-**Test each platform:**
-- Kling: Test with 1 image and 2 images (first/last frame)
-- Seedance: Test camera movement descriptions
-- Veo: Test with audio requirements
-- Sora: Test single image Storyboard mode
-
-**Test each scene type:**
-- 人物场景: Portrait with facial expressions
-- 风景场景: Landscape with atmospheric effects
-- 产品场景: Product rotation/reveal
-- 动物场景: Pet with natural behaviors
-
-**Test iteration:**
-- Request motion adjustment
-- Request lighting change
-- Request camera angle modification
-- Verify only requested parts change
-
-## Integration with Other Skills
-
-**Complements:**
-- `@image-prompt-generator` - For still image generation (not video)
-- Can use image-prompt-generator output images as video-prompt-generator input
-
-**Workflow:**
-```
-User → image-prompt-generator → Generate reference image
-     → video-prompt-generator → Animate the image
-```
-
-## Success Metrics
-
-**Skill succeeds when:**
-- ✅ Platform info is current (fetched at runtime)
-- ✅ Scene type correctly identified (人物/风景/产品/动物)
-- ✅ Prompt uses professional cinematography terminology
-- ✅ Output is bilingual (Chinese + English)
-- ✅ Structured sections + complete paragraph both provided
-- ✅ Platform-specific format correctly applied
-- ✅ User can iterate until satisfied
-- ✅ Generated video (when user creates it) matches prompt intent
-
-**Quality indicators:**
-- Uses specific equipment names (85mm f/1.8, not "telephoto lens")
-- Includes physics details (SSS, Fresnel, motion blur)
-- Describes motion with timing (2s transition, 0.3s eye lead)
-- References cinematography (Rembrandt lighting, dolly-in, rule of thirds)
-- Specifies technical params (24fps, 4K, 4500K color temp)
-
----
-
-**Version:** 1.0
-**Last Updated:** 2026-02-10
-**Status:** Implementation Complete
+**版本：** 1.0
+**最后更新：** 2026-02-10
+**状态：** 实现完成

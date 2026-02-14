@@ -1,9 +1,9 @@
 ---
-name: video-knowledge-extractor
-description: 分析本地视频内容，提炼总结成完整准确的知识库文章。支持自动转录、智能分类、繁简转换，生成符合 Obsidian 格式的结构化文档。
+name: obsidian-knowledge-writer
+description: 当用户需要分析本地视频内容并生成知识库文章时使用，支持视频转录、内容分析、智能分类，输出为Obsidian格式的结构化文档
 ---
 
-# Video Knowledge Extractor
+# 知识库文档生成器
 
 ## 概述
 

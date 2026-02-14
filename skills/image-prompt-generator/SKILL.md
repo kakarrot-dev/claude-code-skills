@@ -1,175 +1,175 @@
 ---
 name: image-prompt-generator
-description: Use when generating image prompts for AI models like Gemini Image, especially when dealing with reference images requiring subject consistency, photorealistic quality, or avoiding AI-generated aesthetics
+description: 当用户需要为AI图像生成模型（如Gemini Image）创建提示词时使用，特别适用于需要参考图主体一致性、照片级真实感、或避免AI生成美学的场景
 ---
 
-# Image Prompt Generator
+# 图像提示词生成器
 
-## Overview
+## 概述
 
-Generate photography-grade, anti-AI image prompts for models like Gemini Image. Ensures subject consistency across reference images and emphasizes photorealism through technical photography parameters.
+为AI图像生成模型（如Gemini Image）生成摄影级、反AI美学的提示词。通过技术摄影参数确保参考图主体一致性，强调照片真实感。
 
-## When to Use
+## 使用场景
 
-Use when:
-- User requests image prompts for AI image generation
-- Reference images provided (1-5 images)
-- Need to maintain specific subject features (face, objects)
-- Goal is photorealistic, not AI-generated aesthetic
-- Target model: Gemini Image, DALL-E, Midjourney, etc.
+适用于：
+- 用户请求生成AI图像提示词
+- 提供了参考图（1-5张）
+- 需要保持特定主体特征（人脸、物体）
+- 目标是照片真实感，而非AI生成美学
+- 目标模型：Gemini Image、DALL-E、Midjourney等
 
-## Critical Anti-Patterns from Testing
+## 测试发现的关键反模式
 
-Testing revealed Claude consistently makes these mistakes WITHOUT this skill:
+测试表明，没有此技能时Claude会持续犯这些错误：
 
-| Failure Pattern | What Happens | Impact |
-|-----------------|--------------|--------|
-| Missing subject preservation | Describes features but no explicit "preserve exactly" instruction | Subject changes in generation |
-| No anti-AI strategies | Omits grain, imperfection, real camera specs | Output looks AI-generated |
-| Missing negative prompts | No explicit "avoid" section | Model adds unwanted AI artifacts |
-| Vague equipment | "professional camera" instead of "Leica M10" | Generic digital look |
-| Missing technical details | No f-stop, color temperature, lighting ratio | Flat, unrealistic lighting |
-| No structured analysis | Direct output, no confirmation workflow | User can't verify approach |
+| 失败模式 | 发生情况 | 影响 |
+|---------|---------|------|
+| 缺少主体保留指令 | 描述特征但没有明确的"精确保留"指令 | 生成时主体发生变化 |
+| 缺少反AI策略 | 省略颗粒感、瑕疵、真实相机参数 | 输出看起来像AI生成 |
+| 缺少负面提示词 | 没有明确的"避免"部分 | 模型添加不需要的AI痕迹 |
+| 模糊的设备描述 | "专业相机"而非"Leica M10" | 通用的数码外观 |
+| 缺少技术细节 | 没有光圈、色温、光比 | 平淡、不真实的光线 |
+| 缺少结构化分析 | 直接输出，无确认工作流 | 用户无法验证方法 |
 
-## Workflow
-
-```
-1. Analyze Reference Images (if provided)
-   └─> Tag each as: [CORE SUBJECT] or [REFERENCE ELEMENT]
-   └─> Show analysis → Ask user to confirm
-
-2. Determine User Goal
-   └─> Check user's initial request:
-       ├─ Contains "similar"/"类似"/"same style" → Generate similar to reference
-       ├─ Contains specific changes → Use those changes
-       └─ No goal specified → Ask "What image do you want to generate?"
-
-   CRITICAL: Don't ask for goal if user already specified it!
-
-3. Generate Structured Bilingual Prompt
-   └─> Follow EXACT section structure below
-
-4. Present to User
-   └─> Ask: Continue or adjust?
-```
-
-## Mandatory Prompt Structure
-
-**CRITICAL: Every prompt MUST have these sections in this order:**
-
-### English Version (for AI model)
+## 工作流程
 
 ```
-**[Subject Preservation]** (if core subject exists)
-Preserve exactly the [facial features/object characteristics] from Image 1,
-with absolutely no modifications. Keep [specific details] identical.
+1. 分析参考图（如果提供）
+   └─> 为每张图打标签：【核心主体】或【参考元素】
+   └─> 展示分析 → 请用户确认
 
-**[Core Description]**
-[Detailed subject description with applied changes]
+2. 确定用户目标
+   └─> 检查用户的初始请求：
+       ├─ 包含"相似"/"类似"/"same style" → 生成相似的
+       ├─ 包含具体修改 → 使用这些修改
+       └─ 未指定目标 → 询问"你想生成什么样的图片？"
 
-**[Scene & Composition]**
-[Environment, composition method, framing, perspective]
+   关键：如果用户已经指定目标，不要再问！
 
-**[Lighting & Atmosphere]**
-[Light type, direction, quality, lighting ratio (2:1, 3:1), color temp (4500K), mood]
+3. 生成结构化双语提示词
+   └─> 严格遵循下面的章节结构
 
-**[Photography Technical Parameters]**
-- Lens: [specific focal length] (e.g., 85mm f/1.4, Carl Zeiss Planar 85mm)
-- Aperture: [f-stop with depth effect]
-- Camera: [real brand/model] (e.g., Leica M10, Canon 5D Mark IV, Sony A7R IV)
-- Film aesthetic: [film stock] (e.g., Kodak Portra 400, Fujifilm Pro 400H)
-- Grain: Subtle natural film grain
-- Sensor: Full-frame 24MP
-- Real photography, not CGI, natural imperfections
-
-**[Style Direction]**
-[Photography genre, reference photographers if relevant, aesthetic positioning]
-
-**[Negative Prompts]**
-Avoid: AI-generated look, over-saturation, over-sharpening, plastic skin texture,
-flawless perfection, digital artifacts, HDR effect
+4. 呈现给用户
+   └─> 询问：继续还是调整？
 ```
 
-### Chinese Version (for user understanding)
+## 必需的提示词结构
 
-同样的结构，用中文表达。
+**关键：每个提示词必须按此顺序包含以下章节：**
 
-## Anti-AI Techniques (Must Include)
-
-**Every prompt must include at least 3 of these:**
-
-1. **Real Equipment**
-   - Cameras: Leica M10/M11, Canon 5D Mark IV, Sony A7R IV, Nikon D850, Fujifilm XT5
-   - Lenses: Carl Zeiss 85mm f/1.4, Canon EF 50mm f/1.2L, Sigma Art 35mm f/1.4
-   - Film: Kodak Portra 400/800, Fujifilm Pro 400H, Cinestill 800T
-
-2. **Natural Imperfections**
-   - "natural skin texture with visible pores"
-   - "subtle film grain"
-   - "moderate noise, ISO 800"
-   - "soft gradation, not oversaturated"
-   - "natural color balance, slight color cast"
-
-3. **Reality Assertions**
-   - "real photography, not CGI"
-   - "shot by professional photographer"
-   - "natural scene, candid moment"
-   - "authentic lighting, uneven natural light"
-
-4. **Technical Specificity**
-   - Lighting ratio: 2:1 (soft), 3:1 (moderate), 4:1+ (dramatic)
-   - Color temperature: 3200K (warm), 4500K (neutral), 5500K (daylight), 6500K (cool)
-   - Specific f-stops: f/1.2-1.4 (ultra shallow), f/1.8-2.0 (shallow), f/5.6-8 (deep)
-
-## Reference Image Analysis Format
-
-When analyzing images, use this exact format:
+### 英文版（给AI模型）
 
 ```
-📸 Image 1 Analysis
-- Subject: [what is it]
-- Classification: 【CORE SUBJECT】Must maintain consistency
-- Technical: [depth of field, focal length effect, composition]
-- Lighting: [type, direction, quality]
-- Style: [aesthetic, mood]
+**【主体保留】**（如果存在核心主体）
+精确保留图1中的【面部特征/物体特征】，
+绝对不做任何修改。保持【具体细节】完全一致。
 
-📸 Image 2 Analysis
-- Subject: [what is it]
-- Classification: 【REFERENCE ELEMENT】Can be modified/combined
-- Key features: [relevant attributes]
-- Style: [aesthetic notes]
+**【核心描述】**
+【应用修改后的详细主体描述】
 
-Please confirm:
-✓ Analysis accurate, continue
-✗ Need adjustment (please specify)
+**【场景与构图】**
+【环境、构图方法、取景、视角】
+
+**【光线与氛围】**
+【光线类型、方向、质量、光比（2:1, 3:1）、色温（4500K）、情绪】
+
+**【摄影技术参数】**
+- 镜头：【具体焦距】（例如：85mm f/1.4, Carl Zeiss Planar 85mm）
+- 光圈：【光圈值及景深效果】
+- 相机：【真实品牌/型号】（例如：Leica M10, Canon 5D Mark IV, Sony A7R IV）
+- 胶片美学：【胶片类型】（例如：Kodak Portra 400, Fujifilm Pro 400H）
+- 颗粒感：自然细腻的胶片颗粒
+- 传感器：全画幅24MP
+- 真实摄影，非CGI，自然瑕疵
+
+**【风格方向】**
+【摄影类型、参考摄影师（如相关）、美学定位】
+
+**【负面提示词】**
+避免：AI生成外观、过度饱和、过度锐化、塑料皮肤质感、
+完美无瑕、数字痕迹、HDR效果
 ```
 
-## Common Mistakes
+### 中文版（给用户理解）
 
-| Mistake | Fix |
-|---------|-----|
-| "Preserve features" (weak) | "Preserve exactly the facial features... with absolutely no modifications" |
-| No negative prompts | Always include **[Negative Prompts]** section |
-| "professional camera" | "Leica M10 with Carl Zeiss 85mm f/1.4" |
-| "good lighting" | "Soft window light from left, 2:1 lighting ratio, 4500K color temperature" |
-| Skip user confirmation | Always show analysis → wait for confirmation |
-| Missing section | Check all 7 sections present (Subject Preservation, Core, Scene, Lighting, Technical, Style, Negative) |
-| Asking for goal when already specified | If user said "similar"/"类似", don't ask again - proceed to generate |
+相同的结构，用中文表达。
 
-## Quick Reference: Prompt Checklist
+## 反AI技术（必须包含）
 
-Before presenting prompt to user, verify:
-- [ ] All 7 mandatory sections present (or 6 if no core subject)
-- [ ] Subject preservation uses "preserve exactly" + "absolutely no modifications"
-- [ ] At least 3 anti-AI techniques included
-- [ ] Specific camera/lens/film mentioned (not generic)
-- [ ] Lighting includes ratio + color temp numbers
-- [ ] Negative prompts section exists
-- [ ] Bilingual output (English + Chinese)
-- [ ] User confirmed reference image analysis (if images provided)
+**每个提示词必须包含至少3项：**
 
-## Real-World Impact
+1. **真实设备**
+   - 相机：Leica M10/M11, Canon 5D Mark IV, Sony A7R IV, Nikon D850, Fujifilm XT5
+   - 镜头：Carl Zeiss 85mm f/1.4, Canon EF 50mm f/1.2L, Sigma Art 35mm f/1.4
+   - 胶片：Kodak Portra 400/800, Fujifilm Pro 400H, Cinestill 800T
 
-**Without this skill:** Prompts produce AI-looking images with plastic skin, oversaturated colors, subject inconsistency.
+2. **自然瑕疵**
+   - "可见毛孔的自然皮肤质感"
+   - "细腻的胶片颗粒"
+   - "适度噪点，ISO 800"
+   - "柔和渐变，非过度饱和"
+   - "自然色彩平衡，轻微偏色"
 
-**With this skill:** Photographic-quality outputs with natural imperfections, correct subject preservation, film-like aesthetics.
+3. **真实性断言**
+   - "真实摄影，非CGI"
+   - "专业摄影师拍摄"
+   - "自然场景，抓拍瞬间"
+   - "真实光线，不均匀的自然光"
+
+4. **技术具体性**
+   - 光比：2:1（柔和）、3:1（适中）、4:1+（戏剧性）
+   - 色温：3200K（暖色）、4500K（中性）、5500K（日光）、6500K（冷色）
+   - 具体光圈：f/1.2-1.4（超浅）、f/1.8-2.0（浅）、f/5.6-8（深）
+
+## 参考图分析格式
+
+分析图片时，使用此精确格式：
+
+```
+📸 图片1分析
+- 主体：【是什么】
+- 分类：【核心主体】必须保持一致性
+- 技术：【景深、焦距效果、构图】
+- 光线：【类型、方向、质量】
+- 风格：【美学、氛围】
+
+📸 图片2分析
+- 主体：【是什么】
+- 分类：【参考元素】可以修改/组合
+- 关键特征：【相关属性】
+- 风格：【美学注释】
+
+请确认：
+✓ 分析准确，继续
+✗ 需要调整（请说明）
+```
+
+## 常见错误
+
+| 错误 | 修正 |
+|-----|-----|
+| "保留特征"（弱） | "精确保留面部特征...绝对不做任何修改" |
+| 没有负面提示词 | 始终包含**【负面提示词】**章节 |
+| "专业相机" | "Leica M10配Carl Zeiss 85mm f/1.4" |
+| "好的光线" | "左侧柔和窗光，2:1光比，4500K色温" |
+| 跳过用户确认 | 始终展示分析 → 等待确认 |
+| 缺少章节 | 检查全部7个章节（主体保留、核心、场景、光线、技术、风格、负面） |
+| 目标已指定还询问 | 如果用户说了"相似"/"类似"，不要再问 - 直接生成 |
+
+## 快速参考：提示词检查清单
+
+向用户呈现提示词前，验证：
+- [ ] 全部7个必需章节（如无核心主体则6个）
+- [ ] 主体保留使用"精确保留" + "绝对不做修改"
+- [ ] 至少包含3种反AI技术
+- [ ] 提及具体相机/镜头/胶片（非泛指）
+- [ ] 光线包含光比 + 色温数值
+- [ ] 负面提示词章节存在
+- [ ] 双语输出（英文 + 中文）
+- [ ] 用户确认了参考图分析（如提供了图片）
+
+## 实际效果
+
+**没有此技能：** 提示词产生塑料皮肤、过度饱和、主体不一致的AI外观图片。
+
+**使用此技能：** 摄影级质量输出，带有自然瑕疵、正确的主体保留、胶片般的美学。

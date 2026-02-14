@@ -1,228 +1,228 @@
 ---
 name: douyin-content-analyzer
-description: Use when user requests analyzing Douyin/TikTok video files - transcribes audio using Whisper, then delegates to obsidian-knowledge-writer skill for complete knowledge document generation and OneDrive storage
+description: 当用户需要分析抖音或TikTok视频文件时使用，适用于内容提取、音频转录、从中文短视频构建知识库等场景
 ---
 
-# Douyin Content Analyzer
+# 抖音内容分析器
 
-## Overview
+## 概述
 
-Automated video transcription tool for Douyin (Chinese TikTok) videos: extracts audio and transcribes to text using Whisper, then **delegates to obsidian-knowledge-writer skill** for complete knowledge document generation and OneDrive storage.
+抖音（中文TikTok）视频自动转录工具：提取音频并使用Whisper转录为文本，然后**委托给obsidian-knowledge-writer技能**完成知识文档生成和OneDrive存储。
 
-**Core Principle:** Quality over speed - videos are processed sequentially, one at a time, with full quality analysis.
+**核心原则：** 质量优于速度 - 视频按顺序处理，一次一个，进行完整质量分析。
 
-## When to Use
+## 使用场景
 
-**Use this skill when:**
-- User wants to analyze local Douyin/TikTok video files
-- Need audio transcription from Chinese videos
-- Want to build knowledge base from video content
+**适用于：**
+- 用户想要分析本地抖音/TikTok视频文件
+- 需要从中文视频进行音频转录
+- 想要从视频内容构建知识库
 
-**Don't use for:**
-- Text-only content analysis (use direct text processing)
-- Live streaming analysis (this is for saved video files)
-- Downloading videos from URLs (use manual download methods instead)
+**不适用于：**
+- 纯文本内容分析（使用直接文本处理）
+- 直播分析（这是用于已保存的视频文件）
+- 从URL下载视频（请使用手动下载方法）
 
-## Processing Rules
+## 处理规则
 
 ```dot
 digraph processing_rules {
-    "Multiple videos?" [shape=diamond];
-    "Process SEQUENTIALLY" [shape=box, style=filled, fillcolor=lightgreen];
-    "Process single video" [shape=box, style=filled, fillcolor=lightgreen];
-    "One video complete?" [shape=diamond];
-    "More videos?" [shape=diamond];
-    "All done" [shape=doublecircle];
+    "多个视频?" [shape=diamond];
+    "串行处理" [shape=box, style=filled, fillcolor=lightgreen];
+    "处理单个视频" [shape=box, style=filled, fillcolor=lightgreen];
+    "一个视频完成?" [shape=diamond];
+    "还有视频?" [shape=diamond];
+    "全部完成" [shape=doublecircle];
 
-    "Multiple videos?" -> "Process SEQUENTIALLY" [label="yes"];
-    "Multiple videos?" -> "Process single video" [label="no"];
-    "Process SEQUENTIALLY" -> "One video complete?";
-    "One video complete?" -> "More videos?" [label="yes"];
-    "More videos?" -> "Process SEQUENTIALLY" [label="yes"];
-    "More videos?" -> "All done" [label="no"];
-    "Process single video" -> "All done";
+    "多个视频?" -> "串行处理" [label="是"];
+    "多个视频?" -> "处理单个视频" [label="否"];
+    "串行处理" -> "一个视频完成?";
+    "一个视频完成?" -> "还有视频?" [label="是"];
+    "还有视频?" -> "串行处理" [label="是"];
+    "还有视频?" -> "全部完成" [label="否"];
+    "处理单个视频" -> "全部完成";
 }
 ```
 
-### CRITICAL REQUIREMENTS
+### 关键要求
 
-**🚫 FORBIDDEN - Never Do This:**
-1. ❌ **NO batch parallel processing** - Never process multiple videos simultaneously
-2. ❌ **NO quality reduction** - Never simplify output or reduce quality for speed
-3. ❌ **NO direct document generation** - Never create markdown files directly
-4. ❌ **NO verbose multi-video output** - Never show full details for multiple videos
-5. ❌ **NO creating scripts for speed/efficiency** - Never write Python scripts to "optimize" or "speed up" processing
+**🚫 禁止 - 绝不这样做：**
+1. ❌ **禁止批量并行处理** - 绝不同时处理多个视频
+2. ❌ **禁止降低质量** - 绝不为了速度简化输出或降低质量
+3. ❌ **禁止直接生成文档** - 绝不直接创建markdown文件
+4. ❌ **禁止冗长的多视频输出** - 绝不为多个视频显示完整详情
+5. ❌ **禁止为速度/效率创建脚本** - 绝不编写Python脚本来"优化"或"加速"处理
 
-**✅ REQUIRED - Always Do This:**
-1. ✅ **Sequential processing ONLY** - Process videos one by one, wait for each to complete
-2. ✅ **Full quality always** - Use recommended Whisper model, complete analysis
-3. ✅ **Delegate to obsidian-knowledge-writer** - Always call obsidian-knowledge-writer skill for document generation
-4. ✅ **Card-style progress for multiple videos** - Show compact progress cards, not detailed logs
-5. ✅ **Use existing scripts ONLY** - Only use simple_analyze.py, never create new scripts
+**✅ 必需 - 始终这样做：**
+1. ✅ **仅串行处理** - 逐个处理视频，等待每个完成
+2. ✅ **始终全质量** - 使用推荐的Whisper模型，完整分析
+3. ✅ **委托给obsidian-knowledge-writer** - 始终调用obsidian-knowledge-writer技能生成文档
+4. ✅ **多视频卡片式进度** - 显示紧凑的进度卡，不显示详细日志
+5. ✅ **仅使用现有脚本** - 仅使用simple_analyze.py，绝不创建新脚本
 
-### Workflow
+### 工作流程
 
 ```
-Single Video:
-  视频文件 → 提取音频 (ffmpeg) → 转录 (Whisper) →
-  调用 obsidian-knowledge-writer skill → 完成
-  [Show detailed progress]
+单个视频：
+  视频文件 → 提取音频(ffmpeg) → 转录(Whisper) →
+  调用obsidian-knowledge-writer技能 → 完成
+  [显示详细进度]
 
-Multiple Videos:
-  For each video in sequence:
-    📹 [1/5] video1.mp4 ⏳ Transcribing...
-    📹 [1/5] video1.mp4 ✅ Done → Calling obsidian-knowledge-writer
-    📹 [2/5] video2.mp4 ⏳ Transcribing...
-    📹 [2/5] video2.mp4 ✅ Done → Calling obsidian-knowledge-writer
+多个视频：
+  对每个视频按顺序：
+    📹 [1/5] video1.mp4 ⏳ 转录中...
+    📹 [1/5] video1.mp4 ✅ 完成 → 调用obsidian-knowledge-writer
+    📹 [2/5] video2.mp4 ⏳ 转录中...
+    📹 [2/5] video2.mp4 ✅ 完成 → 调用obsidian-knowledge-writer
     ...
-  [Show card-style progress only, no detailed logs]
+  [仅显示卡片式进度，无详细日志]
 ```
 
-**Key Features:**
-- ✅ Sequential processing (one video at a time)
-- ✅ Full quality transcription (Whisper)
-- ✅ Delegates to obsidian-knowledge-writer for complete document generation
-- ✅ Zero external API cost for transcription
-- ✅ Cloud sync via OneDrive (handled by obsidian-knowledge-writer)
+**关键功能：**
+- ✅ 串行处理（一次一个视频）
+- ✅ 全质量转录（Whisper）
+- ✅ 委托给obsidian-knowledge-writer完成文档生成
+- ✅ 转录零外部API成本
+- ✅ 通过OneDrive云同步（由obsidian-knowledge-writer处理）
 
-## Quick Reference
+## 快速参考
 
-| Task | Command | Output |
-|------|---------|--------|
-| **分析单个视频** | `python3 simple_analyze.py <video> [author]` | 转录 → 调用 obsidian-knowledge-writer → 完整知识文档 |
-| **分析多个视频** | 逐个运行 simple_analyze.py（串行处理） | 每个视频完整处理，卡片式进度展示 |
+| 任务 | 命令 | 输出 |
+|------|------|-----|
+| **分析单个视频** | `python3 simple_analyze.py <video> [author]` | 转录 → 调用obsidian-knowledge-writer → 完整知识文档 |
+| **分析多个视频** | 逐个运行simple_analyze.py（串行处理） | 每个视频完整处理，卡片式进度展示 |
 | 测试转录 | `python3 test_transcribe.py <video>` | 仅显示转录结果，不生成文档 |
-| 检查依赖 | `./setup.sh` | 安装 Whisper、ffmpeg、PyYAML |
+| 检查依赖 | `./setup.sh` | 安装Whisper、ffmpeg、PyYAML |
 
-**IMPORTANT:** No batch processing script. Process videos one by one for quality assurance.
+**重要：** 无批处理脚本。逐个处理视频以保证质量。
 
-## Implementation
+## 实现
 
-### Architecture
+### 架构
 
 ```
-simple_analyze.py (orchestrator)
+simple_analyze.py（协调器）
     ↓
-├── Extract audio (ffmpeg)
-├── Transcribe (Whisper)
-└── Delegate to obsidian-knowledge-writer skill
+├── 提取音频(ffmpeg)
+├── 转录(Whisper)
+└── 委托给obsidian-knowledge-writer技能
     ↓
-    Complete knowledge document generation
+    完整知识文档生成
     ↓
-    OneDrive/知识库/{topic}/video-{hash}-{title}.md
+    OneDrive/知识库/{主题}/video-{hash}-{标题}.md
 ```
 
-**This skill's responsibility:** Transcription only
-**obsidian-knowledge-writer's responsibility:** Document generation, categorization, OneDrive storage
+**此技能的职责：** 仅转录
+**obsidian-knowledge-writer的职责：** 文档生成、分类、OneDrive存储
 
-### Quick Start
+### 快速开始
 
 ```bash
-# 1. Install dependencies
+# 1. 安装依赖
 ./setup.sh
 brew install ffmpeg  # macOS
 
-# 2. Analyze single video
+# 2. 分析单个视频
 python3 simple_analyze.py "/path/to/video.mp4"
 
-# 3. With author name (recommended)
+# 3. 带作者名（推荐）
 python3 simple_analyze.py "/path/to/video.mp4" "作者名"
 
-# 4. For multiple videos - process ONE BY ONE
+# 4. 多个视频 - 逐个处理
 for video in /path/to/videos/*.mp4; do
     python3 simple_analyze.py "$video" "作者名"
-    # Wait for obsidian-knowledge-writer to complete before next video
+    # 等待obsidian-knowledge-writer完成后再处理下一个视频
 done
 ```
 
-**CRITICAL:** Never run multiple `simple_analyze.py` processes in parallel. Quality requires sequential processing.
+**关键：** 绝不并行运行多个`simple_analyze.py`进程。质量需要串行处理。
 
-**How to get videos:**
-1. 抖音 App → 分享 → 保存本地 → 传输到电脑
+**如何获取视频：**
+1. 抖音App → 分享 → 保存本地 → 传输到电脑
 2. 在线工具：https://snaptik.app/ 或 https://douyin.wtf/
 
-**Output:**
-- Transcript file: `./douyin_analysis/{video}-转录.txt`
-- Final document: Generated by obsidian-knowledge-writer skill
-  - Location: `OneDrive/知识库/{topic}/video-{hash}-{title}.md`
-  - Format: Complete 8-module knowledge document with YAML frontmatter
-  - Index: Automatically updated in `OneDrive/知识库/index.md`
+**输出：**
+- 转录文件：`./douyin_analysis/{video}-转录.txt`
+- 最终文档：由obsidian-knowledge-writer技能生成
+  - 位置：`OneDrive/知识库/{主题}/video-{hash}-{标题}.md`
+  - 格式：带YAML frontmatter的完整8模块知识文档
+  - 索引：自动更新在`OneDrive/知识库/index.md`
 
-### Integration with obsidian-knowledge-writer
+### 与obsidian-knowledge-writer集成
 
-After transcription completes, this skill:
-1. Passes transcript to obsidian-knowledge-writer skill
-2. obsidian-knowledge-writer performs:
-   - Deep content analysis (Claude)
-   - Topic categorization
-   - Complete 8-module document generation
-   - YAML frontmatter metadata
-   - Traditional→Simplified Chinese conversion
-   - OneDrive storage
-   - Index updating
+转录完成后，此技能：
+1. 将转录传递给obsidian-knowledge-writer技能
+2. obsidian-knowledge-writer执行：
+   - 深度内容分析（Claude）
+   - 主题分类
+   - 完整8模块文档生成
+   - YAML frontmatter元数据
+   - 繁体→简体中文转换
+   - OneDrive存储
+   - 索引更新
 
-See `obsidian-knowledge-writer` skill documentation for output format details.
+详见`obsidian-knowledge-writer`技能文档了解输出格式详情。
 
-### Configuration
+### 配置
 
-Edit `config.yaml` to customize:
+编辑`config.yaml`自定义：
 
 ```yaml
-# Whisper model
+# Whisper模型
 whisper:
-  model: "small"  # Recommended: small (balanced quality/speed)
+  model: "small"  # 推荐：small（平衡质量/速度）
   language: "zh"
 
-# Output options
+# 输出选项
 output:
   keep_local_transcript: true
   show_transcript: true
 ```
 
-**Model Selection:**
-- Use `small` for balanced quality and speed (RECOMMENDED)
-- Never downgrade to `base` just for speed - quality is priority
-- Only use `medium` if transcription quality is poor
+**模型选择：**
+- 使用`small`平衡质量和速度（推荐）
+- 绝不为了速度降级到`base` - 质量是优先级
+- 仅在转录质量差时使用`medium`
 
-## Red Flags - STOP and Reconsider
+## 危险信号 - 停止并重新考虑
 
-These thoughts mean you're about to violate the rules:
+这些想法意味着你即将违反规则：
 
-| Thought | Reality |
-|---------|---------|
-| "I can process these videos in parallel for speed" | NO. Sequential processing is mandatory for quality assurance. |
-| "User wants it fast, let me batch process" | NO. User wants quality results. Speed is secondary. |
-| "I'll use base model to save time" | NO. Use small model minimum. Quality cannot be compromised. |
-| "I can generate a simple markdown directly" | NO. Always delegate to obsidian-knowledge-writer for complete documents. |
-| "Let me show all transcription details for these 10 videos" | NO. Multiple videos = card-style progress only. |
-| "User said 'quick', I should simplify output" | NO. 'Quick' means efficient workflow, not reduced quality. |
-| "Batch processing is more efficient" | NO. Quality assurance requires sequential processing. |
-| "I can skip obsidian-knowledge-writer for simple cases" | NO. Always use obsidian-knowledge-writer. No exceptions. |
-| "Let me write a quick script to automate this" | NO. Never create scripts. Use existing simple_analyze.py only. |
-| "I'll create a batch script to speed things up" | NO. Creating scripts = taking shortcuts = violating quality standards. |
-| "A simple Python loop would be faster" | NO. Faster ≠ better. Quality requires using existing tools properly. |
-| "Let me write a wrapper to optimize the workflow" | NO. The workflow is already optimized. Don't create scripts. |
+| 想法 | 现实 |
+|------|------|
+| "我可以并行处理这些视频以提高速度" | 不。串行处理是强制性的质量保证。 |
+| "用户想要快，让我批处理" | 不。用户想要质量结果。速度是次要的。 |
+| "我用base模型省时间" | 不。最低使用small模型。质量不能妥协。 |
+| "我可以直接生成简单markdown" | 不。始终委托给obsidian-knowledge-writer生成完整文档。 |
+| "让我显示这10个视频的所有转录详情" | 不。多个视频=仅卡片式进度。 |
+| "用户说'快速'，我应该简化输出" | 不。'快速'意味着高效工作流，而非降低质量。 |
+| "批处理更高效" | 不。质量保证需要串行处理。 |
+| "简单情况我可以跳过obsidian-knowledge-writer" | 不。始终使用obsidian-knowledge-writer。无例外。 |
+| "让我写个快速脚本自动化这个" | 不。绝不创建脚本。仅使用现有simple_analyze.py。 |
+| "我创建个批处理脚本加速" | 不。创建脚本=走捷径=违反质量标准。 |
+| "简单Python循环会更快" | 不。更快≠更好。质量需要正确使用现有工具。 |
+| "让我写个包装器优化工作流" | 不。工作流已经优化。不要创建脚本。 |
 
-**All of these mean: Follow the Processing Rules strictly. No shortcuts.**
+**所有这些都意味着：严格遵循处理规则。无捷径。**
 
-## Common Mistakes
+## 常见错误
 
-### ❌ Config file not found
+### ❌ 找不到配置文件
 
-**Problem:** `FileNotFoundError: config.yaml`
+**问题：** `FileNotFoundError: config.yaml`
 
-**Fix:**
+**修复：**
 ```bash
-# Ensure you're in the skill directory
+# 确保在技能目录中
 cd /Users/kakarrot/Developer/skillsets/skills/douyin-content-analyzer/
 python3 simple_analyze.py ./video.mp4
 ```
 
-### ❌ ffmpeg Not Found
+### ❌ ffmpeg未找到
 
-**Problem:** `ffmpeg: command not found`
+**问题：** `ffmpeg: command not found`
 
-**Fix:**
+**修复：**
 ```bash
 # macOS
 brew install ffmpeg
@@ -231,179 +231,179 @@ brew install ffmpeg
 sudo apt install ffmpeg
 ```
 
-### ❌ Whisper Recognition Inaccurate
+### ❌ Whisper识别不准确
 
-**Problem:** Poor Chinese transcription quality
+**问题：** 中文转录质量差
 
-**Fix:** Check config.yaml model setting:
+**修复：** 检查config.yaml模型设置：
 ```yaml
 whisper:
-  model: "small"  # Recommended default
+  model: "small"  # 推荐默认
 ```
 
-If still poor, use `medium` model (slower but more accurate).
+如果仍然差，使用`medium`模型（更慢但更准确）。
 
-**NEVER downgrade to `base` for speed - quality is priority.**
+**绝不**为了速度降级到`base` - 质量是优先级。
 
-### ❌ Trying to Batch Process
+### ❌ 尝试批处理
 
-**Problem:** Attempting to run multiple videos in parallel
+**问题：** 尝试并行运行多个视频
 
-**Fix:** This is forbidden. Process videos sequentially:
+**修复：** 这是禁止的。串行处理视频：
 ```bash
-# ❌ WRONG - parallel processing
+# ❌ 错误 - 并行处理
 python3 simple_analyze.py video1.mp4 &
 python3 simple_analyze.py video2.mp4 &
 
-# ✅ CORRECT - sequential processing
+# ✅ 正确 - 串行处理
 python3 simple_analyze.py video1.mp4
 python3 simple_analyze.py video2.mp4
 ```
 
-### ❌ Not Calling obsidian-knowledge-writer
+### ❌ 不调用obsidian-knowledge-writer
 
-**Problem:** Generating markdown files directly
+**问题：** 直接生成markdown文件
 
-**Fix:** This skill only transcribes. Always delegate to obsidian-knowledge-writer for document generation.
+**修复：** 此技能仅转录。始终委托给obsidian-knowledge-writer生成文档。
 
-## Performance Notes
+## 性能说明
 
-**Processing time per video (with 'small' model):**
-- Audio extraction: ~5s
-- Transcription: ~30s-2min (depends on video length)
-- obsidian-knowledge-writer processing: ~1-2min (Claude analysis)
+**每个视频处理时间（使用'small'模型）：**
+- 音频提取：~5秒
+- 转录：~30秒-2分钟（取决于视频长度）
+- obsidian-knowledge-writer处理：~1-2分钟（Claude分析）
 
-**Total:** ~2-4 minutes per video
+**总计：** 每个视频~2-4分钟
 
-**Important:**
-- Sequential processing is mandatory (one video at a time)
-- Never sacrifice quality for speed
-- obsidian-knowledge-writer ensures complete, accurate knowledge documents
+**重要：**
+- 串行处理是强制性的（一次一个视频）
+- 绝不为速度牺牲质量
+- obsidian-knowledge-writer确保完整、准确的知识文档
 
-## Usage Examples
+## 使用示例
 
-### Example 1: 单视频分析
+### 示例1：单视频分析
 
 ```bash
 cd /Users/kakarrot/Developer/skillsets/skills/douyin-content-analyzer/
 
-# Basic usage
+# 基础用法
 python3 simple_analyze.py "/path/to/video.mp4"
 
-# With author name (recommended)
+# 带作者名（推荐）
 python3 simple_analyze.py "/path/to/video.mp4" "刺猬星球super-i"
 ```
 
-**Output:**
+**输出：**
 ```
 ============================================================
 🎬 处理视频: video.mp4
 ============================================================
    🎙️  提取音频: video.mp4
-   🤖 使用 Whisper 转录音频（模型: small）...
-   ✅ 转录完成，文本长度: 1234 字符
+   🤖 使用Whisper转录音频（模型: small）...
+   ✅ 转录完成，文本长度: 1234字符
 
-   📝 调用 obsidian-knowledge-writer skill...
+   📝 调用obsidian-knowledge-writer技能...
 
-[obsidian-knowledge-writer 完成文档生成]
+[obsidian-knowledge-writer完成文档生成]
 
 ============================================================
 ✅ 处理完成！
 ============================================================
-📄 知识文档已保存到 OneDrive 知识库
-💡 完整的 8 模块知识结构，包含 Claude 深度分析
+📄 知识文档已保存到OneDrive知识库
+💡 完整的8模块知识结构，包含Claude深度分析
 ============================================================
 ```
 
-### Example 2: 多视频串行处理（卡片式进度）
+### 示例2：多视频串行处理（卡片式进度）
 
 ```bash
-# Sequential processing of multiple videos
+# 多视频串行处理
 for video in /path/to/videos/*.mp4; do
     python3 simple_analyze.py "$video" "作者名"
 done
 ```
 
-**Output (Card-Style Progress):**
+**输出（卡片式进度）：**
 ```
 ============================================================
-📹 批量处理：共 5 个视频（串行处理）
+📹 批量处理：共5个视频（串行处理）
 ============================================================
 
 📹 [1/5] flux_tutorial_1.mp4
    ⏳ 转录中...
-   ✅ 转录完成 → 调用 obsidian-knowledge-writer
+   ✅ 转录完成 → 调用obsidian-knowledge-writer
    ✅ 文档已保存
 
 📹 [2/5] flux_tutorial_2.mp4
    ⏳ 转录中...
-   ✅ 转录完成 → 调用 obsidian-knowledge-writer
+   ✅ 转录完成 → 调用obsidian-knowledge-writer
    ✅ 文档已保存
 
 📹 [3/5] flux_tutorial_3.mp4
    ⏳ 转录中...
-   ✅ 转录完成 → 调用 obsidian-knowledge-writer
+   ✅ 转录完成 → 调用obsidian-knowledge-writer
    ✅ 文档已保存
 
 [... 继续直到完成所有视频 ...]
 
 ============================================================
-✅ 全部完成！处理了 5 个视频
+✅ 全部完成！处理了5个视频
 ============================================================
 ```
 
-**Note:** No detailed transcription logs for multiple videos - only card-style progress.
+**注意：** 多个视频无详细转录日志 - 仅卡片式进度。
 
-### Example 3: Claude Code Integration
+### 示例3：Claude Code集成
 
-After transcription, obsidian-knowledge-writer automatically:
-- Analyzes content with Claude
-- Generates complete 8-module knowledge document
-- Categorizes by topic
-- Saves to OneDrive with YAML frontmatter
-- Updates knowledge base index
+转录后，obsidian-knowledge-writer自动：
+- 用Claude分析内容
+- 生成完整8模块知识文档
+- 按主题分类
+- 保存到OneDrive并带YAML frontmatter
+- 更新知识库索引
 
-No manual intervention needed.
+无需手动干预。
 
-## Real-World Impact
+## 实际效果
 
-**Before:**
-- Video content scattered, hard to reference
-- Manual note-taking time-consuming
-- Knowledge fragmented across sources
+**之前：**
+- 视频内容分散，难以引用
+- 手动记笔记耗时
+- 知识分散在各处
 
-**After:**
-- Unified OneDrive knowledge base (via obsidian-knowledge-writer)
-- Auto-categorized by topic
-- Complete 8-module knowledge documents with Claude analysis
-- Searchable (Spotlight, OneDrive search)
-- Synced across devices
-- Structured for AI consumption
+**之后：**
+- 统一OneDrive知识库（通过obsidian-knowledge-writer）
+- 按主题自动分类
+- 带Claude分析的完整8模块知识文档
+- 可搜索（Spotlight、OneDrive搜索）
+- 跨设备同步
+- 结构化供AI使用
 
-**Use Cases:**
-- Building AI prompt library from tutorial videos
-- Learning technical skills (coding, design, etc.)
-- Organizing educational content
-- Creating personal knowledge base
+**用例：**
+- 从教程视频构建AI提示词库
+- 学习技术技能（编码、设计等）
+- 组织教育内容
+- 创建个人知识库
 
-**Quality Assurance:**
-- Sequential processing ensures consistent quality
-- obsidian-knowledge-writer provides complete analysis
-- No shortcuts or quality compromises
+**质量保证：**
+- 串行处理确保一致质量
+- obsidian-knowledge-writer提供完整分析
+- 无捷径或质量妥协
 
-## Dependencies
+## 依赖
 
-**System:**
+**系统：**
 - Python 3.8+
 - openai-whisper
 - ffmpeg
 - PyYAML
-- pathlib, hashlib, re (built-in)
+- pathlib, hashlib, re（内置）
 
-**Skills:**
-- obsidian-knowledge-writer skill (for document generation)
+**技能：**
+- obsidian-knowledge-writer技能（用于文档生成）
 
-**Install:**
+**安装：**
 ```bash
 ./setup.sh
 brew install ffmpeg  # macOS
