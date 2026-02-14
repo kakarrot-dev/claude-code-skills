@@ -24,7 +24,6 @@ from type_detector import detect_video_type
 from classifier import classify_topic, generate_filename
 from content_analyzer import generate_analysis_prompt, parse_analysis_response
 from document_generator import generate_document, save_document
-from index_updater import update_knowledge_base_index
 import json
 
 def parse_args():
@@ -38,6 +37,7 @@ def parse_args():
     )
     parser.add_argument(
         '--author',
+        default='未知',
         help='Video author name (optional)'
     )
     parser.add_argument(
@@ -50,6 +50,10 @@ def parse_args():
         '--language',
         help='Force language (zh/en), default: auto-detect'
     )
+    parser.add_argument(
+        '--transcript-file',
+        help='Path to existing transcript file (skip audio extraction and transcription)'
+    )
 
     return parser.parse_args()
 
@@ -57,8 +61,8 @@ def main():
     """Main execution flow"""
     args = parse_args()
 
-    # Validate video file
-    if not os.path.exists(args.video_path):
+    # Validate inputs
+    if not args.transcript_file and not os.path.exists(args.video_path):
         log_error(f"Video file not found: {args.video_path}")
         sys.exit(1)
 
@@ -66,8 +70,8 @@ def main():
     print("Video Knowledge Extractor")
     print("=" * 60)
 
-    video_filename = os.path.basename(args.video_path)
-    log_info(f"Processing video: {video_filename}")
+    video_filename = os.path.basename(args.video_path) if args.video_path else "transcript.txt"
+    log_info(f"Processing: {video_filename}")
 
     try:
         # Load configuration
@@ -79,13 +83,55 @@ def main():
         if args.language:
             config['whisper']['language'] = args.language
 
-        # STEP 1: Extract audio
-        log_info("STEP 1/6: Extracting audio...")
-        audio_path = extract_audio(args.video_path)
+        # Check if using existing transcript
+        if args.transcript_file:
+            log_info("Using existing transcript file...")
 
-        # STEP 2: Transcribe audio
-        log_info("STEP 2/6: Transcribing audio...")
-        transcript = transcribe_audio(audio_path, config)
+            # Validate transcript file exists
+            if not os.path.exists(args.transcript_file):
+                log_error(f"Transcript file not found: {args.transcript_file}")
+                sys.exit(1)
+
+            # Read transcript from file
+            with open(args.transcript_file, 'r', encoding='utf-8') as f:
+                transcript_text = f.read()
+
+            # Try to get video duration from original video file
+            duration = 0
+            if args.video_path and os.path.exists(args.video_path):
+                try:
+                    import subprocess
+                    result = subprocess.run(
+                        ['ffprobe', '-v', 'error', '-show_entries', 'format=duration',
+                         '-of', 'default=noprint_wrappers=1:nokey=1', args.video_path],
+                        capture_output=True, text=True, timeout=10
+                    )
+                    if result.returncode == 0:
+                        duration = float(result.stdout.strip())
+                        log_info(f"Got video duration: {duration:.1f}s")
+                except Exception as e:
+                    log_warning(f"Failed to get video duration: {e}")
+
+            # Create transcript dict (same format as transcriber output)
+            transcript = {
+                'text': transcript_text,
+                'language': args.language or 'zh',  # Default to Chinese if not specified
+                'duration': duration
+            }
+
+            log_info(f"Loaded transcript: {len(transcript_text)} characters")
+
+            # Set audio_path to None (will skip cleanup)
+            audio_path = None
+
+        else:
+            # STEP 1: Extract audio
+            log_info("STEP 1/5: Extracting audio...")
+            audio_path = extract_audio(args.video_path)
+
+            # STEP 2: Transcribe audio
+            log_info("STEP 2/5: Transcribing audio...")
+            transcript = transcribe_audio(audio_path, config)
 
         # Save transcript to temp file
         temp_dir = os.path.expanduser(config['file']['temp_dir'])
@@ -94,11 +140,11 @@ def main():
         save_transcript(transcript, transcript_path)
 
         # STEP 3: Detect video type
-        log_info("STEP 3/6: Detecting video type...")
+        log_info("STEP 3/5: Detecting video type...")
         type_result = detect_video_type(transcript['text'])
 
         # STEP 4: Analyze content with Claude
-        log_info("STEP 4/6: Analyzing content...")
+        log_info("STEP 4/5: Analyzing content...")
 
         # Generate analysis prompt
         analysis_prompt = generate_analysis_prompt(transcript, type_result, args.video_path)
@@ -148,11 +194,15 @@ def main():
                 sys.exit(1)
 
         # STEP 5: Generate document
-        log_info("STEP 5/6: Generating document...")
+        log_info("STEP 5/5: Generating document...")
 
-        # Classify topic
-        topic = classify_topic(transcript['text'], config)
-        log_info(f"Topic classified as: {topic}")
+        # Classify topic - prioritize Claude's analysis
+        if 'metadata' in analysis and 'category' in analysis['metadata']:
+            topic = analysis['metadata']['category']
+            log_info(f"Topic from Claude analysis: {topic}")
+        else:
+            topic = classify_topic(transcript['text'], config)
+            log_info(f"Topic classified as: {topic}")
 
         # Get knowledge base root
         knowledge_base_root = os.path.expanduser(config['knowledge_base']['root_path'])
@@ -164,48 +214,42 @@ def main():
             type_result,
             topic,
             args.video_path,
-            knowledge_base_root
+            knowledge_base_root,
+            author=args.author
         )
 
         # Determine output path
-        document_filename = generate_filename(args.video_path, topic, transcript['text'])
-        output_path = os.path.join(knowledge_base_root, document_filename)
+        document_title = analysis.get('title', '')
+        # Optimize title
+        if topic and document_title:
+            from document_generator import optimize_title
+            optimized_title = optimize_title(document_title, topic)
+        else:
+            optimized_title = document_title
+
+        document_filename = generate_filename(
+            args.video_path,
+            topic,
+            transcript['text'],
+            title=optimized_title
+        )
+
+        # Create topic subdirectory and save document there
+        topic_dir = os.path.join(knowledge_base_root, topic)
+        os.makedirs(topic_dir, exist_ok=True)
+        output_path = os.path.join(topic_dir, document_filename)
 
         # Save document
         save_document(document, output_path)
         log_info(f"Document saved to: {output_path}")
 
-        # STEP 6: Update knowledge base index
-        log_info("STEP 6/6: Updating knowledge base index...")
-
-        # Format duration for index
-        duration_sec = transcript.get('duration', 0)
-        if duration_sec >= 60:
-            minutes = int(duration_sec // 60)
-            seconds = int(duration_sec % 60)
-            duration_str = f"{minutes}分{seconds}秒"
-        else:
-            duration_str = f"{duration_sec:.0f}秒"
-
-        # Get all categories
-        categories = list(config['knowledge_base']['categories'].keys())
-
-        # Update index
-        update_knowledge_base_index(
-            knowledge_base_root,
-            topic,
-            analysis['title'],
-            document_filename,
-            duration_str,
-            categories
-        )
-
-        log_info("Knowledge base index updated")
-
         # Cleanup
         if not config['file']['keep_temp_files']:
-            if os.path.exists(audio_path):
+            if audio_path and os.path.exists(audio_path):
                 os.remove(audio_path)
+            # CRITICAL: Also remove cached analysis result to prevent reuse by next video
+            if os.path.exists(result_path):
+                os.remove(result_path)
             log_info("Temporary files cleaned up")
 
         print("=" * 60)

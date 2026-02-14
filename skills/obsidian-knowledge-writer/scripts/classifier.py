@@ -44,7 +44,7 @@ def classify_topic(content: str, config: dict = None) -> str:
 
     return best_category
 
-def generate_filename(video_path: str, topic: str, content: str, max_keywords: int = 3) -> str:
+def generate_filename(video_path: str, topic: str, content: str, title: str = None, max_keywords: int = 3) -> str:
     """
     Generate semantic filename for knowledge document
 
@@ -52,11 +52,18 @@ def generate_filename(video_path: str, topic: str, content: str, max_keywords: i
         video_path: Path to original video
         topic: Classified topic
         content: Document content for keyword extraction
+        title: Document title (if provided, use as filename)
         max_keywords: Maximum keywords to include in filename
 
     Returns:
-        Filename in format: video-{id}-{keywords}.md
+        Filename in format: {title}.md or video-{id}-{keywords}.md
     """
+    # If title is provided, use it directly
+    if title:
+        from utils import sanitize_filename
+        filename = sanitize_filename(title) + '.md'
+        return filename
+
     video_id = generate_video_id(video_path)
 
     # Extract title keywords from content

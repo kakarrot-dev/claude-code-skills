@@ -156,26 +156,7 @@ class DouyinVideoAnalyzer:
             return None
 
         # 步骤3: 保存本地转录（可选）
-        self.save_local_transcript(video_path, transcript)
-
-        # 步骤4: 识别主题
-        print(f"\n   🔍 识别视频主题...")
-        topic, scores = self.topic_detector.detect_topic(transcript)
-        self.topic_detector.print_detection_result(topic, scores)
-
-        # 步骤5: 生成知识库条目
-        print(f"\n   📝 生成知识库条目...")
-        kb_path = self.knowledge_generator.create_knowledge_entry(
-            video_path,
-            transcript,
-            topic,
-            author
-        )
-        print(f"   ✅ 知识条目已保存: {kb_path}")
-
-        # 步骤6: 更新索引
-        print(f"\n   📊 更新知识库索引...")
-        self.index_updater.update_index()
+        local_transcript_path = self.save_local_transcript(video_path, transcript)
 
         # 显示转录内容（如果配置了）
         if self.config['output']['show_transcript']:
@@ -187,14 +168,13 @@ class DouyinVideoAnalyzer:
 
         # 完成总结
         print(f"\n{'='*60}")
-        print(f"✅ 处理完成！")
+        print(f"✅ 转录完成！")
         print(f"{'='*60}")
-        print(f"📄 知识条目: {kb_path}")
-        print(f"🏷️  主题分类: {topic}")
-        print(f"💡 下一步：可以用 Claude Code 进一步完善知识条目内容")
+        print(f"📄 转录文件: {local_transcript_path}")
+        print(f"💡 下一步：使用 obsidian-knowledge-writer 进行深度分析")
         print(f"{'='*60}\n")
 
-        return kb_path
+        return local_transcript_path
 
 
 def main():

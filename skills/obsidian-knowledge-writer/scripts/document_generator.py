@@ -121,6 +121,144 @@ def format_suggestions(suggestions: list) -> str:
     return "\n".join(lines)
 
 
+def format_suggestions_layered(suggestions: dict) -> dict:
+    """
+    Format layered suggestions into separate sections
+
+    Args:
+        suggestions: Dict with keys: immediate, advanced, pitfalls, best_practices
+
+    Returns:
+        Dict with formatted strings for each layer
+    """
+    result = {
+        'immediate': '（无）',
+        'advanced': '（无）',
+        'pitfalls': '（无）',
+        'best_practices': '（无）'
+    }
+
+    if not suggestions:
+        return result
+
+    # Format immediate suggestions
+    if 'immediate' in suggestions and suggestions['immediate']:
+        lines = []
+        for i, item in enumerate(suggestions['immediate'], 1):
+            lines.append(f"{i}. {item}")
+        result['immediate'] = "\n".join(lines)
+
+    # Format advanced suggestions
+    if 'advanced' in suggestions and suggestions['advanced']:
+        lines = []
+        for i, item in enumerate(suggestions['advanced'], 1):
+            lines.append(f"{i}. {item}")
+        result['advanced'] = "\n".join(lines)
+
+    # Format pitfalls
+    if 'pitfalls' in suggestions and suggestions['pitfalls']:
+        lines = []
+        for item in suggestions['pitfalls']:
+            lines.append(f"- {item}")
+        result['pitfalls'] = "\n".join(lines)
+
+    # Format best practices
+    if 'best_practices' in suggestions and suggestions['best_practices']:
+        lines = []
+        for item in suggestions['best_practices']:
+            lines.append(f"- {item}")
+        result['best_practices'] = "\n".join(lines)
+
+    return result
+
+
+def format_timeline(timeline: list) -> str:
+    """
+    Format timeline section
+
+    Args:
+        timeline: List of timeline entries with time and content
+
+    Returns:
+        Formatted timeline section or empty string if no timeline
+    """
+    if not timeline or len(timeline) == 0:
+        return ""
+
+    lines = ["\n**时间轴标注**：\n"]
+
+    for entry in timeline:
+        time = entry.get('time', '')
+        content = entry.get('content', '')
+        lines.append(f"- {time} {content}")
+
+    return "\n".join(lines)
+
+
+def format_analyst_notes(analyst_notes: dict) -> dict:
+    """
+    Format analyst notes into separate sections
+
+    Args:
+        analyst_notes: Dict with video_characteristics, use_cases, further_learning
+
+    Returns:
+        Dict with formatted strings for each section
+    """
+    result = {
+        'characteristics': '（无）',
+        'use_cases': '（无）',
+        'further_learning': '（无）'
+    }
+
+    if not analyst_notes:
+        return result
+
+    # Format video characteristics
+    if 'video_characteristics' in analyst_notes and analyst_notes['video_characteristics']:
+        lines = []
+        for item in analyst_notes['video_characteristics']:
+            lines.append(f"- {item}")
+        result['characteristics'] = "\n".join(lines)
+
+    # Format use cases
+    if 'use_cases' in analyst_notes and analyst_notes['use_cases']:
+        lines = []
+        for item in analyst_notes['use_cases']:
+            lines.append(f"- {item}")
+        result['use_cases'] = "\n".join(lines)
+
+    # Format further learning
+    if 'further_learning' in analyst_notes and analyst_notes['further_learning']:
+        lines = []
+        for item in analyst_notes['further_learning']:
+            lines.append(f"- {item}")
+        result['further_learning'] = "\n".join(lines)
+
+    return result
+
+
+def format_list_items(items: list, prefix: str = "-") -> str:
+    """
+    Format a list of items with prefix
+
+    Args:
+        items: List of strings
+        prefix: Prefix character (default: -)
+
+    Returns:
+        Formatted string
+    """
+    if not items:
+        return "（无）"
+
+    lines = []
+    for item in items:
+        lines.append(f"{prefix} {item}")
+
+    return "\n".join(lines)
+
+
 def format_keywords(keywords: list) -> str:
     """Format keywords as YAML list for Obsidian tags"""
     if not keywords:
@@ -204,6 +342,11 @@ def optimize_title(original_title: str, topic: str) -> str:
     Returns:
         Optimized title in format: topic · core_subject
     """
+    # Check if title already has the topic prefix (from Claude analysis)
+    if original_title.startswith(f"{topic} · "):
+        # Title already formatted correctly, return as-is
+        return original_title
+
     # Simplify title by removing redundant words
     simplified = original_title
 
@@ -239,7 +382,8 @@ def generate_document(
     topic: str,
     video_path: str,
     knowledge_base_root: str = None,
-    template_path: str = None
+    template_path: str = None,
+    author: str = "未知"
 ) -> str:
     """
     Generate formatted Markdown document from analysis
@@ -252,6 +396,7 @@ def generate_document(
         video_path: Original video file path
         knowledge_base_root: Root path of knowledge base (for duplicate check)
         template_path: Optional custom template path
+        author: Video author name
 
     Returns:
         Formatted Markdown document string
@@ -261,7 +406,7 @@ def generate_document(
         FileNotFoundError: If template not found
     """
     # Validate analysis has required fields
-    required_fields = ['title', 'summary', 'key_points', 'detailed_notes']
+    required_fields = ['title', 'summary', 'key_points']
     for field in required_fields:
         if field not in analysis:
             raise ValueError(f"Missing required field in analysis: {field}")
@@ -285,9 +430,34 @@ def generate_document(
 
     # Format each section
     key_points_formatted = format_key_points(analysis.get('key_points', []))
+
+    # Handle detailed_notes - now it can be a dict with structure and content
+    detailed_notes = analysis.get('detailed_notes', '')
+    if isinstance(detailed_notes, dict):
+        detailed_notes = detailed_notes.get('content', '')
+
     steps_section = format_steps(analysis.get('steps', []))
     concepts_formatted = format_concepts(analysis.get('concepts', []))
-    suggestions_formatted = format_suggestions(analysis.get('suggestions', []))
+
+    # Handle layered suggestions (new format)
+    suggestions_dict = analysis.get('suggestions', {})
+    if isinstance(suggestions_dict, dict):
+        suggestions_formatted = format_suggestions_layered(suggestions_dict)
+    else:
+        # Fallback to old format (list)
+        suggestions_formatted = {
+            'immediate': format_suggestions(suggestions_dict),
+            'advanced': '（无）',
+            'pitfalls': '（无）',
+            'best_practices': '（无）'
+        }
+
+    # Format timeline
+    timeline_formatted = format_timeline(analysis.get('timeline', []))
+
+    # Format analyst notes
+    analyst_notes = analysis.get('analyst_notes', {})
+    analyst_formatted = format_analyst_notes(analyst_notes)
 
     # Get metadata
     metadata = analysis.get('metadata', {})
@@ -295,6 +465,16 @@ def generate_document(
     keywords = metadata.get('keywords', [])
     tags_formatted = format_keywords(keywords)
     scenarios = metadata.get('scenarios', '通用')
+
+    # New metadata fields
+    category = metadata.get('category', topic)
+    applicable_tools = metadata.get('applicable_tools', '通用')
+    core_topics = metadata.get('core_topics', '')
+    related_skills = format_list_items(metadata.get('related_skills', []))
+    learning_outcomes = format_list_items(metadata.get('learning_outcomes', []))
+
+    # Format keywords as backtick string
+    keywords_formatted = ' '.join([f'`{kw}`' for kw in keywords]) if keywords else '（无）'
 
     # Get current date
     current_date = get_date()
@@ -306,26 +486,54 @@ def generate_document(
     if knowledge_base_root:
         optimized_title = make_title_unique(optimized_title, knowledge_base_root, current_date)
 
+    # Build category display (may include multiple categories)
+    category_display = category
+    if category != topic:
+        category_display = f"{topic} / {category}"
+
+    # Language full name
+    language = transcript.get('language', 'zh')
+    language_full = '简体中文' if language == 'zh' else 'English'
+
+    # Traditional/Simplified conversion indicator
+    traditional_simplified = '✅ 已启用' if language == 'zh' else 'N/A'
+
     # Fill template
     document = template.format(
         title=optimized_title,
         date=current_date,
         video_type=video_type.get('type', '其他'),
         duration=duration_str,
-        language=transcript.get('language', 'zh'),
+        language=language,
         topic=topic,
         difficulty=difficulty,
         tags_list=tags_formatted,
         video_filename=video_filename,
+        author=author,
         summary=analysis['summary'],
         key_points=key_points_formatted,
-        detailed_notes=analysis['detailed_notes'],
+        detailed_notes=detailed_notes,
         steps_section=steps_section,
         concepts=concepts_formatted,
-        suggestions=suggestions_formatted,
+        suggestions_immediate=suggestions_formatted['immediate'],
+        suggestions_advanced=suggestions_formatted['advanced'],
+        suggestions_pitfalls=suggestions_formatted['pitfalls'],
+        suggestions_best_practices=suggestions_formatted['best_practices'],
         scenarios=scenarios,
+        metadata_category=category,
+        applicable_tools=applicable_tools,
+        core_topics=core_topics,
+        keywords_formatted=keywords_formatted,
+        related_skills=related_skills,
+        learning_outcomes=learning_outcomes,
         original_transcript=transcript.get('text', ''),
-        generation_timestamp=timestamp
+        timeline_section=timeline_formatted,
+        video_characteristics=analyst_formatted['characteristics'],
+        use_cases=analyst_formatted['use_cases'],
+        further_learning=analyst_formatted['further_learning'],
+        generation_timestamp=timestamp,
+        language_full=language_full,
+        traditional_simplified=traditional_simplified
     )
 
     return document
