@@ -1,55 +1,117 @@
 ---
 name: douyin-content-analyzer
-description: Use when user requests analyzing Douyin/TikTok video files - transcribes audio, detects topic, generates structured markdown knowledge entries, and saves to unified OneDrive knowledge base
+description: Use when user requests analyzing Douyin/TikTok video files - transcribes audio using Whisper, then delegates to obsidian-knowledge-writer skill for complete knowledge document generation and OneDrive storage
 ---
 
 # Douyin Content Analyzer
 
 ## Overview
 
-Automated tool for analyzing Douyin (Chinese TikTok) video files: extracts audio, transcribes to text using Whisper, automatically detects topic classification, and generates structured knowledge entries saved to OneDrive unified knowledge base. Fully local processing, zero external API cost.
+Automated video transcription tool for Douyin (Chinese TikTok) videos: extracts audio and transcribes to text using Whisper, then **delegates to obsidian-knowledge-writer skill** for complete knowledge document generation and OneDrive storage.
+
+**Core Principle:** Quality over speed - videos are processed sequentially, one at a time, with full quality analysis.
 
 ## When to Use
 
 **Use this skill when:**
 - User wants to analyze local Douyin/TikTok video files
 - Need audio transcription from Chinese videos
-- Want AI-generated markdown summaries saved to knowledge base
-- Building a unified knowledge library from video content
-- Prefer local processing with OneDrive cloud sync
+- Want to build knowledge base from video content
 
 **Don't use for:**
 - Text-only content analysis (use direct text processing)
 - Live streaming analysis (this is for saved video files)
 - Downloading videos from URLs (use manual download methods instead)
 
-## Quick Reference
+## Processing Rules
 
-| Task | Command | Output |
-|------|---------|--------|
-| **单视频分析（推荐）** | `python3 simple_analyze.py <video> [author]` | 转录 → 主题识别 → 知识库条目 → 索引更新 |
-| 批量分析目录 | `python3 batch_analyze.py <目录> [作者名]` | 批量处理目录下所有视频 |
-| 测试主题识别 | `python3 topic_detector.py <text>` | 显示识别的主题分类 |
-| 更新索引 | `python3 index_updater.py` | 重新扫描并更新 index.md |
-| 检查依赖 | `./setup.sh` | 安装 Whisper、ffmpeg、PyYAML |
+```dot
+digraph processing_rules {
+    "Multiple videos?" [shape=diamond];
+    "Process SEQUENTIALLY" [shape=box, style=filled, fillcolor=lightgreen];
+    "Process single video" [shape=box, style=filled, fillcolor=lightgreen];
+    "One video complete?" [shape=diamond];
+    "More videos?" [shape=diamond];
+    "All done" [shape=doublecircle];
 
-## Implementation
+    "Multiple videos?" -> "Process SEQUENTIALLY" [label="yes"];
+    "Multiple videos?" -> "Process single video" [label="no"];
+    "Process SEQUENTIALLY" -> "One video complete?";
+    "One video complete?" -> "More videos?" [label="yes"];
+    "More videos?" -> "Process SEQUENTIALLY" [label="yes"];
+    "More videos?" -> "All done" [label="no"];
+    "Process single video" -> "All done";
+}
+```
+
+### CRITICAL REQUIREMENTS
+
+**🚫 FORBIDDEN - Never Do This:**
+1. ❌ **NO batch parallel processing** - Never process multiple videos simultaneously
+2. ❌ **NO quality reduction** - Never simplify output or reduce quality for speed
+3. ❌ **NO direct document generation** - Never create markdown files directly
+4. ❌ **NO verbose multi-video output** - Never show full details for multiple videos
+
+**✅ REQUIRED - Always Do This:**
+1. ✅ **Sequential processing ONLY** - Process videos one by one, wait for each to complete
+2. ✅ **Full quality always** - Use recommended Whisper model, complete analysis
+3. ✅ **Delegate to obsidian-knowledge-writer** - Always call obsidian-knowledge-writer skill for document generation
+4. ✅ **Card-style progress for multiple videos** - Show compact progress cards, not detailed logs
 
 ### Workflow
 
 ```
-本地视频 → 提取音频 (ffmpeg) → 转录 (Whisper) →
-主题识别 (keyword matching) → 生成知识条目 (structured markdown) →
-保存到 OneDrive 知识库 (topic-based folders) → 更新索引 (index.md)
+Single Video:
+  视频文件 → 提取音频 (ffmpeg) → 转录 (Whisper) →
+  调用 obsidian-knowledge-writer skill → 完成
+  [Show detailed progress]
+
+Multiple Videos:
+  For each video in sequence:
+    📹 [1/5] video1.mp4 ⏳ Transcribing...
+    📹 [1/5] video1.mp4 ✅ Done → Calling obsidian-knowledge-writer
+    📹 [2/5] video2.mp4 ⏳ Transcribing...
+    📹 [2/5] video2.mp4 ✅ Done → Calling obsidian-knowledge-writer
+    ...
+  [Show card-style progress only, no detailed logs]
 ```
 
 **Key Features:**
-- ✅ Fully automated pipeline
-- ✅ Topic auto-detection (AI绘画, AI视频生成, 提示词工程, ComfyUI, 编程, 其他)
-- ✅ OneDrive unified knowledge base (multi-skill shared)
-- ✅ Smart index updating (preserves other skill entries)
-- ✅ Zero external API cost
-- ✅ Cloud sync across devices
+- ✅ Sequential processing (one video at a time)
+- ✅ Full quality transcription (Whisper)
+- ✅ Delegates to obsidian-knowledge-writer for complete document generation
+- ✅ Zero external API cost for transcription
+- ✅ Cloud sync via OneDrive (handled by obsidian-knowledge-writer)
+
+## Quick Reference
+
+| Task | Command | Output |
+|------|---------|--------|
+| **分析单个视频** | `python3 simple_analyze.py <video> [author]` | 转录 → 调用 obsidian-knowledge-writer → 完整知识文档 |
+| **分析多个视频** | 逐个运行 simple_analyze.py（串行处理） | 每个视频完整处理，卡片式进度展示 |
+| 测试转录 | `python3 test_transcribe.py <video>` | 仅显示转录结果，不生成文档 |
+| 检查依赖 | `./setup.sh` | 安装 Whisper、ffmpeg、PyYAML |
+
+**IMPORTANT:** No batch processing script. Process videos one by one for quality assurance.
+
+## Implementation
+
+### Architecture
+
+```
+simple_analyze.py (orchestrator)
+    ↓
+├── Extract audio (ffmpeg)
+├── Transcribe (Whisper)
+└── Delegate to obsidian-knowledge-writer skill
+    ↓
+    Complete knowledge document generation
+    ↓
+    OneDrive/知识库/{topic}/video-{hash}-{title}.md
+```
+
+**This skill's responsibility:** Transcription only
+**obsidian-knowledge-writer's responsibility:** Document generation, categorization, OneDrive storage
 
 ### Quick Start
 
@@ -58,48 +120,56 @@ Automated tool for analyzing Douyin (Chinese TikTok) video files: extracts audio
 ./setup.sh
 brew install ffmpeg  # macOS
 
-# 2. Configure knowledge base path (optional, default already set)
-# Edit config.yaml if OneDrive path is different
-
-# 3. Analyze single video
+# 2. Analyze single video
 python3 simple_analyze.py "/path/to/video.mp4"
 
-# 4. With author name (recommended)
+# 3. With author name (recommended)
 python3 simple_analyze.py "/path/to/video.mp4" "作者名"
 
-# 5. Batch analyze directory
-python3 batch_analyze.py ./videos/ "作者名"
+# 4. For multiple videos - process ONE BY ONE
+for video in /path/to/videos/*.mp4; do
+    python3 simple_analyze.py "$video" "作者名"
+    # Wait for obsidian-knowledge-writer to complete before next video
+done
 ```
+
+**CRITICAL:** Never run multiple `simple_analyze.py` processes in parallel. Quality requires sequential processing.
 
 **How to get videos:**
 1. 抖音 App → 分享 → 保存本地 → 传输到电脑
 2. 在线工具：https://snaptik.app/ 或 https://douyin.wtf/
 
 **Output:**
-- Knowledge entry: `OneDrive/知识库/{topic}/dy-{video_id}-{title}.md`
-- Unified index: `OneDrive/知识库/index.md`
-- Local transcript (optional): `./douyin_analysis/{video}-转录.txt`
+- Transcript file: `./douyin_analysis/{video}-转录.txt`
+- Final document: Generated by obsidian-knowledge-writer skill
+  - Location: `OneDrive/知识库/{topic}/video-{hash}-{title}.md`
+  - Format: Complete 8-module knowledge document with YAML frontmatter
+  - Index: Automatically updated in `OneDrive/知识库/index.md`
+
+### Integration with obsidian-knowledge-writer
+
+After transcription completes, this skill:
+1. Passes transcript to obsidian-knowledge-writer skill
+2. obsidian-knowledge-writer performs:
+   - Deep content analysis (Claude)
+   - Topic categorization
+   - Complete 8-module document generation
+   - YAML frontmatter metadata
+   - Traditional→Simplified Chinese conversion
+   - OneDrive storage
+   - Index updating
+
+See `obsidian-knowledge-writer` skill documentation for output format details.
 
 ### Configuration
 
 Edit `config.yaml` to customize:
 
 ```yaml
-# OneDrive knowledge base path
-knowledge_base:
-  root_path: "/Users/kakarrot/Library/CloudStorage/OneDrive-个人/知识库"
-
-# Whisper model (base=fast, small=balanced, medium=accurate)
+# Whisper model
 whisper:
-  model: "base"
+  model: "small"  # Recommended: small (balanced quality/speed)
   language: "zh"
-
-# Topic detection keywords
-topic_detection:
-  keywords:
-    AI绘画: ["Stable Diffusion", "Flux", "Midjourney", ...]
-    AI视频生成: ["Sora", "Runway", ...]
-    # ... customize per your needs
 
 # Output options
 output:
@@ -107,71 +177,27 @@ output:
   show_transcript: true
 ```
 
-### Knowledge Entry Template
+**Model Selection:**
+- Use `small` for balanced quality and speed (RECOMMENDED)
+- Never downgrade to `base` just for speed - quality is priority
+- Only use `medium` if transcription quality is poor
 
-Generated markdown follows unified template:
+## Red Flags - STOP and Reconsider
 
-```markdown
-# {Video Title}
+These thoughts mean you're about to violate the rules:
 
-## 基本信息
-- 来源：抖音视频（本地分析）
-- 作者：{author}
-- 视频ID：{hash}
-- 主题分类：{AI绘画/AI视频生成/etc}
-- 添加日期：{YYYY-MM-DD HH:MM}
+| Thought | Reality |
+|---------|---------|
+| "I can process these videos in parallel for speed" | NO. Sequential processing is mandatory for quality assurance. |
+| "User wants it fast, let me batch process" | NO. User wants quality results. Speed is secondary. |
+| "I'll use base model to save time" | NO. Use small model minimum. Quality cannot be compromised. |
+| "I can generate a simple markdown directly" | NO. Always delegate to obsidian-knowledge-writer for complete documents. |
+| "Let me show all transcription details for these 10 videos" | NO. Multiple videos = card-style progress only. |
+| "User said 'quick', I should simplify output" | NO. 'Quick' means efficient workflow, not reduced quality. |
+| "Batch processing is more efficient" | NO. Quality assurance requires sequential processing. |
+| "I can skip obsidian-knowledge-writer for simple cases" | NO. Always use obsidian-knowledge-writer. No exceptions. |
 
-## 内容概述
-（待 Claude Code 分析生成）
-
-## 核心知识点
-（待 Claude Code 提取）
-
-## 提示词与参数记录
-（如适用）
-
-## 实用技巧总结
-（待 Claude Code 总结）
-
-## 原始转录文本
-<details>
-<summary>展开查看完整语音转文字内容</summary>
-{full transcript}
-</details>
-
----
-*本文档由 Claude Code douyin-content-analyzer 自动生成*
-```
-
-### Index Management
-
-The tool automatically updates `OneDrive/知识库/index.md` with:
-- Topic-based classification
-- Source-based classification (douyin, books, courses, etc.)
-- Recent updates timeline
-- Smart merging (preserves entries from other skills)
-
-**Example index structure:**
-
-```markdown
-# 统一知识库索引
-
-## 📚 按主题分类
-
-### AI绘画
-| 序号 | 标题 | 来源 | 添加日期 |
-|------|------|------|----------|
-| 1 | [Flux提示词技巧](./AI绘画/dy-abc123-flux提示词.md) | 抖音-AI绘画老王 | 2026-02-13 |
-...
-
-## 📝 最近更新
-（最新10条，跨所有主题和来源）
-
-## 🔍 按来源分类
-### 抖音视频
-- 总计：15 个条目
-...
-```
+**All of these mean: Follow the Processing Rules strictly. No shortcuts.**
 
 ## Common Mistakes
 
@@ -203,64 +229,50 @@ sudo apt install ffmpeg
 
 **Problem:** Poor Chinese transcription quality
 
-**Fix:** Use larger model in `config.yaml`:
+**Fix:** Check config.yaml model setting:
 ```yaml
 whisper:
-  model: "small"  # or "medium" for higher accuracy
+  model: "small"  # Recommended default
 ```
 
-| Model | Speed | Accuracy | Memory |
-|-------|-------|----------|--------|
-| base  | Fastest | Medium | ~1.5GB |
-| small | Medium | High | ~2GB |
-| medium | Slow | Very High | ~5GB |
+If still poor, use `medium` model (slower but more accurate).
 
-**Recommended:** `small` for balanced speed/accuracy
+**NEVER downgrade to `base` for speed - quality is priority.**
 
-### ❌ OneDrive Path Not Found
+### ❌ Trying to Batch Process
 
-**Problem:** `OneDrive path does not exist`
+**Problem:** Attempting to run multiple videos in parallel
 
-**Fix:** Update path in `config.yaml`:
-```yaml
-knowledge_base:
-  root_path: "/Users/{your-username}/Library/CloudStorage/OneDrive-个人/知识库"
-```
-
-Or create the directory:
+**Fix:** This is forbidden. Process videos sequentially:
 ```bash
-mkdir -p ~/Library/CloudStorage/OneDrive-个人/知识库
+# ❌ WRONG - parallel processing
+python3 simple_analyze.py video1.mp4 &
+python3 simple_analyze.py video2.mp4 &
+
+# ✅ CORRECT - sequential processing
+python3 simple_analyze.py video1.mp4
+python3 simple_analyze.py video2.mp4
 ```
 
-### ❌ Topic Detection Always Returns "其他"
+### ❌ Not Calling obsidian-knowledge-writer
 
-**Problem:** All videos classified as "其他" (Other)
+**Problem:** Generating markdown files directly
 
-**Fix:** Check transcript content and customize keywords in `config.yaml`:
-```yaml
-topic_detection:
-  keywords:
-    AI绘画:
-      - "您的关键词"
-      - "视频中常出现的词"
-  threshold: 1  # Lower if needed
-```
+**Fix:** This skill only transcribes. Always delegate to obsidian-knowledge-writer for document generation.
 
 ## Performance Notes
 
-**Processing time per video (with 'base' model):**
+**Processing time per video (with 'small' model):**
 - Audio extraction: ~5s
 - Transcription: ~30s-2min (depends on video length)
-- Topic detection: <1s
-- Knowledge entry generation: ~1s
-- Index update: ~2s
+- obsidian-knowledge-writer processing: ~1-2min (Claude analysis)
 
-**Total:** ~1-3 minutes per video
+**Total:** ~2-4 minutes per video
 
-**Tips:**
-- Use 'base' model for speed, 'small' for accuracy
-- Process multiple videos sequentially (supports batch in future)
-- OneDrive syncs automatically in background
+**Important:**
+- Sequential processing is mandatory (one video at a time)
+- Never sacrifice quality for speed
+- obsidian-knowledge-writer ensures complete, accurate knowledge documents
 
 ## Usage Examples
 
@@ -282,75 +294,70 @@ python3 simple_analyze.py "/path/to/video.mp4" "刺猬星球super-i"
 🎬 处理视频: video.mp4
 ============================================================
    🎙️  提取音频: video.mp4
-   🤖 使用 Whisper 转录音频（模型: base）...
+   🤖 使用 Whisper 转录音频（模型: small）...
    ✅ 转录完成，文本长度: 1234 字符
 
-   🔍 识别视频主题...
-   🏷️  主题识别结果: AI绘画
-   📊 各主题匹配度：
-      ✓ AI绘画: 5 个关键词
-        AI视频生成: 1 个关键词
+   📝 调用 obsidian-knowledge-writer skill...
 
-   📝 生成知识库条目...
-   ✅ 知识条目已保存: OneDrive/知识库/AI绘画/dy-abc123-video.md
-
-   📊 更新知识库索引...
-   ✓ 发现 16 个条目
-   ✅ 索引已更新: OneDrive/知识库/index.md
+[obsidian-knowledge-writer 完成文档生成]
 
 ============================================================
 ✅ 处理完成！
 ============================================================
-📄 知识条目: OneDrive/知识库/AI绘画/dy-abc123-video.md
-🏷️  主题分类: AI绘画
-💡 下一步：可以用 Claude Code 进一步完善知识条目内容
+📄 知识文档已保存到 OneDrive 知识库
+💡 完整的 8 模块知识结构，包含 Claude 深度分析
 ============================================================
 ```
 
-### Example 2: 批量处理
+### Example 2: 多视频串行处理（卡片式进度）
 
 ```bash
-# Batch analyze all videos in directory
-python3 batch_analyze.py ./downloads/刺猬星球super-i/ "刺猬星球super-i"
-```
-
-### Example 3: 测试主题识别
-
-```bash
-# Process multiple videos
+# Sequential processing of multiple videos
 for video in /path/to/videos/*.mp4; do
-    echo "Processing: $video"
-    python3 simple_analyze.py "$video"
+    python3 simple_analyze.py "$video" "作者名"
 done
 ```
 
-### Example 3: 测试主题识别
+**Output (Card-Style Progress):**
+```
+============================================================
+📹 批量处理：共 5 个视频（串行处理）
+============================================================
 
-```bash
-# Test topic detection
-python3 topic_detector.py "今天教大家用 Flux 模型生成图片，提示词是..."
+📹 [1/5] flux_tutorial_1.mp4
+   ⏳ 转录中...
+   ✅ 转录完成 → 调用 obsidian-knowledge-writer
+   ✅ 文档已保存
 
-# Output:
-# 测试文本: 今天教大家用 Flux 模型生成图片...
-#    🏷️  主题识别结果: AI绘画
-#    📊 各主题匹配度：
-#       ✓ AI绘画: 3 个关键词
+📹 [2/5] flux_tutorial_2.mp4
+   ⏳ 转录中...
+   ✅ 转录完成 → 调用 obsidian-knowledge-writer
+   ✅ 文档已保存
+
+📹 [3/5] flux_tutorial_3.mp4
+   ⏳ 转录中...
+   ✅ 转录完成 → 调用 obsidian-knowledge-writer
+   ✅ 文档已保存
+
+[... 继续直到完成所有视频 ...]
+
+============================================================
+✅ 全部完成！处理了 5 个视频
+============================================================
 ```
 
-### Example 4: Further Enhancement with Claude Code
+**Note:** No detailed transcription logs for multiple videos - only card-style progress.
 
-After generating knowledge entry, use Claude Code to enhance:
+### Example 3: Claude Code Integration
 
-```
-"请读取 ~/Library/CloudStorage/OneDrive-个人/知识库/AI绘画/dy-abc123-video.md
-分析转录内容并完善：
-1. 内容概述（2-3句话）
-2. 提取核心知识点（3-5个）
-3. 总结实用技巧
-4. 如果有提示词，完整记录"
-```
+After transcription, obsidian-knowledge-writer automatically:
+- Analyzes content with Claude
+- Generates complete 8-module knowledge document
+- Categorizes by topic
+- Saves to OneDrive with YAML frontmatter
+- Updates knowledge base index
 
-Claude Code will intelligently fill in the template sections.
+No manual intervention needed.
 
 ## Real-World Impact
 
@@ -360,12 +367,12 @@ Claude Code will intelligently fill in the template sections.
 - Knowledge fragmented across sources
 
 **After:**
-- Unified OneDrive knowledge base
+- Unified OneDrive knowledge base (via obsidian-knowledge-writer)
 - Auto-categorized by topic
+- Complete 8-module knowledge documents with Claude analysis
 - Searchable (Spotlight, OneDrive search)
 - Synced across devices
 - Structured for AI consumption
-- Shareable with other skills
 
 **Use Cases:**
 - Building AI prompt library from tutorial videos
@@ -373,32 +380,22 @@ Claude Code will intelligently fill in the template sections.
 - Organizing educational content
 - Creating personal knowledge base
 
-## Architecture
-
-```
-simple_analyze.py (main orchestrator)
-    ↓
-├── topic_detector.py (keyword-based classification)
-├── knowledge_generator.py (markdown template)
-└── index_updater.py (smart index merging)
-    ↓
-OneDrive/知识库/
-  ├── AI绘画/
-  ├── AI视频生成/
-  ├── ComfyUI/
-  ├── 编程/
-  ├── 提示词工程/
-  ├── 其他/
-  └── index.md (unified index)
-```
+**Quality Assurance:**
+- Sequential processing ensures consistent quality
+- obsidian-knowledge-writer provides complete analysis
+- No shortcuts or quality compromises
 
 ## Dependencies
 
+**System:**
 - Python 3.8+
 - openai-whisper
 - ffmpeg
 - PyYAML
 - pathlib, hashlib, re (built-in)
+
+**Skills:**
+- obsidian-knowledge-writer skill (for document generation)
 
 **Install:**
 ```bash

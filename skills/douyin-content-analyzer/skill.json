@@ -1,4 +1,4 @@
 {
   "name": "douyin-content-analyzer",
-  "description": "抖音视频内容分析工具：Whisper 转录 + 主题识别 + OneDrive 统一知识库 + 智能索引，全自动化零成本"
+  "description": "抖音视频 Whisper 转录工具：提取音频并转录，然后调用 obsidian-knowledge-writer 生成完整知识文档并保存到 OneDrive"
 }
