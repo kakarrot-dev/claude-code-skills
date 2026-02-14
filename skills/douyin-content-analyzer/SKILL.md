@@ -51,12 +51,14 @@ digraph processing_rules {
 2. ❌ **NO quality reduction** - Never simplify output or reduce quality for speed
 3. ❌ **NO direct document generation** - Never create markdown files directly
 4. ❌ **NO verbose multi-video output** - Never show full details for multiple videos
+5. ❌ **NO creating scripts for speed/efficiency** - Never write Python scripts to "optimize" or "speed up" processing
 
 **✅ REQUIRED - Always Do This:**
 1. ✅ **Sequential processing ONLY** - Process videos one by one, wait for each to complete
 2. ✅ **Full quality always** - Use recommended Whisper model, complete analysis
 3. ✅ **Delegate to obsidian-knowledge-writer** - Always call obsidian-knowledge-writer skill for document generation
 4. ✅ **Card-style progress for multiple videos** - Show compact progress cards, not detailed logs
+5. ✅ **Use existing scripts ONLY** - Only use simple_analyze.py, never create new scripts
 
 ### Workflow
 
@@ -196,6 +198,10 @@ These thoughts mean you're about to violate the rules:
 | "User said 'quick', I should simplify output" | NO. 'Quick' means efficient workflow, not reduced quality. |
 | "Batch processing is more efficient" | NO. Quality assurance requires sequential processing. |
 | "I can skip obsidian-knowledge-writer for simple cases" | NO. Always use obsidian-knowledge-writer. No exceptions. |
+| "Let me write a quick script to automate this" | NO. Never create scripts. Use existing simple_analyze.py only. |
+| "I'll create a batch script to speed things up" | NO. Creating scripts = taking shortcuts = violating quality standards. |
+| "A simple Python loop would be faster" | NO. Faster ≠ better. Quality requires using existing tools properly. |
+| "Let me write a wrapper to optimize the workflow" | NO. The workflow is already optimized. Don't create scripts. |
 
 **All of these mean: Follow the Processing Rules strictly. No shortcuts.**
 
