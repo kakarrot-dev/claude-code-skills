@@ -333,7 +333,7 @@ Callout 示例：
 | LK-2 | 外部链接使用 `[文字](URL)` |
 | LK-3 | 图片 `![[image]]` 或 `![alt](path)` 保留原样 |
 | LK-4 | 裸 URL 包裹为 `<URL>` 或加描述文字 |
-| LK-5 | X/Twitter 的空链接格式 `[\n\n](URL)` 转换为图片语法 `![图示](URL)` |
+| LK-5 | 多媒体链接智能处理：① 直接图片 URL（含 `pbs.twimg.com` 或以 `.jpg/.png/.gif` 结尾）→ 图片语法 `![描述](URL)` ② 非直接图片 URL（如 X article media）→ 可点击链接 `[📷 查看图片](URL)` |
 
 ### 3.7 行内格式规范
 
