@@ -1,0 +1,84 @@
+name: Skill Format Validation
+
+on:
+  push:
+    branches: [main, feature/**]
+    paths: ['skills/**']
+  pull_request:
+    branches: [main]
+    paths: ['skills/**']
+
+jobs:
+  validate:
+    name: Validate Skill Formats
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install jq
+        run: sudo apt-get update && sudo apt-get install -y jq
+
+      - name: Set execute permissions
+        run: chmod +x scripts/*.sh
+
+      - name: Validate all skills
+        run: |
+          errors=0
+          for skill in skills/*/; do
+            echo "Validating $(basename $skill)..."
+            ./scripts/validate-skill.sh "$skill" || errors=$((errors + 1))
+          done
+
+          if [ $errors -gt 0 ]; then
+            echo "::error::${errors} skill(s) failed validation"
+            exit 1
+          fi
+
+          echo "✅ All skills validated successfully!"
+
+      - name: Check for skill.json required fields
+        run: |
+          echo "Checking skill.json files..."
+          for skill in skills/*/skill.json; do
+            skill_name=$(dirname "$skill" | xargs basename)
+
+            # Check name field
+            if ! jq -e '.name' "$skill" >/dev/null; then
+              echo "::error file=$skill::Missing 'name' field in $skill_name/skill.json"
+              exit 1
+            fi
+
+            # Check description field
+            if ! jq -e '.description' "$skill" >/dev/null; then
+              echo "::error file=$skill::Missing 'description' field in $skill_name/skill.json"
+              exit 1
+            fi
+
+            echo "✓ $skill_name/skill.json"
+          done
+
+          echo "✅ All skill.json files are valid!"
+
+      - name: Check for SKILL.md files
+        run: |
+          echo "Checking SKILL.md files..."
+          for skill_dir in skills/*/; do
+            skill_name=$(basename "$skill_dir")
+            skill_md="${skill_dir}SKILL.md"
+
+            if [ ! -f "$skill_md" ]; then
+              echo "::error::Missing SKILL.md in $skill_name"
+              exit 1
+            fi
+
+            if [ ! -s "$skill_md" ]; then
+              echo "::error file=$skill_md::SKILL.md is empty in $skill_name"
+              exit 1
+            fi
+
+            echo "✓ $skill_name/SKILL.md"
+          done
+
+          echo "✅ All SKILL.md files exist and are not empty!"
