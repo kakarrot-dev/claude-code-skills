@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# link-skills.sh - 创建符号链接到 ~/.claude/skills
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
+SKILLS_DIR="${REPO_ROOT}/skills"
+CLAUDE_SKILLS_DIR="${HOME}/.claude/skills"
+
+log() { echo -e "\033[36m[link]\033[0m $*"; }
+err() { echo -e "\033[31m[error]\033[0m $*" >&2; exit 1; }
+
+# 检查 skills 目录是否存在
+[[ ! -d "${SKILLS_DIR}" ]] && err "Skills directory not found: ${SKILLS_DIR}"
+
+# 创建 ~/.claude/skills 目录
+mkdir -p "${CLAUDE_SKILLS_DIR}"
+
+log "Linking skills from ${SKILLS_DIR} to ${CLAUDE_SKILLS_DIR}"
+
+# 遍历 skills 目录下的所有子目录
+for skill_path in "${SKILLS_DIR}"/*; do
+    # 跳过非目录文件
+    [[ ! -d "${skill_path}" ]] && continue
+
+    skill_name=$(basename "${skill_path}")
+    target_link="${CLAUDE_SKILLS_DIR}/${skill_name}"
+
+    # 如果符号链接已存在且指向正确位置，跳过
+    if [[ -L "${target_link}" ]] && [[ "$(readlink "${target_link}")" == "${skill_path}" ]]; then
+        log "  ✓ ${skill_name} already linked correctly"
+        continue
+    fi
+
+    # 如果目标已存在但不是正确的符号链接，警告
+    if [[ -e "${target_link}" ]] || [[ -L "${target_link}" ]]; then
+        log "  ⚠️  ${skill_name} exists, removing old link/file"
+        rm -rf "${target_link}"
+    fi
+
+    # 创建符号链接
+    ln -s "${skill_path}" "${target_link}"
+    log "  ✓ ${skill_name} linked"
+done
+
+log "🎉 All skills linked successfully!"
+log "📊 Total skills: $(find "${SKILLS_DIR}" -mindepth 1 -maxdepth 1 -type d | wc -l | xargs)"
