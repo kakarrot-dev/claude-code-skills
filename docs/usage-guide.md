@@ -45,7 +45,7 @@ git push
 **打开知识库：**
 ```bash
 open -a Obsidian
-# 选择 Claude Code vault
+# Vault 位置: ~/Library/CloudStorage/OneDrive-个人/知识库
 ```
 
 **创建文章：**
