@@ -9,11 +9,16 @@
 ### 当前 Skills
 
 **1. image-prompt-generator** (`/image-prompt-generator`)
-- 摄影级图片提示词生成器
-- 支持多参考图智能分析
-- 生成适合 Gemini Image 的双语提示词
+- 图片提示词生成器
+- 为 AI 图像生成模型（Gemini Image 等）创建摄影级提示词
+- 支持多参考图智能分析，输出双语提示词
 
-**2. pm** (`/pm`)
+**2. video-prompt-generator** (`/video-prompt-generator`)
+- 视频提示词生成器
+- 从图片生成 AI 视频提示词（支持 Kling/Seedance/Veo/Sora）
+- 智能场景分析，电影级提示词，双语输出
+
+**3. pm** (`/pm`)
 - AI 产品经理 Skill 团队（v3.0）
 - 模块化架构 + 智能记忆系统
 - 包含 4 个角色：
@@ -22,25 +27,132 @@
   - `pm:designer` - 产品设计师
   - `pm:developer` - 原型工程师
 
+**4. douyin-content-analyzer** (`/douyin-content-analyzer`)
+- 抖音视频分析器
+- 专门处理抖音/TikTok 视频：提取音频 → Whisper 转录
+- 转录完成后调用 `obsidian-knowledge-writer` 生成知识文档
+
+**5. obsidian-knowledge-writer** (`/obsidian-knowledge-writer`)
+- 知识库文档生成器（内容 → 新文档）
+- 从各种内容（视频转录、文章等）生成结构化知识库文档
+- 核心功能：
+  - 智能内容分析（Claude）
+  - 自动主题分类和标签生成
+  - 生成 8 模块完整知识结构
+  - 保存到 OneDrive 并更新索引
+- 可被其他 skill 调用（如 `douyin-content-analyzer`）
+
+**6. obsidian-markdown-formatter** (`/obsidian-markdown-formatter`)
+- Markdown 格式化工具（已有文档 → 规范格式）
+- 批量对 Obsidian 知识库文档进行标准 Markdown 格式化
+- 核心功能：
+  - 规范 YAML frontmatter 属性
+  - 统一标题、列表、表格、代码块格式
+  - 添加语义化 emoji 标签
+  - 中英文排版优化
+  - **只调格式，不动内容**
+
+### Skills 使用指南
+
+#### AI 创作工具
+
+| Skill | 使用场景 | 输入 | 输出 |
+|-------|---------|------|------|
+| `image-prompt-generator` | 需要生成 AI 图片 | 参考图 + 需求描述 | Gemini Image 提示词 |
+| `video-prompt-generator` | 需要生成 AI 视频 | 图片 + 场景描述 | Kling/Sora 视频提示词 |
+
+#### 产品开发工具
+
+| Skill | 使用场景 | 输入 | 输出 |
+|-------|---------|------|------|
+| `pm` | 产品需求分析、设计协调 | 产品需求或想法 | 需求文档/设计方案/原型 |
+
+#### 知识库工具
+
+| Skill | 使用场景 | 输入 | 输出 |
+|-------|---------|------|------|
+| `douyin-content-analyzer` | 分析抖音/TikTok 视频 | 视频文件 | 转录文本 + 知识文档 |
+| `obsidian-knowledge-writer` | 从内容生成知识文档 | 视频/文章/转录等 | 结构化知识文档 |
+| `obsidian-markdown-formatter` | 格式化已有文档 | 现有 .md 文件 | 格式规范的文档 |
+
+#### Skills 协作关系
+
+```
+📝 内容生成流程：
+抖音视频 → douyin-content-analyzer (转录)
+                ↓ 调用
+         obsidian-knowledge-writer (生成文档)
+                ↓ 输出
+         OneDrive/知识库/{主题}/文档.md
+
+📋 格式规范流程：
+已有文档 → obsidian-markdown-formatter (格式化)
+                ↓ 输出
+         格式规范的文档.md
+
+🎨 AI 创作流程：
+参考图 → image-prompt-generator → Gemini Image 提示词
+图片 → video-prompt-generator → Kling/Sora 视频提示词
+
+🎯 产品开发流程：
+产品想法 → pm (产品经理团队) → 需求文档/设计/原型
+```
+
+#### 常见问题
+
+**Q: 我有抖音视频，应该用哪个 skill？**
+A: 使用 `/douyin-content-analyzer`，它会自动转录并调用 `obsidian-knowledge-writer` 生成文档。
+
+**Q: 我有其他视频（非抖音），应该用哪个？**
+A: 直接使用 `/obsidian-knowledge-writer`，它支持所有视频格式。
+
+**Q: 我的知识库文档格式混乱，怎么规范？**
+A: 使用 `/obsidian-markdown-formatter` 批量格式化。
+
+**Q: obsidian-knowledge-writer 和 obsidian-markdown-formatter 有什么区别？**
+A:
+- `obsidian-knowledge-writer`：从内容**生成新文档**（内容分析 + 结构化）
+- `obsidian-markdown-formatter`：对**已有文档**进行**格式规范**（不改内容）
+
+**Q: 可以单独使用 obsidian-knowledge-writer 吗？**
+A: 可以！它是独立的 skill，可以直接调用处理各种内容（视频、文章等）。
+
 ## 目录结构
 
 ```
 skillsets/
-├── CLAUDE.md                    # 项目说明（本文件）
-├── .gitignore                   # Git 忽略规则
-├── skills/                      # Skills 实现目录
-│   ├── image-prompt-generator/
-│   │   ├── skill.json          # Skill 配置
-│   │   └── SKILL.md            # Skill 提示词
-│   └── pm/                     # PM Skill 团队
+├── CLAUDE.md                          # 项目说明（本文件）
+├── .gitignore                         # Git 忽略规则
+├── skills/                            # Skills 实现目录
+│   ├── image-prompt-generator/        # 图片提示词生成器
+│   │   ├── skill.json
+│   │   └── SKILL.md
+│   ├── video-prompt-generator/        # 视频提示词生成器
+│   │   ├── skill.json
+│   │   └── SKILL.md
+│   ├── pm/                           # PM Skill 团队
+│   │   ├── skill.json
+│   │   ├── SKILL.md
+│   │   ├── brainstorming-and-audit/
+│   │   ├── solution-designer/
+│   │   ├── documentation-manager/
+│   │   └── prototype-developer/
+│   ├── douyin-content-analyzer/       # 抖音视频分析器
+│   │   ├── skill.json
+│   │   ├── SKILL.md
+│   │   ├── config.yaml
+│   │   ├── simple_analyze.py          # 转录脚本
+│   │   └── douyin_analysis/           # 输出目录
+│   ├── obsidian-knowledge-writer/     # 知识库文档生成器
+│   │   ├── skill.json
+│   │   ├── SKILL.md
+│   │   ├── config.yaml
+│   │   └── scripts/                   # 处理脚本
+│   └── obsidian-markdown-formatter/   # Markdown 格式化工具
 │       ├── skill.json
-│       ├── SKILL.md
-│       ├── brainstorming-and-audit/
-│       ├── solution-designer/
-│       ├── documentation-manager/
-│       └── prototype-developer/
-└── docs/                        # 文档目录
-    └── plans/                   # 设计文档
+│       └── SKILL.md
+└── docs/                              # 文档目录
+    └── plans/                         # 设计文档
         ├── YYYY-MM-DD-{skill-name}-design.md
         └── ...
 ```
@@ -330,13 +442,40 @@ skills/{team-name}/
 
 ### 现有 Skills 示例
 
-- `skills/image-prompt-generator/` - 单一 skill 示例
-- `skills/pm/` - Skill 团队示例
+**单一 Skill 示例：**
+- `skills/image-prompt-generator/` - 图片提示词生成器
+- `skills/video-prompt-generator/` - 视频提示词生成器
+- `skills/obsidian-markdown-formatter/` - 格式化工具（纯提示词）
+
+**Skill 团队示例：**
+- `skills/pm/` - PM 产品经理团队（4 个协作 skills）
+
+**带脚本的 Skill 示例：**
+- `skills/douyin-content-analyzer/` - 包含 Python 转录脚本
+- `skills/obsidian-knowledge-writer/` - 包含完整处理脚本
 
 ### 设计文档示例
 
 - `docs/plans/2026-02-10-image-prompt-generator-design.md`
 - `docs/plans/2026-02-10-pm-skills-team-design.md`
+- `docs/plans/2026-02-13-video-knowledge-extractor-design.md`
+
+### Skills 工作流示例
+
+**典型场景：Skills 协作**
+```
+抖音视频.mp4
+    ↓
+[douyin-content-analyzer] 执行转录
+    ↓
+    调用 ↓
+[obsidian-knowledge-writer] 生成文档
+    ↓
+知识库文档.md（已规范格式）
+    ↓
+如需进一步格式化 ↓
+[obsidian-markdown-formatter] 批量规范化
+```
 
 ## 获取帮助
 

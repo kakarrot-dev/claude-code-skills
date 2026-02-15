@@ -5,6 +5,8 @@ description: 当用户需要分析本地视频内容并生成知识库文章时�
 
 # 知识库文档生成器
 
+> **重要：** 本 skill 遵循 [Obsidian Frontmatter 统一规范](../obsidian-frontmatter-standard.md)
+
 ## 概述
 
 自动分析本地视频内容，提炼总结成完整、准确的知识库文章供 AI 学习和人类阅读。
@@ -60,23 +62,55 @@ description: 当用户需要分析本地视频内容并生成知识库文章时�
 
 ### 元数据
 
-YAML frontmatter 包含：
+YAML frontmatter 遵循 [Obsidian Frontmatter 统一规范](../obsidian-frontmatter-standard.md)。
+
+**视频笔记的完整 frontmatter：**
 ```yaml
 ---
-title: 分类 · 核心主题
-type: 视频笔记
-created: YYYY-MM-DD
-video_type: 教程类/知识分享/产品演示
-duration: X分X秒
-language: zh/en
-topic: 主题分类
-difficulty: 入门/进阶/高级
+title: "分类 · 核心主题"
+aliases: []
 tags:
   - 标签1
   - 标签2
-source: 视频文件名
+category: "主题分类"
+created: 2024-02-13
+modified: 2024-02-13
+description: "一句话摘要（50-100字）"
+status: complete
+type: video-note
+cssclasses: []
+
+# 视频专用字段
+video_type: 教程类
+duration: 5分30秒
+language: zh
+difficulty: 入门
+source: video.mp4
 ---
 ```
+
+**字段说明：**
+
+通用基础字段（所有文档必需）：
+- `title` - 文档标题，格式：`"分类 · 核心主题"`，必须用双引号
+- `aliases` - 别名列表，无别名时为空数组 `[]`
+- `tags` - 标签列表，全小写，多词用连字符
+- `category` - 主分类，用双引号包裹
+- `created` - 创建日期 YYYY-MM-DD，不加引号
+- `modified` - 修改日期 YYYY-MM-DD，不加引号
+- `description` - 一句话摘要（50-100字），用双引号
+- `status` - 状态：`draft` | `in-progress` | `complete` | `archived`
+- `type` - 文档类型：`video-note`（视频笔记）
+- `cssclasses` - CSS 类列表，无类时为空数组 `[]`
+
+视频专用字段（type=video-note 时必需）：
+- `video_type` - 视频类型：`教程类` | `知识分享` | `产品演示`
+- `duration` - 视频时长，如：`5分30秒`
+- `language` - 主要语言：`zh` | `en` | `ja`
+- `difficulty` - 难度等级（可选）：`入门` | `进阶` | `高级`
+- `source` - 来源文件名或 URL
+
+**详细规范请参考：** `skills/obsidian-frontmatter-standard.md`
 
 ## 使用方法
 

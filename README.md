@@ -12,7 +12,8 @@ skillsets/
 │   ├── image-prompt-generator/
 │   ├── video-prompt-generator/
 │   ├── douyin-content-analyzer/
-│   └── obsidian-knowledge-writer/
+│   ├── obsidian-knowledge-writer/
+│   └── obsidian-markdown-formatter/
 ├── scripts/             # 自动化脚本
 │   ├── link-skills.sh   # 创建符号链接
 │   ├── validate-skill.sh # 校验 skill 格式
@@ -146,5 +147,5 @@ Private repository - All rights reserved
 
 ---
 
-**当前 Skills:** 5 个
-**最后更新:** 2026-02-15
+**当前 Skills:** 6 个
+**最后更新:** 2026-02-16
