@@ -361,10 +361,52 @@ Audio: [音效+环境音+音乐] (可选)
 ## 🎬 动作设计 | Motion & Dynamics
 
 ### 中文
-{中文运动描述：主要动作（速度曲线、惯性、重量）、次要动作（呼吸、微表情）、时间控制（帧率、慢动作）}
+
+**时间状态：** [过去式/现在式/将来式]
+[对应时间词]，[主要动作描述]
+
+**运动时间轴：**
+- 起始状态（0秒）：[具体姿态和位置]
+- 加速阶段（0-1秒）：[从静止/慢速过渡到正常速度]
+- 主要动作（1-N秒）：[保持XX速度，完成XX动作，约完成X步/次]
+- 减速阶段（N-M秒）：[逐渐减速至XX结束状态]
+
+**速度曲线：** ease-in-out / linear / ease-out / ease-in
+**节奏控制：** 24fps电影标准，自然运动模糊
+
+**物理真实感：**
+- 惯性效果：[头发/衣物滞后描述，如"头发随步伐晃动，滞后0.2秒"]
+- 重力响应：[如"每步落地时膝盖微屈缓冲，脚跟到脚尖滚动接触"]
+- 次要运动：[如"手臂自然前后摆动，呼吸节奏平缓，眼神随视线轻微移动"]
+
+**环境响应：**
+- [光线变化规律，如"阳光被路边树木周期性遮挡（每2-3步一次）"]
+- [阴影移动，如"阴影在脚下同步移动，方向保持一致"]
+- [其他环境交互]
 
 ### English
-{英文运动描述}
+
+**Time State:** [Past/Present/Future]
+[Time marker], [main action description]
+
+**Motion Timeline:**
+- Initial state (0s): [specific posture and position]
+- Acceleration (0-1s): [transitioning from static/slow to normal speed]
+- Main action (1-Ns): [maintain XX speed, complete XX action]
+- Deceleration (N-Ms): [gradually slow to XX ending state]
+
+**Speed Curve:** ease-in-out / linear / ease-out / ease-in
+**Rhythm Control:** 24fps cinematic standard, natural motion blur
+
+**Physical Realism:**
+- Inertia: [hair/clothing lag, e.g., "hair sways with steps, 0.2s lag"]
+- Gravity: [e.g., "knee cushions with each landing, heel-to-toe roll"]
+- Secondary motion: [e.g., "arms swing naturally, steady breathing rhythm"]
+
+**Environment Response:**
+- [Light changes, e.g., "sunlight periodically blocked by trees every 2-3 steps"]
+- [Shadow movement, e.g., "shadow moves synchronously underfoot, consistent direction"]
+- [Other environmental interaction]
 
 ---
 
