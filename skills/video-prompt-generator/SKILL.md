@@ -671,6 +671,44 @@ C. 跳过，保持当前风格
 
 ---
 
+## ✨ 真实感处方 | Realism Formula
+
+### 中文
+
+**场景类型：** [人物/风景/产品/动物]
+**核心重置：** [AI对该场景的默认假感行为]
+
+**材质层：**
+{[场景对应材质描述处方，如"亚光陶瓷肤感，细微毛孔纹理，自然肤色不均"]}
+
+**光线结构：**
+{[明暗关系描述，如"主光右上45度，高光在额头/鼻梁/颧骨，阴影4:1对比"]}
+
+**真实感焦点分配：**
+- 焦点区域（100%）：[最真实的区域，细节极致]
+- 主要区域（70%）：[次真实，丰富但不过度]
+- 次要区域（50%）：[适中，服务整体]
+- 边缘区域（30%）：[简化，柔和自然过渡]
+
+### English
+
+**Scene Type:** [Human/Landscape/Product/Animal]
+**Core Reset:** [AI's default behavior causing fake look]
+
+**Material Layer:**
+{[Material description prescription in English]}
+
+**Light Structure:**
+{[Lighting structure in English, e.g., "key light from upper right 45°, highlights on forehead/nose bridge/cheekbones"]}
+
+**Realism Focus Distribution:**
+- Primary focus (100%): [most detailed area]
+- Secondary area (70%): [supporting detail, rich but not excessive]
+- Transition area (50%): [moderate, serves overall composition]
+- Peripheral area (30%): [simplified, soft natural falloff]
+
+---
+
 ## 🎥 镜头语言 | Cinematography
 
 ### 中文
