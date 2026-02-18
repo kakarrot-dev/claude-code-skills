@@ -161,3 +161,103 @@ description: 1:1仿写复刻小红书笔记，专为桌面电竞房赛道，输�
 
 确认选品后将生成：新笔记文案 + 配图提示词 + AI 生成配图
 ```
+
+---
+
+## 阶段三：生成全套内容
+
+用户确认选品后，依次生成以下内容。
+
+### 3.1 生成新 note.md
+
+**严格仿照参考笔记的结构，只换内容，不换格式逻辑。**
+
+生成规则：
+
+**标题：**
+- 字数和 emoji 数量与原笔记一致（±2字）
+- 保留关键词结构风格（疑问句→疑问句；数字冲击→数字冲击）
+- 核心关键词围绕桌面电竞房赛道
+
+**正文：**
+- 第一句开头钩子风格与原笔记一致
+- 产品清单格式完全一致（emoji种类/数量、每条信息结构）
+- 每个产品条目包含：品牌 + 型号 + 1-2个核心亮点（颜值/性能/价格）
+- 段落结构、换行节奏、空行使用与原笔记一致
+- 结尾 CTA 风格一致
+
+**话题标签：**
+- 数量与原笔记一致
+- 保留赛道核心标签（#桌面 #桌面setup #电竞房 等）
+- 补充对应产品品牌标签
+
+**输出：完整 note.md 内容（可直接使用）**
+
+---
+
+### 3.2 生成配图提示词
+
+**每张参考图对应生成一条新图提示词。**
+
+**提示词构建策略（综合四维分析 + 鲁棒性破坏）：**
+
+**① 核心产品锁定（这是关键）**
+用选品清单中的真实产品，明确指定品牌型号作为画面核心。
+```
+Centered on a [Brand] [Model] monitor, [Brand] [Model] keyboard visible on desk...
+```
+
+**② 空间与构图（趋势词，不用精确坐标）**
+使用趋势描述制造自然感，参考知识库"鲁棒性破坏"：
+```
+Composition trending toward [left/center], visual weight slightly [shifted direction],
+negative space concentrated in [area], slight asymmetric tendency...
+```
+
+**③ 氛围与光线（多光源混合，制造真实感）**
+使用多光源输入让 AI 产生"犹豫感"，生成真实光线交互：
+```
+Primary light: [afternoon/morning] natural window light from [direction], warm [color temp]K,
+Secondary: monitor screen ambient glow, cool 6500K,
+Supplementary: desk lamp warm fill from [side],
+Mixed lighting sources creating complex reflections on desk surface...
+```
+
+**④ 色彩与质感**
+```
+[Color tone] palette, [saturation level], walnut/oak wood grain texture visible,
+[material] surface with realistic micro-imperfections...
+```
+
+**⑤ 环境层次（前/中/远景分层）**
+用因果逻辑描述，参考知识库"环境提升真实感"：
+```
+Foreground: [具体元素] creating natural frame,
+because [原因] casting subtle shadow on desk,
+Midground: main desktop setup as focal point,
+Background: [窗外景/虚化墙面] softly blurred...
+```
+
+**⑥ 技术参数和限制规则**
+```
+Shot with Sony A7IV, 35mm f/1.8, shallow depth of field,
+natural color grading, slight film grain texture,
+NO RGB rainbow lighting, NO cable clutter visible,
+NO overly perfect AI-generated look, photorealistic documentary style
+```
+
+**完整提示词输出格式（英文，供 Gemini Image 使用）：**
+
+```
+Image [N]:
+[核心产品锁定描述]
+[空间构图趋势]
+[多光源混合]
+[色彩质感]
+[环境层次]
+[技术参数+禁止规则]
+```
+
+**注意：**
+- 其他桌面摆件（绿植/饮料/摆件）不需要写真实品牌，用氛围词描述即可
+- 参考图中每张图的构图视角可以略有不同（全景/细节特写/斜侧视角），保持多样性
