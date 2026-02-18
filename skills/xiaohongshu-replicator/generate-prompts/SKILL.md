@@ -22,6 +22,18 @@ description: 根据确认的选品清单、视觉风格锚定卡和物体外形�
 
 ## 提示词构建规范
 
+### 词序优化原则（每张提示词均适用）
+
+来自摄影提示词研究：**AI 按词序权重解析，前面的词优先级最高。**
+
+```
+主体词（前）→ 光影词（中）→ 氛围词（末）
+```
+
+- **主体词**：产品名称、品牌型号、外形描述（首先写清楚是什么）
+- **光影词**：光源类型、水平角度、色温、光比、反射色（决定照片真实感）
+- **氛围词**：风格定位、情绪词、摄影术语（editorial photography 等抽象描述放最后）
+
 ### 每张提示词必须包含以下六个模块：
 
 ---
@@ -32,6 +44,10 @@ description: 根据确认的选品清单、视觉风格锚定卡和物体外形�
 [Scene] The same desk setup throughout this series:
 [逐一列出物体外形锁定卡中的所有产品，品牌型号+外形描述]
 [颜色/材质/位置关系保持与全景图一致]
+Monitor screen displays: [从锁定卡屏幕内容字段引用]
+  - PC 平台：Windows 11 dark mode desktop, taskbar at bottom, subtle system UI visible
+  - Mac 平台：macOS Sonoma desktop, menu bar at top, dock at bottom, frosted glass effect
+  - 游戏画面：[游戏名称] gameplay on screen, [描述画面风格]
 ```
 
 注意：第一张图（全景/overview）是基准图，后续所有图的场景基准声明必须写「same room and desk as shown in the overview shot」。
@@ -58,17 +74,20 @@ negative space in [方向] for text overlay,
 
 ---
 
-**③ 光线（严格引用视觉风格锚定卡）**
+**③ 光线（严格引用视觉风格锚定卡，使用具体参数）**
 
 ```
-Primary light: [锚定卡主光源] from [方向], [色温]K,
-Secondary: monitor screen ambient glow, 6500K cool,
+Primary light: [锚定卡光源类型] at [水平方向约X°] horizontal, [垂直角度高位/平位],
+[色温值]K [暖/冷/中性] light,
+light ratio approximately 1:[X], creating [柔和/自然/戏剧] shadow depth,
+Secondary: monitor screen ambient glow, 6500K cool blue,
 Supplementary: [锚定卡辅光源],
+Secondary reflection: [锚定卡反射材质] surface casting [颜色] secondary light,
 Mixed lighting creating natural complex reflections on desk surface,
-[特殊光效如有]
+[体积光/特殊光效，如有]
 ```
 
-**禁止**：改变主光源方向、改变色温性质（暖/冷）
+**禁止**：改变主光源方向、改变色温性质（暖/冷）、改变光比量级（柔和→戏剧）
 
 ---
 
@@ -83,15 +102,21 @@ surface micro-imperfections and natural wear,
 
 ---
 
-**⑤ 摄影参数（固定格式，引用锚定卡参数）**
+**⑤ 摄影参数（根据镜头类型选择焦距，其余参数固定）**
 
 ```
-Shot on Sony A7IV, 35mm f/1.8, ISO 800, 1/60s,
+Shot on Sony A7IV, [按镜头类型选焦距] f/[光圈], ISO 800, 1/60s,
 shallow depth of field, editorial photography,
 shot on location by professional photographer,
 natural color grading, slight film grain texture,
 photorealistic documentary style
 ```
+
+焦距规则：
+- 全景/overview 图：35mm f/2.0（展示空间关系，广角无畸变）
+- 显示器+桌面 图：35mm f/1.8（正面中景）
+- 键盘/鼠标 特写：85mm f/1.8（压缩空间，浅景深突出细节）
+- 氛围细节 图：50mm f/1.4（自然透视，突出质感）
 
 ---
 
@@ -121,7 +146,9 @@ NO cable clutter visible,
 - [ ] 技术产品：品牌+型号是否与锁定卡一致
 - [ ] 日常物品：外形描述是否与锁定卡一致
 - [ ] 产品位置关系是否与全景图一致（特写图视角合理性）
-- [ ] 光源方向是否与锚定卡一致
+- [ ] 光源方向/色温/光比是否与锚定卡一致
+- [ ] 显示器屏幕内容是否符合平台（PC→Windows UI / Mac→macOS UI）
+- [ ] 词序是否遵循：主体词 → 光影词 → 氛围词
 
 ## 输出格式
 
