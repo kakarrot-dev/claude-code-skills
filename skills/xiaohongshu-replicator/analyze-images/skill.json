@@ -1,0 +1,4 @@
+{
+  "name": "xiaohongshu-replicator:analyze-images",
+  "description": "分析参考配图的四维风格，生成视觉风格锚定卡和物体外形锁定卡草稿"
+}
