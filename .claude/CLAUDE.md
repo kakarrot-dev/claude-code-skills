@@ -52,6 +52,13 @@
   - 中英文排版优化
   - **只调格式，不动内容**
 
+**7. xiaohongshu-replicator** (`/xiaohongshu-replicator`)
+- 小红书笔记1:1仿写复刻器
+- 专为桌面电竞房赛道设计
+- 输入：参考笔记文件夹（note.md + 图片）
+- 输出：全套新笔记（note.md + 配图提示词 + AI生成图片）
+- 工作流：解析 → 选品确认 → 生成文案+提示词 → 打包输出
+
 ### Skills 使用指南
 
 #### AI 创作工具
@@ -60,6 +67,7 @@
 |-------|---------|------|------|
 | `image-prompt-generator` | 需要生成 AI 图片 | 参考图 + 需求描述 | Gemini Image 提示词 |
 | `video-prompt-generator` | 需要生成 AI 视频 | 图片 + 场景描述 | Kling/Sora 视频提示词 |
+| `xiaohongshu-replicator` | 1:1仿写复刻小红书笔记 | 参考笔记文件夹 | note.md + 配图 |
 
 #### 产品开发工具
 
