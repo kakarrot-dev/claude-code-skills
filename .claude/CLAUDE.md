@@ -53,11 +53,17 @@
   - **只调格式，不动内容**
 
 **7. xiaohongshu-replicator** (`/xiaohongshu-replicator`)
-- 小红书笔记1:1仿写复刻器
+- 小红书笔记复刻器（v2，1主skill + 6子skill）
 - 专为桌面电竞房赛道设计
 - 输入：参考笔记文件夹（note.md + 图片）
-- 输出：全套新笔记（note.md + 配图提示词 + AI生成图片）
-- 工作流：解析 → 选品确认 → 生成文案+提示词 → 打包输出
+- 输出：全套新笔记（note.md + 配图提示词 + AI生成图片 + 审核报告）
+- 子 skill 团队：
+  - `xiaohongshu-replicator:analyze-note` - 分析文案结构（8维度）
+  - `xiaohongshu-replicator:analyze-images` - 分析配图风格，生成视觉锚定卡 + 外形锁定卡
+  - `xiaohongshu-replicator:generate-copy` - 生成起粉文案（五节点规范）
+  - `xiaohongshu-replicator:generate-prompts` - 生成多图配图提示词（一致性控制）
+  - `xiaohongshu-replicator:generate-images` - 调用 Poe API（nano-banana-pro）生成图片
+  - `xiaohongshu-replicator:review` - 四维度审核（外形/多图/文案/摄影质感）
 
 ### Skills 使用指南
 
