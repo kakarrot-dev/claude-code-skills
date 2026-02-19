@@ -1,0 +1,4 @@
+{
+  "name": "style-dna-builder",
+  "description": "批量分析参考图片 → 去重聚类 → 提取视觉基因 → 生成 style-dna.md，增强 xiaohongshu-replicator 生图质量"
+}
