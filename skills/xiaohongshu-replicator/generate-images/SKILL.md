@@ -28,9 +28,18 @@ description: 读取 prompts.md，逐张调用 Poe API（nano-banana-pro）生成
 运行以下命令：
 
 ```bash
-python skills/xiaohongshu-replicator/generate-images/generate_image.py \
+python "$HOME/.claude/skills/xiaohongshu-replicator/generate-images/generate_image.py" \
   "{参考文件夹}/out/prompts.md" \
   "{参考文件夹}/out"
+```
+
+**重新生成单张图时**，追加第三个参数指定图片序号：
+
+```bash
+python "$HOME/.claude/skills/xiaohongshu-replicator/generate-images/generate_image.py" \
+  "{参考文件夹}/out/prompts.md" \
+  "{参考文件夹}/out" \
+  --index N
 ```
 
 ### 3. 等待生成完成

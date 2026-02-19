@@ -1,4 +1,0 @@
-{
-  "name": "xiaohongshu-replicator:analyze-note",
-  "description": "分析参考小红书笔记的文案结构，提取标题格式、开头钩子、产品清单格式、正文节奏、CTA风格和话题标签"
-}

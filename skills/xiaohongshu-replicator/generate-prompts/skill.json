@@ -1,4 +1,0 @@
-{
-  "name": "xiaohongshu-replicator:generate-prompts",
-  "description": "根据确认的选品清单、视觉风格锚定卡和物体外形锁定卡，生成多图配图提示词，保证全系列风格统一和产品外形一致"
-}
