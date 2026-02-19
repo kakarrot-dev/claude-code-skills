@@ -22,6 +22,8 @@ description: 分析已生成的全景图，推荐 3-4 个特写角度并生成�
 - `{参考文件夹}/out/image_1.jpg`（已生成的全景图）
 - 视觉风格锚定卡（来自对话上下文，由 analyze 生成）
 - 选品清单（来自对话上下文，含主角产品和特殊物件标注）
+- （可选）Active Style DNA：`/Users/kakarrot/Library/CloudStorage/OneDrive-个人/知识库/AI图像参考库/active-style-dna.md`
+  - 若文件存在，读取后叠加到特写图提示词的摄影参数和限制规则
 
 ## 执行步骤
 
@@ -114,6 +116,14 @@ description: 分析已生成的全景图，推荐 3-4 个特写角度并生成�
 ```
 
 ### 3. 生成特写提示词
+
+**前置：读取 Style DNA 底座（与 generate-panorama 一致）**
+
+```bash
+cat "/Users/kakarrot/Library/CloudStorage/OneDrive-个人/知识库/AI图像参考库/active-style-dna.md" 2>/dev/null
+```
+
+若存在：将「技术真实感」参数叠加到摄影参数，「禁止元素」追加到限制规则。
 
 为每张特写图生成完整提示词，包含七模块（同 generate-panorama，差异如下）：
 

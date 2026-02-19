@@ -24,6 +24,9 @@ description: 根据分析结果和选品清单，生成新笔记文案和全景�
 - 来自 `analyze` 的视觉风格锚定卡
 - 来自 `analyze` 的选品清单
 - 用户目标参数（价位/平台/用户画像/特殊物件）
+- （可选）Active Style DNA：`/Users/kakarrot/Library/CloudStorage/OneDrive-个人/知识库/AI图像参考库/active-style-dna.md`
+  - 若文件存在，在生成全景图提示词前读取，作为视觉底座叠加
+  - 优先级：用户本次目标参数 > active-style-dna > 默认规则
 
 ---
 
@@ -97,6 +100,21 @@ description: 根据分析结果和选品清单，生成新笔记文案和全景�
 ---
 
 ## Part 2：生成全景图提示词
+
+### 前置：读取 Style DNA 底座
+
+在生成提示词前，执行：
+```bash
+cat "/Users/kakarrot/Library/CloudStorage/OneDrive-个人/知识库/AI图像参考库/active-style-dna.md" 2>/dev/null
+```
+
+若文件存在且有内容：
+- 将 style-dna.md 中的「技术真实感」参数叠加到第⑦模块摄影参数
+- 将「光线系统」参数叠加到第⑤模块（若与视觉风格锚定卡冲突，以锚定卡为准）
+- 将「禁止元素」追加到第⑧模块限制规则
+- 将「标配物件」在选品时作为优先参考（已在选品清单中的无需重复，可用于补充氛围物）
+
+若文件不存在：跳过，使用默认参数继续。
 
 ### 词序原则
 
