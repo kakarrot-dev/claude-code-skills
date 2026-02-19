@@ -1,0 +1,4 @@
+{
+  "name": "xiaohongshu-replicator:generate-closeups",
+  "description": "分析已生成的全景图，推荐 3-4 个特写角度并生成对应配图"
+}
