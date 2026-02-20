@@ -1,4 +1,4 @@
 {
   "name": "xiaohongshu-replicator:review",
-  "description": "审核生成的配图与文案的匹配度，检查产品外形一致性、多图穿帮、文案-图片对应关系，输出审核报告"
+  "description": "审核选图：从18张候选中评估视觉质量、风格一致性和产品自然度，推荐最佳6张发布组合"
 }
