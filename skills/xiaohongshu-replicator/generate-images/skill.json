@@ -1,4 +1,0 @@
-{
-  "name": "xiaohongshu-replicator:generate-images",
-  "description": "读取 prompts.md，逐张调用 Poe API（nano-banana-pro）生成配图并保存到 out/ 目录"
-}
