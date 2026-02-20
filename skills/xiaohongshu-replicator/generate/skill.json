@@ -1,0 +1,4 @@
+{
+  "name": "xiaohongshu-replicator:generate",
+  "description": "批量生图：基于选题方案和风格DNA生成6张灵感图提示词，调用Poe API生成18张候选图"
+}
