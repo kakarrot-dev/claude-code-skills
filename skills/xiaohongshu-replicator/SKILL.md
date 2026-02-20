@@ -1,6 +1,6 @@
 ---
 name: xiaohongshu-replicator
-description: 小红书桌搭灵感图生成器，选题策划 → 文案生成 → 批量生图 → 审核选图
+description: 小红书桌搭灵感图生成器，选题策划 → 文案生成 → 批量生图 → 审核选图 → 封面合成
 ---
 
 # 小红书数码桌搭灵感图生成器 · v4
@@ -11,7 +11,7 @@ description: 小红书桌搭灵感图生成器，选题策划 → 文案生成 �
 
 **核心定位：** 生成的是**灵感图 / 效果图**，不是仿真实照片。拥抱 editorial 设计感美学。
 
-**架构：** 4 个子 skill 协作完成完整工作流：
+**架构：** 5 个子 skill 协作完成完整工作流：
 
 | 子 Skill | 职责 |
 |---|---|
@@ -19,6 +19,7 @@ description: 小红书桌搭灵感图生成器，选题策划 → 文案生成 �
 | `xiaohongshu-replicator:copy` | 文案生成：灵感推荐风格的小红书笔记文案 |
 | `xiaohongshu-replicator:generate` | 批量生图：独立提示词 + Poe API 生成 18 张候选图 |
 | `xiaohongshu-replicator:review` | 审核选图：3 维度评估，18 选 6 最佳组合 |
+| `xiaohongshu-replicator:cover` | 封面合成：配图网格/单图 + 文字排版，生成高点击率封面 |
 
 **关键原则：**
 - 每张图**完全独立**生成，风格一致性由 `style-dna.md` 驱动
@@ -98,8 +99,16 @@ Phase 4: review（审核选图）
   └── 推荐最佳6张组合 → out/review.md
 
 ⏸ 确认节点2：选择最终发布组合
-  - 「通过」→ 打包输出
+  - 「通过」→ 生成封面
   - 「换某张图」→ 用备选版本替换
+
+Phase 5: cover（封面合成）
+  ├── 从 note.md 提取标题/副标题/标签
+  ├── 用推荐的6张图作为网格背景
+  └── 合成3个配色变体 → out/cover_v*.png
+
+⏸ 确认节点3：选择封面
+  - 选择版本 → 打包输出
 ```
 
 ---
@@ -160,27 +169,68 @@ Phase 4: review（审核选图）
 [展示推荐的6张图文件名]
 
 你可以：
-- 回复「通过」→ 完成打包
+- 回复「通过」→ 进入封面生成
 - 「第N张换v2版本」→ 替换推荐组合中的某张
 - 「重新生成第N张」→ 生成新版本后重审
 ```
 
-### Phase 5：打包输出
+### Phase 5：封面合成
+
+调用 `xiaohongshu-replicator:cover`，执行：
+
+1. 从 note.md 提取主标题、副标题、标签词
+2. 用推荐的 6 张配图作为网格背景
+3. 调用 `generate_cover.py` 合成 3 个配色变体（dark / warm / cyber）
+
+产出 `out/cover_v1.png` / `cover_v2.png` / `cover_v3.png`。
+
+```bash
+python generate_cover.py \
+  --images [6张推荐图路径] \
+  --title "主标题" --subtitle "副标题" \
+  --tags "标签1" "标签2" \
+  --style grid --scheme dark \
+  --output out/cover_v1.png
+```
+
+### ⏸ 确认节点3
+
+```
+🎨 3个封面变体已生成：
+
+v1: 暗色方案（黄色标签）
+v2: 暖色方案（橙色标签）
+v3: 赛博方案（青色标签）
+
+选择一个版本即可进入打包阶段。
+```
+
+### Phase 6：打包输出
 
 ```
 ✅ 灵感图笔记生成完成！
 
 📁 输出文件夹：out/
+├── cover.png      ✓ 笔记封面
 ├── note.md        ✓ 笔记文案
 ├── prompts.md     ✓ 配图提示词
 ├── review.md      ✓ 审核报告
-├── image_1_v*.jpg ✓ 图1（封面）
-├── image_2_v*.jpg ✓ 图2
+├── image_1.png    ✓ 图1
+├── image_2.png    ✓ 图2
 ├── ...
-└── image_6_v*.jpg ✓ 图6
+└── image_6.png    ✓ 图6
 
 🎨 风格：[风格名] | 💰 预算：¥XX,XXX | 👤 人群：[人群]
 ⚠️ 发布时请勾选「AI辅助创作」标识
+```
+
+---
+
+## 归档
+
+打包完成后自动归档到：
+```
+知识库/小红书发布库/YYYY-MM-DD-{风格}{人群}桌搭/
 ```
 
 ---
