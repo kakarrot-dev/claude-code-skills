@@ -46,6 +46,32 @@ Wide-angle 24mm lens, deep depth of field f/5.6, everything sharp from foregroun
 - **标配物件** → 选择 5-8 个核心物件，用品类+视觉特征描述
 - **禁止元素** → 转为 negative prompt，必须包含 `no cropped corner view, no close-up, no side angle, no L-shaped desk corner`
 
+### 模块 2.5：预算视觉约束（条件激活）
+
+**仅当 plan 阶段指定了预算范围时激活此模块，追加到场景描述之后。**
+
+#### 低预算（≤¥5,000）
+```
+Budget-conscious setup. Compact single-desk arrangement, efficiently organized with 3-5 key items each serving clear purpose. Clean laminate or basic wood surfaces, fabric and plastic accents. Simple lighting with 1-2 sources: one desk lamp and soft screen glow. Minimal but intentional decoration. Smart use of small space.
+```
+
+#### 中预算（¥5,000-20,000）
+```
+Well-appointed desk setup. Balanced mix of function and style with 6-8 visible items including quality peripherals and a few statement pieces. Solid wood desk surface with metal accents. Layered lighting from 3-4 sources creating depth. Thoughtful cable management and organized accessories.
+```
+
+#### 高预算（¥20,000-50,000）
+```
+Premium dedicated workspace. Curated collection of 8-12 items including high-end gear and display pieces. Premium wood surfaces, brushed aluminum accents, glass display elements. Multi-zone lighting design with ambient, accent, and task layers. Spacious layout with intentional negative space.
+```
+
+#### 旗舰预算（>¥50,000）
+```
+Dream studio setup. Gallery-like dedicated space with 12+ items forming a comprehensive ecosystem. Custom furniture, designer pieces, studio-grade equipment. Professional multi-zone lighting with smart integration. Expansive layout, every detail curated to perfection.
+```
+
+**选择规则：** 根据 plan 阶段的预算参数，选择对应的约束段落追加到模块 2 末尾。若内容角色为「预算分级」，同一篇笔记中不同图使用不同预算约束。
+
 ### 模块 3: 差异化变量
 
 每张图不同的部分（在全景视角约束下做差异化）：
@@ -68,16 +94,36 @@ Wide-angle 24mm lens, deep depth of field f/5.6, everything sharp from foregroun
 
 > **禁止**：侧面视角、角落L形构图、局部特写裁切。所有图必须展示完整桌面+墙面空间。
 
-## 高辨识度品牌白名单
+## 品牌白名单（分层）
 
-以下品牌可在提示词中使用品牌名：
-
+### Tier 1：全球知名（AI 渲染辨识度极高，提示词直接用品牌名）
 ```
-Marshall, iMac, Apple, PlayStation, Xbox, Nintendo Switch,
+Marshall, iMac, Apple, PlayStation 5, Xbox, Nintendo Switch,
 Samsung Odyssey, Coca-Cola, IKEA DETOLF, Razer, Alienware
 ```
 
-其余产品一律用「品类+视觉特征」描述。
+### Tier 2：赛道知名（提示词可用品牌名，生成后需 review 确认辨识度）
+```
+Logitech, Keychron, Corsair, HyperX, SteelSeries,
+Dell UltraSharp, LG UltraFine, BenQ ScreenBar,
+Kanto, Edifier, JBL,
+NZXT, Lian Li,
+Herman Miller, Secretlab,
+IKEA SKÅDIS, IKEA Alex, IKEA Karlby
+```
+
+### Tier 3：平价/国产品牌（提示词只用品类+视觉特征描述，文案中用品牌名）
+
+Tier 3 品牌**不在提示词中使用品牌名**，改用视觉特征描述：
+- 小米/米家 → "compact white smart device"
+- 公牛/绿联 → "minimal white cable organizer"
+- AOC/HKC → "budget monitor with thin black bezel"
+- 网易严选 → "简约风格+品类描述"
+
+### 使用规则
+- **Tier 1**：提示词直接写品牌名
+- **Tier 2**：提示词可写品牌名，review 阶段检查是否渲染准确
+- **Tier 3**：提示词只用「品类+视觉特征」，文案中标注真实品牌名
 
 ## 生成执行
 
