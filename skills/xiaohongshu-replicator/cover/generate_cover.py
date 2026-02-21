@@ -13,6 +13,7 @@
 import argparse
 import sys
 from pathlib import Path
+from typing import Optional
 
 try:
     from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -89,6 +90,59 @@ def make_grid_background(image_paths: list[str], overlay_rgba: tuple) -> Image.I
     return bg
 
 
+def make_compare_background(
+    left_path: str,
+    right_path: str,
+    overlay_rgba: tuple,
+    left_label: str = "",
+    right_label: str = "",
+) -> Image.Image:
+    """左右分屏对比背景，用于预算对比封面"""
+    bg = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 255))
+    half_w = WIDTH // 2
+    # 图片区域占画面上半部 55%
+    img_area_h = int(HEIGHT * 0.55)
+
+    for i, path in enumerate([left_path, right_path]):
+        img = Image.open(path).convert("RGBA")
+        ratio = max(half_w / img.width, img_area_h / img.height)
+        img = img.resize((int(img.width * ratio), int(img.height * ratio)), Image.LANCZOS)
+        left_crop = (img.width - half_w) // 2
+        top_crop = (img.height - img_area_h) // 2
+        img = img.crop((left_crop, top_crop, left_crop + half_w, top_crop + img_area_h))
+        x_offset = i * half_w
+        bg.paste(img, (x_offset, 0))
+
+    # 中间分割线
+    draw = ImageDraw.Draw(bg)
+    draw.line([(half_w, 0), (half_w, img_area_h)], fill=(255, 255, 255, 200), width=4)
+
+    # 每侧底部渐变遮罩
+    gradient = Image.new("RGBA", (half_w, 120), (0, 0, 0, 0))
+    for y in range(120):
+        alpha = int(180 * (y / 120))
+        for x in range(half_w):
+            gradient.putpixel((x, y), (0, 0, 0, alpha))
+    bg.paste(gradient, (0, img_area_h - 120), gradient)
+    bg.paste(gradient, (half_w, img_area_h - 120), gradient)
+
+    # 预算标签
+    if left_label or right_label:
+        font_label = load_font(FONT_BODY, 40)
+        label_y = img_area_h - 40
+        colors = {"left": "#4CAF50", "right": "#FFB300"}  # 绿=低预算, 金=高预算
+        if left_label:
+            draw_tag_pill(draw, (half_w // 2, label_y), left_label, font_label, colors["left"], "#FFFFFF")
+        if right_label:
+            draw_tag_pill(draw, (half_w + half_w // 2, label_y), right_label, font_label, colors["right"], "#1A1A1A")
+
+    # 下半部分暗化（文字区域）
+    overlay = Image.new("RGBA", (WIDTH, HEIGHT - img_area_h), overlay_rgba)
+    bg.paste(overlay, (0, img_area_h), overlay)
+
+    return bg
+
+
 def make_single_background(image_path: str, overlay_rgba: tuple, blur: int = 3) -> Image.Image:
     """单张图暗化 + 模糊作为背景"""
     img = Image.open(image_path).convert("RGBA")
@@ -159,11 +213,16 @@ def generate_cover(
     scheme_name: str,
     output_path: str,
     title_y_offset: int = 0,
+    budget_labels: Optional[list] = None,
 ):
     scheme = SCHEMES.get(scheme_name, SCHEMES["dark"])
 
     # 1. 背景
-    if style == "grid" and len(image_paths) >= 3:
+    if style == "compare" and len(image_paths) >= 2:
+        left_label = budget_labels[0] if budget_labels and len(budget_labels) > 0 else ""
+        right_label = budget_labels[1] if budget_labels and len(budget_labels) > 1 else ""
+        bg = make_compare_background(image_paths[0], image_paths[1], scheme["overlay"], left_label, right_label)
+    elif style == "grid" and len(image_paths) >= 3:
         bg = make_grid_background(image_paths, scheme["overlay"])
     else:
         bg = make_single_background(image_paths[0], scheme["overlay"])
@@ -176,7 +235,10 @@ def generate_cover(
     font_tag = load_font(FONT_BODY, 36)
 
     center_x = WIDTH // 2
-    title_y = HEIGHT * 0.38 + title_y_offset
+    if style == "compare":
+        title_y = HEIGHT * 0.65 + title_y_offset
+    else:
+        title_y = HEIGHT * 0.38 + title_y_offset
 
     # 主标题
     draw_text_with_stroke(
@@ -225,7 +287,8 @@ def main():
     parser.add_argument("--title", required=True, help="主标题")
     parser.add_argument("--subtitle", default="", help="副标题")
     parser.add_argument("--tags", nargs="*", default=[], help="标签词列表")
-    parser.add_argument("--style", choices=["grid", "single"], default="grid", help="封面类型")
+    parser.add_argument("--style", choices=["grid", "single", "compare"], default="grid", help="封面类型")
+    parser.add_argument("--budget-labels", nargs="*", default=None, help="预算标签（compare 模式，如 ¥3,000 ¥30,000）")
     parser.add_argument("--scheme", choices=list(SCHEMES.keys()), default="dark", help="配色方案")
     parser.add_argument("--title-y-offset", type=int, default=0, help="标题Y轴偏移")
     parser.add_argument("--output", default="out/cover.png", help="输出路径")
@@ -241,6 +304,7 @@ def main():
         scheme_name=args.scheme,
         output_path=args.output,
         title_y_offset=args.title_y_offset,
+        budget_labels=args.budget_labels,
     )
 
 
