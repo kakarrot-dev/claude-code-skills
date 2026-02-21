@@ -8,12 +8,14 @@
 skillsets/
 ├── .github/workflows/    # GitHub Actions CI 配置
 ├── skills/              # Skills 源代码
-│   ├── pm/
-│   ├── image-prompt-generator/
-│   ├── video-prompt-generator/
-│   ├── douyin-content-analyzer/
-│   ├── obsidian-knowledge-writer/
-│   └── obsidian-markdown-formatter/
+│   ├── pm/                          # 产品 AI 团队（3 子 skill）
+│   ├── image-prompt-generator/      # 图片提示词生成器
+│   ├── video-prompt-generator/      # 视频提示词生成器
+│   ├── douyin-content-analyzer/     # 抖音视频转录分析
+│   ├── obsidian-knowledge-writer/   # 知识库文档生成
+│   ├── obsidian-markdown-formatter/ # Markdown 格式化
+│   ├── style-dna-builder/           # 视觉风格 DNA 提取
+│   └── xiaohongshu-replicator/      # 小红书笔记生成（5 子 skill）
 ├── scripts/             # 自动化脚本
 │   ├── link-skills.sh   # 创建符号链接
 │   ├── validate-skill.sh # 校验 skill 格式
@@ -119,6 +121,46 @@ make link
 make new
 ```
 
+## 🛠️ Skills 一览
+
+### AI 创作工具
+
+| Skill | 描述 | 调用方式 |
+|-------|------|---------|
+| `image-prompt-generator` | 为 Gemini Image 等模型生成摄影级提示词，支持多参考图分析 | `/image-prompt-generator` |
+| `video-prompt-generator` | 电影级视频提示词，支持 Kling/Seedance/Veo/Sora | `/video-prompt-generator` |
+| `style-dna-builder` | 批量分析参考图 → 去重聚类 → 提取视觉基因 | `/style-dna-builder` |
+| `xiaohongshu-replicator` | 小红书桌搭灵感图生成：选题→文案→生图→审核→封面 | `/xiaohongshu-replicator` |
+
+**xiaohongshu-replicator 子 skill：**
+`plan`（选题策划）· `copy`（文案生成）· `generate`（批量生图）· `review`（审核选图）· `cover`（封面生成）
+
+### 产品开发工具
+
+| Skill | 描述 | 调用方式 |
+|-------|------|---------|
+| `pm` | 产品 AI 团队 v3.0 - 模块化协作 + 智能记忆 | `/pm` |
+
+**pm 子 skill：**
+`architect`（需求架构师）· `designer`（产品设计师）· `developer`（原型工程师）
+
+### 知识库工具
+
+| Skill | 描述 | 调用方式 |
+|-------|------|---------|
+| `douyin-content-analyzer` | 抖音视频 Whisper 转录，自动调用 knowledge-writer 生成文档 | `/douyin-content-analyzer` |
+| `obsidian-knowledge-writer` | 通用知识库写入：内容分析→结构化文档→保存到 Obsidian | `/obsidian-knowledge-writer` |
+| `obsidian-markdown-formatter` | 批量格式化已有文档，规范属性和排版 | `/obsidian-markdown-formatter` |
+
+### 协作流程
+
+```
+📝 内容入库：抖音视频 → douyin-content-analyzer → obsidian-knowledge-writer → 知识文档
+🎨 图片创作：参考图 → style-dna-builder → xiaohongshu-replicator → 笔记+配图
+🎬 视频创作：图片 → video-prompt-generator → Kling/Sora 提示词
+📋 格式规范：已有文档 → obsidian-markdown-formatter → 规范文档
+```
+
 ## 📊 CI/CD
 
 GitHub Actions 自动运行：
@@ -128,24 +170,11 @@ GitHub Actions 自动运行：
 
 每次推送到 `main` 或创建 PR 时自动触发。
 
-## 📚 文档
-
-- 项目说明：`.claude/CLAUDE.md`
-- 设计文档：`docs/plans/`
-
-## 🤝 贡献
-
-遵循以下原则：
-- **设计先行** - 先写设计文档
-- **测试验证** - 充分测试后再合并
-- **代码规范** - 遵循命名和提交规范
-- **文档完整** - 保持文档同步更新
-
 ## 📄 License
 
 Private repository - All rights reserved
 
 ---
 
-**当前 Skills:** 6 个
-**最后更新:** 2026-02-16
+**当前 Skills：** 8 个主 skill + 8 个子 skill
+**最后更新：** 2026-02-21
