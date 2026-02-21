@@ -19,7 +19,7 @@ description: 小红书桌搭灵感图生成器，选题策划 → 文案生成 �
 | `xiaohongshu-replicator:copy` | 文案生成：灵感推荐风格的小红书笔记文案 |
 | `xiaohongshu-replicator:generate` | 批量生图：独立提示词 + Poe API 生成 18 张候选图 |
 | `xiaohongshu-replicator:review` | 审核选图：3 维度评估，18 选 6 最佳组合 |
-| `xiaohongshu-replicator:cover` | 封面合成：配图网格/单图 + 文字排版，生成高点击率封面 |
+| `xiaohongshu-replicator:cover` | 封面合成：配图网格/单图/对比分屏 + 文字排版，生成高点击率封面 |
 
 **关键原则：**
 - 每张图**完全独立**生成，风格一致性由 `style-dna.md` 驱动
@@ -192,6 +192,25 @@ python generate_cover.py \
   --style grid --scheme dark \
   --output out/cover_v1.png
 ```
+
+**预算分级模式：**
+```bash
+python generate_cover.py \
+  --images [低预算最佳图] [高预算最佳图] \
+  --title "主标题" --subtitle "副标题" \
+  --tags "标签1" "标签2" \
+  --style compare --budget-labels "¥3,000" "¥30,000" \
+  --scheme dark \
+  --output out/cover_v1.png
+```
+
+**封面类型选择规则：**
+| 内容角色 | 封面类型 | `--style` 参数 |
+|---------|---------|---------------|
+| 风格合集 | 拼图网格 | `grid` |
+| 预算分级 | 对比分屏 | `compare` |
+| 氛围沉浸 | 单图暗化 | `single` |
+| 单品种草 | 单图暗化 | `single` |
 
 ### ⏸ 确认节点3
 
