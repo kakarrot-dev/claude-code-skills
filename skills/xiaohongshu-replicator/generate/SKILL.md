@@ -153,7 +153,7 @@ python generate_image.py prompts.md out/ --count 3
 
 - 每张生成 **3 个版本**
 - 共 **18 张**候选图
-- 输出命名：`out/image_N_vM.jpg`
+- 输出命名：`out/image_N_vM.png`
 
 ### 3. 如需重生成某张
 

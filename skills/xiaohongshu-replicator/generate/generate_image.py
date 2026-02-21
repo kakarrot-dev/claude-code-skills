@@ -104,7 +104,19 @@ async def generate_single(
                 import httpx
                 async with httpx.AsyncClient(timeout=60) as client:
                     resp = await client.get(image_url)
-                    output_path.write_bytes(resp.content)
+                    data = resp.content
+                    # 检测实际格式，修正扩展名
+                    if data[:8] == b'\x89PNG\r\n\x1a\n':
+                        actual_ext = ".png"
+                    elif data[:2] == b'\xff\xd8':
+                        actual_ext = ".jpg"
+                    elif data[:4] == b'RIFF' and data[8:12] == b'WEBP':
+                        actual_ext = ".webp"
+                    else:
+                        actual_ext = output_path.suffix
+                    if output_path.suffix != actual_ext:
+                        output_path = output_path.with_suffix(actual_ext)
+                    output_path.write_bytes(data)
                 print(f"  ✅ [{label}] 已保存：{output_path}")
                 return idx, True, full_response
             else:
@@ -161,9 +173,9 @@ async def main(
     for item in items:
         for v in range(1, count + 1):
             if count > 1:
-                out_file = output_path / f"image_{item['index']}_v{v}.jpg"
+                out_file = output_path / f"image_{item['index']}_v{v}.png"
             else:
-                out_file = output_path / f"image_{item['index']}.jpg"
+                out_file = output_path / f"image_{item['index']}.png"
             idx, ok, _ = await generate_single(
                 item["index"], item["prompt"], out_file, POE_API_KEY, bot_name, version=v if count > 1 else None,
             )
@@ -172,7 +184,7 @@ async def main(
     print("\n--- 生成结果 ---")
     for idx, v, success in sorted(results):
         status = "✅" if success else "❌"
-        name = f"image_{idx}_v{v}.jpg" if count > 1 else f"image_{idx}.jpg"
+        name = f"image_{idx}_v{v}.png" if count > 1 else f"image_{idx}.png"
         print(f"  {status} {name}")
 
     failed = [(idx, v) for idx, v, success in results if not success]
