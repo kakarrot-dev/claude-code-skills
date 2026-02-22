@@ -1,23 +1,25 @@
 ---
 name: xiaohongshu-replicator:generate
-description: 批量生图：基于选题方案和风格DNA生成6张灵感图提示词，调用Poe API生成18张候选图
+description: 批量生图：消费plan输出的执行指令包，组装提示词，调用Poe API生成18张候选图
 ---
 
 # 批量生图（Generate）
 
 ## 职责
 
-为每张图生成独立提示词，调用 Poe API 批量生成候选图。
+消费 plan 子 skill 输出的**每张图执行指令包**（动态食谱），组装最终提示词，调用 Poe API 批量生成候选图。
+
+generate 是**执行者**，不做创作决策——构图、色彩、光线、选品均由 plan 决定。
 
 ## 输入
 
-- 选题方案中的**图组编排表**（6 张图的视角/焦点/差异点）
-- **style-dna.md**（风格 DNA）
+- plan 输出的**每张图执行指令包**（含构图/色彩/光线/布局/选品指令，均为英文）
+- plan 输出的**差异化变量**（机位/色调/光线微调）
 
 ## 核心规则
 
 - 每张图**完全独立生成**，不参考其他图
-- 风格一致性由 style-dna.md 保证，不靠图片互相参考
+- 风格一致性由 plan 的执行指令包保证，不靠图片互相参考
 - 分辨率严格 **1080×1440**（3:4 竖版），直接在提示词中要求
 - 不写具体品牌型号（高辨识度产品除外）
 - 拥抱 **editorial / 设计感**美学，不假装手机拍照
@@ -59,15 +61,18 @@ Full room panoramic view, shot from front center showing the entire space from w
 Wide-angle 24mm lens, deep depth of field f/5.6, everything sharp from foreground to background.
 ```
 
-### 模块 2: 场景描述
+### 模块 2: 场景描述（从执行指令包组装）
 
-从 style-dna.md 提取，组合成自然描述段落：
+**直接嵌入 plan 传来的执行指令包中的英文指令：**
 
-- **空间美学** → 设计流派 + 材质语言
-- **色彩美学** → 主色 + 辅色 + 点缀色
-- **光线系统** → 主光源 + 方向 + 色温分层
-- **标配物件** → 选择 5-8 个核心物件，用品类+视觉特征描述
-- **禁止元素** → 转为 negative prompt，必须包含 `no cropped corner view, no close-up, no side angle, no L-shaped desk corner`
+1. **构图指令** → 从食谱的 Prompt 构图指令复制
+2. **色彩指令** → 从食谱的 Prompt 色彩指令复制
+3. **光线指令** → 从食谱的 Prompt 光线指令复制
+4. **3D 布局** → 从食谱的 Prompt 空间指令复制
+5. **物品描述** → 从食谱的选品清单，按视觉权重从高到低排序，用品类+视觉特征描述每件物品及其摆放位置
+6. **禁止元素** → 从食谱的禁止列表转为 negative prompt，必须包含 `no cropped corner view, no close-up, no side angle, no L-shaped desk corner`
+
+**组装顺序：** 构图 → 色彩 → 光线 → 3D布局 → 物品（按权重排序）→ 禁止元素
 
 ### 模块 2.5：预算视觉约束（条件激活）
 
@@ -97,7 +102,7 @@ Dream studio setup. Gallery-like dedicated space with 12+ items forming a compre
 
 ### 模块 3: 差异化变量
 
-每张图不同的部分（在全景视角约束下做差异化）：
+每张图不同的部分（从 plan 的执行指令包中读取差异化变量）：
 
 - **机位微调**：正面平视 / 略低仰视 / 略高俯视（均为正面中心机位，禁止侧面或角落视角）
 - **焦点产品**：不同物件作为画面重心
