@@ -154,7 +154,7 @@ python generate_cover.py \
   --style compare \
   --budget-labels "¥3,000" "¥30,000" \
   --scheme dark \
-  --output out/cover_v1.png
+  --output cover_v1.png
 ```
 
 **图片选择规则：**
@@ -195,12 +195,12 @@ python generate_cover.py \
 
 ```bash
 python generate_cover.py \
-  --images out/image_1.png out/image_2.png ... \
+  --images image_1.png image_2.png ... \
   --title "主标题" \
   --subtitle "副标题" \
   --tags "标签1" "标签2" \
   --style grid \
-  --output out/cover.png
+  --output cover.png
 ```
 
 ### 4. 生成 3 个变体
@@ -212,9 +212,9 @@ python generate_cover.py \
 
 ## 输出
 
-- `out/cover_v1.png`
-- `out/cover_v2.png`
-- `out/cover_v3.png`
+- `cover_v1.png`
+- `cover_v2.png`
+- `cover_v3.png`
 
 ## 质量自检
 

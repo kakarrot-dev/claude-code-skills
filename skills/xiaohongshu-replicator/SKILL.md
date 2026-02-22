@@ -84,10 +84,10 @@ Phase 1: plan（选题策划）
   └── 产品推荐清单（真实品牌+价格）
 
 Phase 2: copy（文案生成）
-  └── 灵感推荐风格文案 → out/note.md
+  └── 灵感推荐风格文案 → note.md
 
 Phase 3: generate（批量生图）
-  ├── 6张独立提示词 → out/prompts.md
+  ├── 6张独立提示词 → prompts.md
   └── 每张3个版本 → 18张候选图
 
 ⏸ 确认节点1：查看候选图
@@ -96,19 +96,19 @@ Phase 3: generate（批量生图）
 
 Phase 4: review（审核选图）
   ├── 3维度评估18张候选
-  └── 推荐最佳6张组合 → out/review.md
+  └── 推荐最佳6张组合 → review.md
 
 ⏸ 确认节点2：选择最终发布组合
-  - 「通过」→ 生成封面
+  - 「通过」→ 删除未选中的候选图变体，进入封面生成
   - 「换某张图」→ 用备选版本替换
 
 Phase 5: cover（封面合成）
   ├── 从 note.md 提取标题/副标题/标签
   ├── 用推荐的6张图作为网格背景
-  └── 合成3个配色变体 → out/cover_v*.png
+  └── 合成3个配色变体 → cover_v*.png
 
 ⏸ 确认节点3：选择封面
-  - 选择版本 → 打包输出
+  - 选择版本 → 删除未选中的封面变体，完成打包
 ```
 
 ---
@@ -130,7 +130,7 @@ Phase 5: cover（封面合成）
 调用 `xiaohongshu-replicator:copy`，传入：
 - 选题方案（图组编排 + 产品推荐清单）
 
-产出 `out/note.md`，展示给用户，**自动进入 Phase 3**。
+产出 `note.md`，展示给用户，**自动进入 Phase 3**。
 
 ### Phase 3：批量生图
 
@@ -138,7 +138,7 @@ Phase 5: cover（封面合成）
 - 图组编排表
 - style-dna.md
 
-产出 `out/prompts.md` + 18 张候选图。
+产出 `prompts.md` + 18 张候选图。
 
 ### ⏸ 确认节点1
 
@@ -159,7 +159,7 @@ Phase 5: cover（封面合成）
 - note.md
 - prompts.md
 
-产出 `out/review.md`，包含评分表 + 推荐组合。
+产出 `review.md`，包含评分表 + 推荐组合。
 
 ### ⏸ 确认节点2
 
@@ -174,6 +174,11 @@ Phase 5: cover（封面合成）
 - 「重新生成第N张」→ 生成新版本后重审
 ```
 
+**用户回复「通过」后，执行清理：**
+1. 将推荐的 6 张图重命名为 `image_1.png` ~ `image_6.png`
+2. 删除所有 `image_N_vM.png` 候选变体文件
+3. 然后进入 Phase 5
+
 ### Phase 5：封面合成
 
 调用 `xiaohongshu-replicator:cover`，执行：
@@ -182,7 +187,7 @@ Phase 5: cover（封面合成）
 2. 用推荐的 6 张配图作为网格背景
 3. 调用 `generate_cover.py` 合成 3 个配色变体（dark / warm / cyber）
 
-产出 `out/cover_v1.png` / `cover_v2.png` / `cover_v3.png`。
+产出 `cover_v1.png` / `cover_v2.png` / `cover_v3.png`。
 
 ```bash
 python generate_cover.py \
@@ -190,7 +195,7 @@ python generate_cover.py \
   --title "主标题" --subtitle "副标题" \
   --tags "标签1" "标签2" \
   --style grid --scheme dark \
-  --output out/cover_v1.png
+  --output cover_v1.png
 ```
 
 **预算分级模式：**
@@ -201,7 +206,7 @@ python generate_cover.py \
   --tags "标签1" "标签2" \
   --style compare --budget-labels "¥3,000" "¥30,000" \
   --scheme dark \
-  --output out/cover_v1.png
+  --output cover_v1.png
 ```
 
 **封面类型选择规则：**
@@ -224,16 +229,22 @@ v3: 赛博方案（青色标签）
 选择一个版本即可进入打包阶段。
 ```
 
+**用户选择封面后，执行清理：**
+1. 将选中的封面重命名为 `cover.png`
+2. 删除所有 `cover_v*.png` 变体文件
+3. 然后进入打包输出
+
 ### Phase 6：打包输出
 
 ```
 ✅ 灵感图笔记生成完成！
 
-📁 输出文件夹：out/
+📁 输出文件夹：
 ├── cover.png      ✓ 笔记封面
 ├── note.md        ✓ 笔记文案
 ├── prompts.md     ✓ 配图提示词
 ├── review.md      ✓ 审核报告
+├── plan.md        ✓ 选题方案
 ├── image_1.png    ✓ 图1
 ├── image_2.png    ✓ 图2
 ├── ...

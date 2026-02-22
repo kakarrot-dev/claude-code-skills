@@ -11,7 +11,7 @@ description: 审核选图：从18张候选中评估视觉质量、风格一致�
 
 ## 输入
 
-- **18 张候选图**（`out/image_N_vM.png`，6 张 × 3 版本）
+- **18 张候选图**（`image_N_vM.png`，6 张 × 3 版本）
 - **note.md**（文案）
 - **prompts.md**（提示词，用于理解每张图的意图）
 
@@ -76,7 +76,7 @@ description: 审核选图：从18张候选中评估视觉质量、风格一致�
 
 ## 输出
 
-保存为 `out/review.md`，包含：
+保存为 `review.md`，包含：
 
 ### 1. 逐图评分表
 
@@ -138,9 +138,9 @@ description: 审核选图：从18张候选中评估视觉质量、风格一致�
 
 用户指定问题后：
 1. 分析问题原因（提示词问题 / 模型随机性）
-2. 针对性修改 `out/prompts.md` 中对应图的提示词
+2. 针对性修改 `prompts.md` 中对应图的提示词
 3. 重新调用 generate_image.py：
    ```bash
-   python generate_image.py out/prompts.md out/ --index N --count 3
+   python generate_image.py prompts.md ./ --index N --count 3
    ```
 4. 重新审核修改后的图
