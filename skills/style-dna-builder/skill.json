@@ -1,4 +1,4 @@
 {
   "name": "style-dna-builder",
-  "description": "批量分析参考图片 → 去重聚类 → 提取视觉基因 → 生成 style-dna.md，增强 xiaohongshu-replicator 生图质量"
+  "description": "5子skill团队：从参考图中学习设计风格+物品清单+物品摆放+摄影构图，生成知识库供xiaohongshu-replicator生图"
 }
