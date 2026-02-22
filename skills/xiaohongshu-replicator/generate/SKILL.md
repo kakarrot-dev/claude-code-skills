@@ -42,11 +42,25 @@ generate 是**执行者**，不做创作决策——构图、色彩、光线、�
 **注意：**
 - 即使是极简风，这 6 类也必须出现，通过材质/色系/摆放的克制来体现极简，而非减少物件
 - **显示器强制规则：** 所有图必须使用双屏配置，显示器品牌限 LG / Samsung / Apple，全部使用显示器支架（单臂或双臂），禁止使用显示器自带底座
+- **显示器外观一致性规则：** 双屏必须使用相同品牌、相同型号、相同边框颜色的显示器（禁止一黑一白、一宽一窄等不匹配组合）。所有显示器必须是**窄边框或无边框**设计（提示词中必须写明 "thin bezel" 或 "borderless"），禁止粗边框显示器
 - **屏幕内容规则：** 显示器必须显示真实的 Windows 或 macOS 桌面界面（含任务栏/Dock、桌面图标、打开的应用窗口等），禁止纯壁纸/纯色/关机黑屏。屏幕不得出现反光、镜面高光或过曝，保持屏幕内容清晰可读
 - **屏幕一致性规则：** 双屏必须显示同一操作系统（禁止一屏 Win 一屏 macOS 穿帮）。屏幕 OS 必须与画面中可见的主机匹配：有 Mac mini / MacBook 外接时显示 macOS，有 PC 主机时显示 Windows。Mac 主机可以是桌面上的 Mac mini 或合盖竖立的 MacBook 外接双屏
+- **主机必须可见规则：** 无论屏幕亮或灭，画面中都必须有主机出现（Mac mini 放桌面、MacBook 合盖竖立在支架上、或 PC 主机放桌下/桌面均可）。没有主机的桌搭不完整、不真实。提示词中必须明确描述主机的类型、位置和外观
 - **光线自然规则：** 白天场景只使用自然光（窗光），台灯/灯带等人工光源保持关闭状态（物件仍可出现但不发光）；夜间场景才使用人工光源
 - 耳机可以挂在搁板上的耳机架、显示器侧面、或放在桌面，但必须可见
 - 6 张图之间各品类的具体产品/品牌可以不同，增加多样性
+
+## 构图完整性规则（严格执行）
+
+**所有物件必须完整入画，禁止任何物体被画面边缘裁切。**
+
+- **椅子**：必须完整可见（至少椅背+扶手+坐垫），不能只露出椅背顶部或被桌面遮挡大半
+- **音箱**：左右两只必须完整可见，不能被画面边缘切掉一半
+- **显示器**：双屏必须完整可见，不能有任何一边被裁切
+- **桌面**：桌面左右两端必须在画面内，不能超出画幅
+- **墙面装饰**：搁板、挂画、武士刀等必须完整入画，不能只露出一截
+- **构图安全边距**：所有物件距画面边缘至少保留 5% 的空间，防止生成时被裁切
+- 提示词中必须包含：`All objects fully visible within frame, no objects cropped by image edges, 5% safety margin from all edges`
 
 ## 提示词结构（3 模块）
 
@@ -59,6 +73,8 @@ VERTICAL PORTRAIT, 1080x1440 pixels, 3:4 aspect ratio.
 Editorial desk setup photography, [风格名] aesthetic.
 Full room panoramic view, shot from front center showing the entire space from wall to wall.
 Wide-angle 24mm lens, deep depth of field f/5.6, everything sharp from foreground to background.
+All objects fully visible within frame, no objects cropped by image edges, 5% safety margin from all edges.
+Dual monitors must be identical model with matching thin bezels, same bezel color. A visible computer host (Mac mini, MacBook on stand, or PC tower) must be present.
 ```
 
 ### 模块 2: 场景描述（从执行指令包组装）
@@ -70,7 +86,7 @@ Wide-angle 24mm lens, deep depth of field f/5.6, everything sharp from foregroun
 3. **光线指令** → 从食谱的 Prompt 光线指令复制
 4. **3D 布局** → 从食谱的 Prompt 空间指令复制
 5. **物品描述** → 从食谱的选品清单，按视觉权重从高到低排序，用品类+视觉特征描述每件物品及其摆放位置
-6. **禁止元素** → 从食谱的禁止列表转为 negative prompt，必须包含 `no cropped corner view, no close-up, no side angle, no L-shaped desk corner`
+6. **禁止元素** → 从食谱的禁止列表转为 negative prompt，必须包含 `no cropped corner view, no close-up, no side angle, no L-shaped desk corner, no objects cropped by image edges, no mismatched monitor bezels, no thick bezels, no missing computer host`
 
 **组装顺序：** 构图 → 色彩 → 光线 → 3D布局 → 物品（按权重排序）→ 禁止元素
 
@@ -198,5 +214,11 @@ python generate_image.py prompts.md ./ --index 3 --count 3
 - [ ] 是否有明显畸形（手指、物体变形）
 - [ ] 是否有文字乱码
 - [ ] 风格是否匹配 DNA
+- [ ] 双屏边框颜色是否一致（禁止一黑一白）
+- [ ] 双屏是否都是窄边框/无边框
+- [ ] 所有物件是否完整入画（椅子/音箱/显示器/桌面/墙饰未被裁切）
+- [ ] 是否有可见的主机（Mac mini/MacBook/PC）
+- [ ] 白天场景台灯是否关闭（不发光）
+- [ ] 屏幕是否显示OS界面（非纯壁纸/黑屏）
 
 有问题的立即标记，后续 review 阶段处理。
