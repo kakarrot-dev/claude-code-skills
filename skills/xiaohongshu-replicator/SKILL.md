@@ -15,9 +15,9 @@ description: 小红书桌搭灵感图生成器，选题策划 → 文案生成 �
 
 | 子 Skill | 职责 |
 |---|---|
-| `xiaohongshu-replicator:plan` | 选题策划：加载风格DNA，确定图组编排和产品推荐 |
+| `xiaohongshu-replicator:plan` | 选题策划：三源查询（style-dna + design-library + item-library）+ 动态食谱组装 |
 | `xiaohongshu-replicator:copy` | 文案生成：灵感推荐风格的小红书笔记文案 |
-| `xiaohongshu-replicator:generate` | 批量生图：独立提示词 + Poe API 生成 18 张候选图 |
+| `xiaohongshu-replicator:generate` | 批量生图：消费 plan 的执行指令包 + Poe API 生成 18 张候选图 |
 | `xiaohongshu-replicator:review` | 审核选图：3 维度评估，18 选 6 最佳组合 |
 | `xiaohongshu-replicator:cover` | 封面合成：配图网格/单图/对比分屏 + 文字排版，生成高点击率封面 |
 
@@ -79,15 +79,16 @@ description: 小红书桌搭灵感图生成器，选题策划 → 文案生成 �
 用户提供：风格 + 预算 + 人群 + 内容角色
 
 Phase 1: plan（选题策划）
-  ├── 加载 style-dna.md
-  ├── 确定图组编排（6张图分工）
-  └── 产品推荐清单（真实品牌+价格）
+  ├── 三源查询（style-dna + design-library + item-library）
+  ├── 匹配设计模式（构图/色彩/光线/布局）
+  ├── 智能选品（7品类必填 + 预算过滤 + 组合检查）
+  └── 输出每张图执行指令包（动态食谱）
 
 Phase 2: copy（文案生成）
   └── 灵感推荐风格文案 → note.md
 
 Phase 3: generate（批量生图）
-  ├── 6张独立提示词 → prompts.md
+  ├── 消费 plan 的执行指令包组装提示词 → prompts.md
   └── 每张3个版本 → 18张候选图
 
 ⏸ 确认节点1：查看候选图
@@ -123,6 +124,8 @@ Phase 5: cover（封面合成）
 - 目标人群
 - 内容角色
 
+plan 执行三源查询（style-dna.md + design-library.md + item-library.md），输出每张图的执行指令包。
+
 产出选题方案后展示给用户，**自动进入 Phase 2**。
 
 ### Phase 2：文案生成
@@ -135,8 +138,7 @@ Phase 5: cover（封面合成）
 ### Phase 3：批量生图
 
 调用 `xiaohongshu-replicator:generate`，传入：
-- 图组编排表
-- style-dna.md
+- plan 输出的每张图执行指令包（动态食谱）
 
 产出 `prompts.md` + 18 张候选图。
 
@@ -271,6 +273,8 @@ v3: 赛博方案（青色标签）
 |---|---|
 | clusters/ 目录无法访问 | 提示用户检查 OneDrive 是否同步 |
 | style-dna.md 不存在 | 提示用户先运行 `/style-dna-builder` 为该风格生成 DNA |
+| design-library.md 不存在 | 提示用户先运行 `/style-dna-builder` 生成全局设计模式库 |
+| item-library.md 不存在 | 提示用户先运行 `/style-dna-builder` 生成全局物品库 |
 | Poe API 失败 | 保存 prompts.md，提示用户手动生成图片后继续 |
 | 用户要求重新生成某张图 | 调用 `generate_image.py --index N --count 3` 仅重生成该图 |
 | 所有版本都不合格 | review 阶段标记需重生成，给出提示词调整建议 |
