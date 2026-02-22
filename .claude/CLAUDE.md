@@ -65,6 +65,18 @@
   - `xiaohongshu-replicator:generate-images` - 调用 Poe API（nano-banana-pro）生成图片
   - `xiaohongshu-replicator:review` - 四维度审核（外形/多图/文案/摄影质感）
 
+**8. style-dna-builder** (`/style-dna-builder`)
+- 视觉基因提取专家团队（1主skill + 5子skill）
+- 从桌搭参考图中学习设计风格+物品清单+物品摆放+摄影构图
+- 输入：inbox/ 中的参考图片
+- 输出：三份知识资产（design-library.md + item-library.md + style-dna.md）
+- 子 skill 团队：
+  - `style-dna-builder:scan` - 扫描 inbox + MD5 去重
+  - `style-dna-builder:analyze-visual` - 3D 空间分析：技术真实感+光线+构图+3D布局
+  - `style-dna-builder:analyze-items` - 物品识别：清单+3D坐标+权重+预算
+  - `style-dna-builder:analyze-aesthetics` - 设计美学：情绪+色彩体系+空间美学
+  - `style-dna-builder:cluster` - 聚类 + 写入三份知识资产
+
 ### Skills 使用指南
 
 #### AI 创作工具
@@ -74,6 +86,7 @@
 | `image-prompt-generator` | 需要生成 AI 图片 | 参考图 + 需求描述 | Gemini Image 提示词 |
 | `video-prompt-generator` | 需要生成 AI 视频 | 图片 + 场景描述 | Kling/Sora 视频提示词 |
 | `xiaohongshu-replicator` | 1:1仿写复刻小红书笔记 | 参考笔记文件夹 | note.md + 配图 |
+| `style-dna-builder` | 从参考图学习设计风格 | inbox/ 参考图 | design-library + item-library + style-dna |
 
 #### 产品开发工具
 
@@ -107,6 +120,17 @@
 🎨 AI 创作流程：
 参考图 → image-prompt-generator → Gemini Image 提示词
 图片 → video-prompt-generator → Kling/Sora 视频提示词
+
+🧬 视觉基因 → 生图流程：
+参考图 → style-dna-builder (5子skill分析)
+                ↓ 输出三份知识资产
+         design-library.md（全局设计模式库）
+         item-library.md（全局物品库）
+         clusters/{风格}/style-dna.md（风格基因）
+                ↓ 被消费
+         xiaohongshu-replicator:plan（三源查询+动态食谱）
+                ↓ 执行指令包
+         xiaohongshu-replicator:generate（组装提示词+生图）
 
 🎯 产品开发流程：
 产品想法 → pm (产品经理团队) → 需求文档/设计/原型
@@ -162,6 +186,22 @@ skillsets/
 │   │   ├── SKILL.md
 │   │   ├── config.yaml
 │   │   └── scripts/                   # 处理脚本
+│   ├── style-dna-builder/             # 视觉基因提取团队
+│   │   ├── skill.json
+│   │   ├── SKILL.md
+│   │   ├── scan/
+│   │   ├── analyze-visual/
+│   │   ├── analyze-items/
+│   │   ├── analyze-aesthetics/
+│   │   └── cluster/
+│   ├── xiaohongshu-replicator/        # 小红书灵感图生成器
+│   │   ├── skill.json
+│   │   ├── SKILL.md
+│   │   ├── plan/
+│   │   ├── copy/
+│   │   ├── generate/
+│   │   ├── review/
+│   │   └── cover/
 │   └── obsidian-markdown-formatter/   # Markdown 格式化工具
 │       ├── skill.json
 │       └── SKILL.md
