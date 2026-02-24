@@ -43,14 +43,12 @@
 - 可被其他 skill 调用（如 `douyin-content-analyzer`）
 
 **6. obsidian-markdown-formatter** (`/obsidian-markdown-formatter`)
-- Markdown 格式化工具（已有文档 → 规范格式）
-- 批量对 Obsidian 知识库文档进行标准 Markdown 格式化
-- 核心功能：
-  - 规范 YAML frontmatter 属性
-  - 统一标题、列表、表格、代码块格式
-  - 添加语义化 emoji 标签
-  - 中英文排版优化
-  - **只调格式，不动内容**
+- Obsidian 知识库文档格式化工具（v2，1主skill + 3子skill）
+- 支持三种模式：完整处理 / 仅格式化 / 仅分析
+- 子 skill 团队：
+  - `obsidian-markdown-formatter:analyze` - AI 内容分析，智能分类和标签生成
+  - `obsidian-markdown-formatter:format` - 5 Phase Markdown 格式化 + frontmatter 统一
+  - `obsidian-markdown-formatter:archive` - 展示归档计划，确认后移动文件到正确目录
 
 **7. xiaohongshu-replicator** (`/xiaohongshu-replicator`)
 - 小红书笔记复刻器（v2，1主skill + 6子skill）
@@ -100,7 +98,7 @@
 |-------|---------|------|------|
 | `douyin-content-analyzer` | 分析抖音/TikTok 视频 | 视频文件 | 转录文本 + 知识文档 |
 | `obsidian-knowledge-writer` | 从内容生成知识文档 | 视频/文章/转录等 | 结构化知识文档 |
-| `obsidian-markdown-formatter` | 格式化已有文档 | 现有 .md 文件 | 格式规范的文档 |
+| `obsidian-markdown-formatter` | 格式化 + 分析 + 归档已有文档 | 现有 .md 文件 | 格式规范的文档 + 智能归档 |
 
 #### Skills 协作关系
 
@@ -113,9 +111,12 @@
          OneDrive/知识库/{主题}/文档.md
 
 📋 格式规范流程：
-已有文档 → obsidian-markdown-formatter (格式化)
+已有文档 → obsidian-markdown-formatter (3 子skill)
+                ├── analyze (AI 分析分类)
+                ├── format (5 Phase 格式化)
+                └── archive (智能归档)
                 ↓ 输出
-         格式规范的文档.md
+         格式规范 + 正确归档的文档.md
 
 🎨 AI 创作流程：
 参考图 → image-prompt-generator → Gemini Image 提示词
@@ -202,9 +203,18 @@ skillsets/
 │   │   ├── generate/
 │   │   ├── review/
 │   │   └── cover/
-│   └── obsidian-markdown-formatter/   # Markdown 格式化工具
+│   └── obsidian-markdown-formatter/   # Markdown 格式化工具（v2 团队）
 │       ├── skill.json
-│       └── SKILL.md
+│       ├── SKILL.md
+│       ├── analyze/
+│       │   ├── skill.json
+│       │   └── SKILL.md
+│       ├── format/
+│       │   ├── skill.json
+│       │   └── SKILL.md
+│       └── archive/
+│           ├── skill.json
+│           └── SKILL.md
 └── docs/                              # 文档目录
     └── plans/                         # 设计文档
         ├── YYYY-MM-DD-{skill-name}-design.md
@@ -499,10 +509,10 @@ skills/{team-name}/
 **单一 Skill 示例：**
 - `skills/image-prompt-generator/` - 图片提示词生成器
 - `skills/video-prompt-generator/` - 视频提示词生成器
-- `skills/obsidian-markdown-formatter/` - 格式化工具（纯提示词）
 
 **Skill 团队示例：**
 - `skills/pm/` - PM 产品经理团队（4 个协作 skills）
+- `skills/obsidian-markdown-formatter/` - 格式化工具团队（3 个子 skill）
 
 **带脚本的 Skill 示例：**
 - `skills/douyin-content-analyzer/` - 包含 Python 转录脚本
