@@ -34,10 +34,26 @@ generate 是**执行者**，不做创作决策——构图、色彩、光线、�
 | 显示器 | **必须双屏**，使用 LG/Samsung/Apple 品牌 + 显示器支架（禁止底座） | 2 |
 | 键盘 | 与风格匹配的键盘 | 1 |
 | 鼠标 | 与键盘同色系 | 1 |
-| 耳机 | 头戴式挂架上或放桌面，入耳式不算 | 1 |
+| 耳机 | 头戴式（Sennheiser/Beyerdynamic/Bose/AirPods Max），挂架或桌面 | 1 |
 | 音箱 | 桌面两侧对称摆放，增强画面丰富度 | 1对 |
 | 椅子 | 人体工学椅或电竞椅，展示完整工作站 | 1 |
-| 装饰 | 绿植/蜡烛/香薰/art print/时钟等，至少1件 | 3+ |
+| 装饰物件 | 见下方「空间层次填充规则」 | 8+ |
+
+## 空间层次填充规则
+
+装饰物件不按品类硬分配，而是从**家装设计 + 空间美感**角度，按三个空间层次自然填充：
+
+| 空间层 | 区域 | 填充原则 | 示例物品 |
+|--------|------|---------|---------|
+| **墙面层** | 显示器上方到天花板 | 视觉背景支撑，避免大面积空白墙。显示器上方至少 2 件陈列物 | 书架、挂画/海报框、洞洞板+配件、相框、黑胶唱片、投影幕布、搁板摆件 |
+| **桌面层** | 桌面从左到右 | 核心设备之外的空隙自然填充。左右两翼各 1-2 件非核心物品，前景（键盘前方）放 1-2 件生活小物增加纵深感 | 咖啡杯、水杯、iPhone支架、AirPods、笔记本、笔筒、收纳托盘、扩展坞、耳放/DAC、书立+书籍、纸巾盒、iPad、掌机 |
+| **氛围层** | 贯穿整个空间 | 灯光/植物/蜡烛等营造空间的呼吸感和温度 | ScreenBar、氛围灯带、小型氛围灯、蜡烛/香薰、绿植、干花、水培 |
+
+**空间填充硬性规则：**
+- 装饰物品总量 **≥8 件**（不含 6 大核心设备品类）
+- 墙面层 ≥2 件，桌面层 ≥4 件，氛围层 ≥1 件
+- 物品分散在三个景深层（前景/中景/背景），禁止所有装饰堆在同一区域
+- 追求**视觉平衡**而非数量堆砌——遵循家装设计+空间美感原则
 
 **注意：**
 - 即使是极简风，这 6 类也必须出现，通过材质/色系/摆放的克制来体现极简，而非减少物件
@@ -143,7 +159,9 @@ Dream studio setup. Gallery-like dedicated space with 12+ items forming a compre
 ### Tier 1：全球知名（AI 渲染辨识度极高，提示词直接用品牌名）
 ```
 Marshall, iMac, Apple, PlayStation 5, Xbox, Nintendo Switch,
-Samsung Odyssey, Coca-Cola, IKEA DETOLF, Razer, Alienware
+Samsung Odyssey, Coca-Cola, IKEA DETOLF, Razer, Alienware,
+Nespresso, iPhone, iPad, Apple Watch, AirPods,
+HomePod mini, Fuji Instax, KAWS
 ```
 
 ### Tier 2：赛道知名（提示词可用品牌名，生成后需 review 确认辨识度）
@@ -153,7 +171,10 @@ Dell UltraSharp, LG UltraFine, BenQ ScreenBar,
 Kanto, Edifier, JBL,
 NZXT, Lian Li,
 Herman Miller, Secretlab,
-IKEA SKÅDIS, IKEA Alex, IKEA Karlby
+IKEA SKÅDIS, IKEA Alex, IKEA Karlby,
+Sennheiser, Beyerdynamic, Bose,
+CalDigit, FiiO, Samsung T7, Belkin,
+Stanley, Moleskine, Steam Deck, Bearbrick, Lego
 ```
 
 ### Tier 3：平价/国产品牌（提示词只用品类+视觉特征描述，文案中用品牌名）
