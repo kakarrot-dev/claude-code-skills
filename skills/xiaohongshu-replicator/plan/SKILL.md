@@ -110,7 +110,7 @@ description: 选题策划：三源查询（style-dna + design-library + item-lib
 
 基于源 3 查询结果，为每张图组装物品清单：
 
-**核心设备必填检查（6 品类）：**
+**核心设备必填检查（7 品类）：**
 
 | 品类 | 说明 | 最低数量 |
 |------|------|---------|
@@ -120,6 +120,7 @@ description: 选题策划：三源查询（style-dna + design-library + item-lib
 | 耳机 | 头戴式（Sennheiser/Beyerdynamic/Bose/AirPods Max），挂架或桌面 | 1 |
 | 音箱 | 桌面两侧对称 | 1对 |
 | 椅子 | 人体工学或电竞椅 | 1 |
+| 灯具 | 台灯/落地灯/吸顶灯/ScreenBar/灯带，至少 1 件可亮灯具 | 1+ |
 
 **装饰物件选品（≥8 件，空间层次填充）：**
 
@@ -232,7 +233,7 @@ description: 选题策划：三源查询（style-dna + design-library + item-lib
 [从 style-dna 和 design-library 合并的禁忌列表]
 
 **差异化变量：**
-- 机位：[正面平视 / 略俯 / 略仰]
+- 机位：[正面稍俯视 15-25°，机位高度 140-160cm，水平偏幅 < 20°]
 - 色调微调：[暖/冷/中性]
 - 光线：[日光 / 暖光 / RGB]
 
