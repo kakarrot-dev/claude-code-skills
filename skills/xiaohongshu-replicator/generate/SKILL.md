@@ -192,6 +192,68 @@ Tier 3 品牌**不在提示词中使用品牌名**，改用视觉特征描述：
 - **Tier 2**：提示词可写品牌名，review 阶段检查是否渲染准确
 - **Tier 3**：提示词只用「品类+视觉特征」，文案中标注真实品牌名
 
+## 双模式提示词翻转（Phase 5 使用）
+
+当 Phase 4 review 选出 6 张图后，Phase 5 需要为每张生成光线翻转版本。此章节定义翻转规则。
+
+### 翻转判定
+
+分析每张选中图的提示词，判定其当前光线模式：
+- 含 "natural daylight" / "morning light" / "window light" / "sunlight" → **Light 模式**
+- 含 "evening" / "night" / "ambient" / "LED" / "screen glow" → **Night 模式**
+
+### 翻转规则（仅修改以下段落，其余保持不变）
+
+#### Light → Night 翻转
+
+| 段落 | 改写规则 |
+|------|---------|
+| 风格定位行 | 在 aesthetic 前加 "evening ambient" |
+| 色彩指令 | 降低白色/自然光占比 10-15%，增加 "warm light reflections on surfaces"、"screen glow casting colored tints" |
+| 光线指令 | 替换自然光描述为灯具光源："desk lamp at 3500K as warm accent"、"monitor screens at 6500K as primary light"、"LED strip behind desk at 4000K creating wall wash halo"。色温 3500-5000K，光比 1:3 |
+| 灯具描述 | 将 "turned off, present but unlit" 改为 "turned on, emitting warm/cool glow, visible light pool on desk surface" |
+| 窗户描述 | 将 "daylight entering through window" 改为 "dark evening sky visible through window, no natural light" |
+| 负面提示 | 加 "no complete darkness, no natural daylight in night scene" |
+
+#### Night → Light 翻转
+
+| 段落 | 改写规则 |
+|------|---------|
+| 风格定位行 | 将 "evening"/"night" 替换为 "natural daylight" |
+| 色彩指令 | 提高白色/自然光占比 10-15%，去除人工光色彩描述（"screen glow"、"LED"、"warm reflections"），加 "bright natural illumination" |
+| 光线指令 | 替换人工光为："Soft natural daylight entering through window at 5500-6500K, even illumination, light ratio 1:1.5"。关闭所有灯具 |
+| 灯具描述 | 将 "turned on, emitting glow" 改为 "turned off, present but unlit, decorative only" |
+| 窗户描述 | 将 "dark evening sky" 改为 "soft daylight entering through window with sheer curtain" |
+| 负面提示 | 加 "no artificial colored light in daytime scene, no LED glow, no screen-dominant lighting" |
+
+### 双模式 prompts.md 输出
+
+保存为 `dual_prompts.md`，格式：
+
+```markdown
+## Dual Image 1 (翻转 image_N 的 light/night 对应版本)
+[翻转后的完整提示词]
+
+---
+
+## Dual Image 2
+[翻转后的完整提示词]
+
+---
+
+...（共 6 张）
+```
+
+### 双模式生图执行
+
+```bash
+python generate_image.py dual_prompts.md ./ --count 3 --prefix dual
+```
+
+- 每张生成 3 个变体
+- 共 18 张候选
+- 输出命名：`dual_N_vM.png`
+
 ## 生成执行
 
 ### 1. 输出 prompts.md
