@@ -1,0 +1,4 @@
+{
+  "name": "obsidian-markdown-formatter:analyze",
+  "description": "AI 内容分析：读取文档内容，智能判断 category/tags/description 和目标归档目录"
+}
