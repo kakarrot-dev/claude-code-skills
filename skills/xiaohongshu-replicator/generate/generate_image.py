@@ -2,7 +2,7 @@
 """
 调用 Poe API 批量生成灵感图
 每张图独立生成，不依赖参考图
-用法：python generate_image.py <prompts_file> <output_dir> [--index N] [--model MODEL] [--count N]
+用法：python generate_image.py <prompts_file> <output_dir> [--index N] [--model MODEL] [--count N] [--prefix PREFIX]
 """
 import asyncio
 import os
@@ -33,9 +33,9 @@ DEFAULT_MODEL = "nano-banana-pro"
 
 
 def parse_prompts(prompts_file: str) -> "list[dict]":
-    """从 prompts.md 按 ## Image N 章节解析提示词列表"""
+    """从 prompts.md 按 ## Image N 或 ## Dual Image N 章节解析提示词列表"""
     content = Path(prompts_file).read_text(encoding="utf-8")
-    sections = re.split(r"^##\s+Image\s+(\d+)", content, flags=re.MULTILINE)
+    sections = re.split(r"^##\s+(?:Dual\s+)?Image\s+(\d+)", content, flags=re.MULTILINE)
 
     prompts = []
     i = 1
@@ -140,6 +140,7 @@ async def main(
     only_index: Optional[int] = None,
     model_key: str = DEFAULT_MODEL,
     count: int = 1,
+    prefix: str = "image",
 ):
     if not POE_API_KEY:
         print("错误：请设置环境变量 POE_API_KEY")
@@ -164,7 +165,7 @@ async def main(
             print(f"错误：prompts.md 中找不到 Image {only_index}")
             sys.exit(1)
         items = target
-        print(f"重新生成 image_{only_index} ...")
+        print(f"重新生成 {prefix}_{only_index} ...")
     else:
         items = prompts
         print(f"全量生成 {len(items)} 张图 ...")
@@ -173,9 +174,9 @@ async def main(
     for item in items:
         for v in range(1, count + 1):
             if count > 1:
-                out_file = output_path / f"image_{item['index']}_v{v}.png"
+                out_file = output_path / f"{prefix}_{item['index']}_v{v}.png"
             else:
-                out_file = output_path / f"image_{item['index']}.png"
+                out_file = output_path / f"{prefix}_{item['index']}.png"
             idx, ok, _ = await generate_single(
                 item["index"], item["prompt"], out_file, POE_API_KEY, bot_name, version=v if count > 1 else None,
             )
@@ -184,7 +185,7 @@ async def main(
     print("\n--- 生成结果 ---")
     for idx, v, success in sorted(results):
         status = "✅" if success else "❌"
-        name = f"image_{idx}_v{v}.png" if count > 1 else f"image_{idx}.png"
+        name = f"{prefix}_{idx}_v{v}.png" if count > 1 else f"{prefix}_{idx}.png"
         print(f"  {status} {name}")
 
     failed = [(idx, v) for idx, v, success in results if not success]
@@ -203,13 +204,14 @@ if __name__ == "__main__":
         sys.exit(0)
 
     if len(sys.argv) < 3:
-        print("用法：python generate_image.py <prompts.md路径> <输出目录> [--index N] [--model MODEL] [--count N]")
+        print("用法：python generate_image.py <prompts.md路径> <输出目录> [--index N] [--model MODEL] [--count N] [--prefix PREFIX]")
         print("      python generate_image.py --list-models")
         sys.exit(1)
 
     only_index = None
     model_key = DEFAULT_MODEL
     count = 1
+    prefix = "image"
 
     args = sys.argv[3:]
     i = 0
@@ -223,8 +225,11 @@ if __name__ == "__main__":
         elif args[i] == "--count" and i + 1 < len(args):
             count = int(args[i + 1])
             i += 2
+        elif args[i] == "--prefix" and i + 1 < len(args):
+            prefix = args[i + 1]
+            i += 2
         else:
             print(f"未知参数：{args[i]}")
             sys.exit(1)
 
-    asyncio.run(main(sys.argv[1], sys.argv[2], only_index, model_key, count))
+    asyncio.run(main(sys.argv[1], sys.argv[2], only_index, model_key, count, prefix))
