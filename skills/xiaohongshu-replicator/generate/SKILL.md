@@ -37,6 +37,7 @@ generate 是**执行者**，不做创作决策——构图、色彩、光线、�
 | 耳机 | 头戴式（Sennheiser/Beyerdynamic/Bose/AirPods Max），挂架或桌面 | 1 |
 | 音箱 | 桌面两侧对称摆放，增强画面丰富度 | 1对 |
 | 椅子 | 人体工学椅或电竞椅，展示完整工作站 | 1 |
+| 灯具 | 台灯/落地灯/吸顶灯/ScreenBar/灯带，至少 1 件可亮灯具。**日光模式灯不亮但在画面中，夜景模式灯亮起** | 1+ |
 | 装饰物件 | 见下方「空间层次填充规则」 | 8+ |
 
 ## 空间层次填充规则
@@ -62,7 +63,7 @@ generate 是**执行者**，不做创作决策——构图、色彩、光线、�
 - **屏幕内容规则：** 显示器必须显示真实的 Windows 或 macOS 桌面界面（含任务栏/Dock、桌面图标、打开的应用窗口等），禁止纯壁纸/纯色/关机黑屏。屏幕不得出现反光、镜面高光或过曝，保持屏幕内容清晰可读
 - **屏幕一致性规则：** 双屏必须显示同一操作系统（禁止一屏 Win 一屏 macOS 穿帮）。屏幕 OS 必须与画面中可见的主机匹配：有 Mac mini / MacBook 外接时显示 macOS，有 PC 主机时显示 Windows。Mac 主机可以是桌面上的 Mac mini 或合盖竖立的 MacBook 外接双屏
 - **主机必须可见规则：** 无论屏幕亮或灭，画面中都必须有主机出现（Mac mini 放桌面、MacBook 合盖竖立在支架上、或 PC 主机放桌下/桌面均可）。没有主机的桌搭不完整、不真实。提示词中必须明确描述主机的类型、位置和外观
-- **光线自然规则：** 白天场景只使用自然光（窗光），台灯/灯带等人工光源保持关闭状态（物件仍可出现但不发光）；夜间场景才使用人工光源
+- **灯具双模式规则：** 所有图必须包含灯具（台灯/ScreenBar/灯带等）。日光模式（Light）：灯具在画面中但不亮，描述为 "turned off, present but unlit"，主光源为窗光 5500-6500K；夜景模式（Night）：灯具亮起，描述为 "turned on, emitting warm/cool glow"，主光源为灯具+屏幕光+LED灯带 3500-5000K
 - 耳机可以挂在搁板上的耳机架、显示器侧面、或放在桌面，但必须可见
 - 6 张图之间各品类的具体产品/品牌可以不同，增加多样性
 
@@ -88,7 +89,8 @@ generate 是**执行者**，不做创作决策——构图、色彩、光线、�
 VERTICAL PORTRAIT, 1080x1440 pixels, 3:4 aspect ratio.
 Editorial desk setup photography, [风格名] aesthetic.
 Full room panoramic view, shot from front center showing the entire space from wall to wall.
-Wide-angle 24mm lens, deep depth of field f/5.6, everything sharp from foreground to background.
+Wide-angle 24-35mm lens, deep depth of field f/5.6, everything sharp from foreground to background.
+Camera position elevated at 140-160cm height, front-facing with 15-25 degree downward angle, horizontal deviation less than 20 degrees from center. Slight overhead perspective showing desk surface layout clearly while maintaining full room context.
 All objects fully visible within frame, no objects cropped by image edges, 5% safety margin from all edges.
 Dual monitors must be identical model with matching thin bezels, same bezel color. A visible computer host (Mac mini, MacBook on stand, or PC tower) must be present.
 ```
@@ -136,7 +138,7 @@ Dream studio setup. Gallery-like dedicated space with 12+ items forming a compre
 
 每张图不同的部分（从 plan 的执行指令包中读取差异化变量）：
 
-- **机位微调**：正面平视 / 略低仰视 / 略高俯视（均为正面中心机位，禁止侧面或角落视角）
+- **机位微调**：正面稍俯视 15°/ 正面稍俯视 20° / 正面稍俯视 25°（均为正面中心机位，水平偏幅 < 20°，机位高度 140-160cm，禁止平视、仰视、侧面或角落视角）
 - **焦点产品**：不同物件作为画面重心
 - **色调微调**：同风格下的冷暖变体
 - **光线变化**：日光 / 暖光夜景 / RGB氛围光
@@ -145,12 +147,12 @@ Dream studio setup. Gallery-like dedicated space with 12+ items forming a compre
 
 | 位置 | 作用 | 视角建议 |
 |------|------|---------|
-| 图1（封面） | 信息流吸引点击 | 正面广角全景，核心产品全入镜 |
-| 图2 | 氛围变体 | 正面广角，暗调/夜景灯光 |
-| 图3 | 展示重点 | 正面广角，突出墙面陈列系统 |
-| 图4 | 色调变体 | 正面广角，同布局但暖/冷色调 |
-| 图5 | 风格变体 | 正面广角，不同子风格主题 |
-| 图6 | 氛围收尾 | 正面广角，最大化视觉冲击 |
+| 图1（封面） | 信息流吸引点击 | 正面稍俯视广角全景，核心产品全入镜 |
+| 图2 | 氛围变体 | 正面稍俯视广角，暗调/夜景灯光 |
+| 图3 | 展示重点 | 正面稍俯视广角，突出墙面陈列系统 |
+| 图4 | 色调变体 | 正面稍俯视广角，同布局但暖/冷色调 |
+| 图5 | 风格变体 | 正面稍俯视广角，不同子风格主题 |
+| 图6 | 氛围收尾 | 正面稍俯视广角，最大化视觉冲击 |
 
 > **禁止**：侧面视角、角落L形构图、局部特写裁切。所有图必须展示完整桌面+墙面空间。
 
