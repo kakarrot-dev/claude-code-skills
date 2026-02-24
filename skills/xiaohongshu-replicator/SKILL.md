@@ -79,9 +79,10 @@ description: 小红书桌搭灵感图生成器，选题策划 → 文案生成 �
 用户提供：风格 + 预算 + 人群 + 内容角色
 
 Phase 1: plan（选题策划）
+  ├── 已发布设计指纹扫描（多样性引导）
   ├── 三源查询（style-dna + design-library + item-library）
   ├── 匹配设计模式（构图/色彩/光线/布局）
-  ├── 智能选品（7品类必填 + 预算过滤 + 组合检查）
+  ├── 智能选品（8品类必填 + 预算过滤 + 组合检查）
   └── 输出每张图执行指令包（动态食谱）
 
 Phase 2: copy（文案生成）
@@ -99,17 +100,36 @@ Phase 4: review（审核选图）
   ├── 3维度评估18张候选
   └── 推荐最佳6张组合 → review.md
 
-⏸ 确认节点2：选择最终发布组合
-  - 「通过」→ 删除未选中的候选图变体，进入封面生成
+⏸ 确认节点2：选择最终6张组合
+  - 「通过」→ 删除未选中的候选图变体，进入双模式生成
   - 「换某张图」→ 用备选版本替换
 
-Phase 5: cover（封面合成）
+Phase 5: dual-mode generate（双模式生成）
+  ├── 分析每张选中图的光线模式（light/night）
+  ├── 为每张生成对应翻转模式的提示词 → dual_prompts.md
+  └── 每张3个变体 → 18张双模式候选图
+
+⏸ 确认节点3：查看双模式候选图
+  - 「确认」→ 进入双模式审核
+  - 「重新生成第N张」→ 调整提示词后重生成
+
+Phase 6: dual-mode review（双模式审核）
+  ├── 4维度评估（视觉+风格+自然度+配对一致性）
+  └── 推荐6对最佳配对 → 追加到 review.md
+
+⏸ 确认节点4：确认最终12张配对
+  - 「通过」→ 整理配对命名，删除候选变体，进入封面
+  - 「第N对换版本」→ 替换某对的翻转版
+
+Phase 7: cover（封面合成）
   ├── 从 note.md 提取标题/副标题/标签
-  ├── 用推荐的6张图作为网格背景
+  ├── 用推荐的配图作为网格背景
   └── 合成3个配色变体 → cover_v*.png
 
-⏸ 确认节点3：选择封面
+⏸ 确认节点5：选择封面
   - 选择版本 → 删除未选中的封面变体，完成打包
+
+Phase 8: 打包输出 + 自动归档
 ```
 
 ---
@@ -171,7 +191,7 @@ plan 执行三源查询（style-dna.md + design-library.md + item-library.md）�
 [展示推荐的6张图文件名]
 
 你可以：
-- 回复「通过」→ 进入封面生成
+- 回复「通过」→ 进入双模式生成
 - 「第N张换v2版本」→ 替换推荐组合中的某张
 - 「重新生成第N张」→ 生成新版本后重审
 ```
@@ -179,9 +199,68 @@ plan 执行三源查询（style-dna.md + design-library.md + item-library.md）�
 **用户回复「通过」后，执行清理：**
 1. 将推荐的 6 张图重命名为 `image_1.png` ~ `image_6.png`
 2. 删除所有 `image_N_vM.png` 候选变体文件
-3. 然后进入 Phase 5
+3. 然后进入 Phase 5（双模式生成）
 
-### Phase 5：封面合成
+### Phase 5：双模式生成
+
+**前置条件：** Phase 4 review 通过，6 张图已选定并重命名为 `image_1.png` ~ `image_6.png`。
+
+执行步骤：
+1. 读取 `prompts.md`，分析每张选中图对应的提示词
+2. 判定每张图的光线模式（light / night）
+3. 按 `generate/SKILL.md` 的「双模式提示词翻转」规则，为每张生成对应翻转提示词
+4. 输出 `dual_prompts.md`
+5. 调用 generate_image.py 生成候选图：
+   ```bash
+   python generate_image.py dual_prompts.md ./ --count 3 --prefix dual
+   ```
+6. 产出 18 张双模式候选图（`dual_N_vM.png`）
+
+### ⏸ 确认节点3
+
+```
+🌗 18张双模式候选图已生成，请查看。
+
+每张图有3个翻转版本（v1/v2/v3），后续审核阶段会从中选优。
+
+你可以：
+- 回复「确认」→ 进入双模式审核
+- 「重新生成第N张」→ 调整翻转提示词后重新生成
+```
+
+### Phase 6：双模式审核
+
+调用 `xiaohongshu-replicator:review`（双模式审核流程），传入：
+- 18 张双模式候选图
+- 原始 6 张选中图（配对参照）
+- dual_prompts.md
+
+产出追加到 `review.md`。
+
+### ⏸ 确认节点4
+
+```
+🌗 双模式审核完成，6 对配对已推荐：
+
+| 配对 | 日光版 | 夜景版 |
+|------|-------|-------|
+| 1 | image_1_light.png | image_1_night.png |
+| 2 | image_2_light.png | image_2_night.png |
+| ... | ... | ... |
+
+你可以：
+- 回复「通过」→ 进入封面生成
+- 「第N对换vM版本」→ 替换某对的翻转版
+- 「重新生成第N张翻转版」→ 重新生成3个变体
+```
+
+**用户回复「通过」后，执行配对整理：**
+1. 判定每对中哪张是 light、哪张是 night
+2. 重命名为 `image_N_light.png` 和 `image_N_night.png`
+3. 删除所有 `dual_N_vM.png` 候选变体文件
+4. 然后进入 Phase 7
+
+### Phase 7：封面合成
 
 调用 `xiaohongshu-replicator:cover`，执行：
 
@@ -219,7 +298,7 @@ python generate_cover.py \
 | 氛围沉浸 | 单图暗化 | `single` |
 | 单品种草 | 单图暗化 | `single` |
 
-### ⏸ 确认节点3
+### ⏸ 确认节点5
 
 ```
 🎨 3个封面变体已生成：
@@ -236,21 +315,25 @@ v3: 赛博方案（青色标签）
 2. 删除所有 `cover_v*.png` 变体文件
 3. 然后进入打包输出
 
-### Phase 6：打包输出
+### Phase 8：打包输出
 
 ```
 ✅ 灵感图笔记生成完成！
 
 📁 输出文件夹：
-├── cover.png      ✓ 笔记封面
-├── note.md        ✓ 笔记文案
-├── prompts.md     ✓ 配图提示词
-├── review.md      ✓ 审核报告
-├── plan.md        ✓ 选题方案
-├── image_1.png    ✓ 图1
-├── image_2.png    ✓ 图2
+├── cover.png           ✓ 笔记封面
+├── note.md             ✓ 笔记文案
+├── prompts.md          ✓ 配图提示词
+├── dual_prompts.md     ✓ 双模式提示词
+├── review.md           ✓ 审核报告（含双模式审核）
+├── plan.md             ✓ 选题方案（含设计指纹）
+├── image_1_light.png   ✓ 图1 日光版
+├── image_1_night.png   ✓ 图1 夜景版
+├── image_2_light.png   ✓ 图2 日光版
+├── image_2_night.png   ✓ 图2 夜景版
 ├── ...
-└── image_6.png    ✓ 图6
+├── image_6_light.png   ✓ 图6 日光版
+└── image_6_night.png   ✓ 图6 夜景版
 
 🎨 风格：[风格名] | 💰 预算：¥XX,XXX | 👤 人群：[人群]
 ⚠️ 发布时请勾选「AI辅助创作」标识
