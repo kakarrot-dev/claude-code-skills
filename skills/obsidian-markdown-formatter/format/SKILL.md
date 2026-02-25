@@ -9,7 +9,7 @@ description: 5 Phase Markdown 格式化 + frontmatter 统一
 
 ❗ **只调格式，不动内容** - 原文的文字、语句、段落意思不做任何增删改。
 
-❗ **禁止使用 Task 子代理** - 所有文件都在主线程中顺序处理（Read → 格式化 → Write）。
+❗ **执行模式由主入口控制** - 单文件处理流程为 Read → 脑内 Phase 1-5 → Write。并行调度由主入口 SKILL.md 负责。
 
 ## 规则优先级（高 → 低）
 
