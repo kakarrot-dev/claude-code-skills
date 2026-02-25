@@ -1,44 +1,43 @@
 ---
-title: {title}
-type: 视频笔记
+title: "{title}"
+aliases: []
+tags:
+{tags_list}
+category: "{category}"
 created: {date}
+modified: {date}
+description: "{description}"
+status: complete
+type: video-note
+cssclasses: []
 video_type: {video_type}
 duration: {duration}
 language: {language}
-topic: {topic}
 difficulty: {difficulty}
-tags: {tags_list}
 source: {video_filename}
-author: {author}
 ---
 
-## 内容摘要
+# {title}
+
+## 📌 内容摘要
 
 {summary}
 
----
-
-## 核心知识点
+## 🎯 核心知识点
 
 {key_points}
 
----
-
-## 详细笔记
+## 📝 详细笔记
 
 {detailed_notes}
 
----
-
 {steps_section}
 
-## 关键概念解释
+## 💡 关键概念解释
 
 {concepts}
 
----
-
-## 可操作建议
+## 🚀 可操作建议
 
 ### 立即可行
 
@@ -55,8 +54,6 @@ author: {author}
 ### 最佳实践
 
 {suggestions_best_practices}
-
----
 
 <details>
 <summary>📊 元数据标签</summary>
@@ -78,8 +75,6 @@ author: {author}
 
 </details>
 
----
-
 <details>
 <summary>📝 原始转录文本</summary>
 
@@ -90,8 +85,6 @@ author: {author}
 {timeline_section}
 
 </details>
-
----
 
 <details>
 <summary>💡 分析者注释</summary>
@@ -106,15 +99,3 @@ author: {author}
 {further_learning}
 
 </details>
-
----
-
-**生成信息**
-分析工具: video-knowledge-extractor v1.0
-生成时间: {date}
-语言: {language_full}
-繁简转换: {traditional_simplified}
-
-
-
-

@@ -486,17 +486,13 @@ def generate_document(
     if knowledge_base_root:
         optimized_title = make_title_unique(optimized_title, knowledge_base_root, current_date)
 
-    # Build category display (may include multiple categories)
-    category_display = category
-    if category != topic:
-        category_display = f"{topic} / {category}"
-
-    # Language full name
+    # Language
     language = transcript.get('language', 'zh')
-    language_full = '简体中文' if language == 'zh' else 'English'
 
-    # Traditional/Simplified conversion indicator
-    traditional_simplified = '✅ 已启用' if language == 'zh' else 'N/A'
+    # Description from analysis summary (truncate to 100 chars)
+    description = analysis['summary']
+    if len(description) > 100:
+        description = description[:97] + '...'
 
     # Fill template
     document = template.format(
@@ -505,11 +501,11 @@ def generate_document(
         video_type=video_type.get('type', '其他'),
         duration=duration_str,
         language=language,
-        topic=topic,
+        category=category,
+        description=description,
         difficulty=difficulty,
         tags_list=tags_formatted,
         video_filename=video_filename,
-        author=author,
         summary=analysis['summary'],
         key_points=key_points_formatted,
         detailed_notes=detailed_notes,
@@ -519,7 +515,6 @@ def generate_document(
         suggestions_advanced=suggestions_formatted['advanced'],
         suggestions_pitfalls=suggestions_formatted['pitfalls'],
         suggestions_best_practices=suggestions_formatted['best_practices'],
-        scenarios=scenarios,
         metadata_category=category,
         applicable_tools=applicable_tools,
         core_topics=core_topics,
@@ -531,9 +526,6 @@ def generate_document(
         video_characteristics=analyst_formatted['characteristics'],
         use_cases=analyst_formatted['use_cases'],
         further_learning=analyst_formatted['further_learning'],
-        generation_timestamp=timestamp,
-        language_full=language_full,
-        traditional_simplified=traditional_simplified
     )
 
     return document
