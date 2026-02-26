@@ -23,7 +23,7 @@ generate 是**执行者**，不做创作决策——构图、色彩、光线、�
 - 分辨率严格 **1080×1440**（3:4 竖版），直接在提示词中要求
 - 不写具体品牌型号（高辨识度产品除外）
 - 拥抱 **editorial / 设计感**美学，不假装手机拍照
-- **全景视角约束**：所有图必须为正面广角全景（24mm），展示完整空间从墙到墙，禁止角落特写或局部裁切
+- **构图模式约束**：每张图的构图模式由 plan 的「构图分配」指定（front-wide / overhead-45 / diagonal / doorframe / split-ab），默认 front-wide。6 张图至少使用 2 种不同构图模式
 
 ## 必备物件清单
 
@@ -67,6 +67,74 @@ generate 是**执行者**，不做创作决策——构图、色彩、光线、�
 - 耳机可以挂在搁板上的耳机架、显示器侧面、或放在桌面，但必须可见
 - 6 张图之间各品类的具体产品/品牌可以不同，增加多样性
 
+## 构图模式库
+
+每张图的构图模式由 plan 的「营销策略指令 → 构图分配」指定。generate 按指定的模式 ID 选择对应的提示词指令。
+
+### front-wide（正面广角全景，默认）
+
+```
+Full room panoramic view, shot from front center showing the entire space from wall to wall.
+Wide-angle 24-35mm lens, deep depth of field f/5.6, everything sharp from foreground to background.
+Camera position elevated at 140-160cm height, front-facing with 15-25 degree downward angle, horizontal deviation less than 20 degrees from center.
+```
+
+**约束：** 严格全景，所有物件完整入画。
+
+### overhead-45（俯拍 45°）
+
+```
+45-degree overhead angle looking down at desk surface and surrounding space.
+Medium-wide lens 35-50mm, deep depth of field f/5.6.
+Camera position elevated at 180-200cm height, angled 40-50 degrees downward from horizontal.
+Desk surface layout clearly visible, wall decorations partially visible in upper portion.
+Warm ambient lighting emphasizing desk surface textures and object details.
+```
+
+**约束：** 桌面主体完整，允许墙面上方超出画幅。
+
+### diagonal（对角线构图）
+
+```
+Diagonal composition from room corner, creating dynamic perspective lines converging toward desk area.
+Wide-angle 24-35mm lens, selective depth of field f/2.8-4.0 with desk area in sharp focus.
+Camera position at 130-150cm height, 30-45 degree angle from desk front-center.
+Cold-warm color contrast between foreground shadows and background warm lighting.
+```
+
+**约束：** 桌面核心区（显示器+桌面设备）必须完整，允许前景有虚化的环境元素（植物/书架边缘）。
+
+### doorframe（门框窥探）
+
+```
+Shot through doorframe or architectural opening, room interior with desk setup visible beyond the threshold.
+Doorframe/archway edges visible on left and right sides of image creating natural vignette frame.
+Medium lens 35-50mm, deep depth of field f/5.6.
+Voyeuristic framing creating sense of discovering a private space.
+Warm interior light contrasting with darker doorframe foreground.
+```
+
+**约束：** 桌面主体必须完整可见，门框/建筑结构可裁切画面边缘。
+
+### split-ab（A/B 分屏对比）
+
+```
+Split-screen comparison layout. Top half and bottom half show two different desk setup designs in the same room structure.
+Clear horizontal dividing line at image center.
+Both halves use matching camera angle (front-wide 24mm) for fair comparison.
+Top half: [方案A描述]. Bottom half: [方案B描述].
+```
+
+**约束：** 每个半区独立遵守 front-wide 的全景约束。仅在「选择困难钩」标题配合使用。
+
+### 构图约束总则
+
+- **全局约束**（所有模式共享）：`All objects fully visible within frame, 5% safety margin from all edges`（桌面核心区）
+- `front-wide` / `overhead-45`：严格全景，所有物件完整入画
+- `diagonal` / `doorframe`：桌面核心区完整，允许环境边缘元素裁切
+- `split-ab`：两个半区各自独立约束
+- **6 张图至少 2 种不同构图**（由 plan 保证）
+
 ## 构图完整性规则（严格执行）
 
 **所有物件必须完整入画，禁止任何物体被画面边缘裁切。**
@@ -81,18 +149,26 @@ generate 是**执行者**，不做创作决策——构图、色彩、光线、�
 
 ## 提示词结构（3 模块）
 
-### 模块 1: 格式 + 风格定位 + 全景视角
+### 模块 1: 格式 + 风格定位 + 构图模式
 
-固定前缀，每条提示词都必须以此开头：
+**模块 1a：通用约束（每条提示词固定前缀）：**
 
 ```
 VERTICAL PORTRAIT, 1080x1440 pixels, 3:4 aspect ratio.
 Editorial desk setup photography, [风格名] aesthetic.
+All objects fully visible within frame, no objects cropped by image edges, 5% safety margin from all edges.
+Dual monitors must be identical model with matching thin bezels, same bezel color. A visible computer host (Mac mini, MacBook on stand, or PC tower) must be present.
+```
+
+**模块 1b：构图模式指令（从构图模式库动态切换）：**
+
+读取 plan.md 中该图的构图模式 ID，从「构图模式库」中复制对应的提示词段落。
+
+示例（front-wide）：
+```
 Full room panoramic view, shot from front center showing the entire space from wall to wall.
 Wide-angle 24-35mm lens, deep depth of field f/5.6, everything sharp from foreground to background.
 Camera position elevated at 140-160cm height, front-facing with 15-25 degree downward angle, horizontal deviation less than 20 degrees from center. Slight overhead perspective showing desk surface layout clearly while maintaining full room context.
-All objects fully visible within frame, no objects cropped by image edges, 5% safety margin from all edges.
-Dual monitors must be identical model with matching thin bezels, same bezel color. A visible computer host (Mac mini, MacBook on stand, or PC tower) must be present.
 ```
 
 ### 模块 2: 场景描述（从执行指令包组装）
@@ -104,7 +180,10 @@ Dual monitors must be identical model with matching thin bezels, same bezel colo
 3. **光线指令** → 从食谱的 Prompt 光线指令复制
 4. **3D 布局** → 从食谱的 Prompt 空间指令复制
 5. **物品描述** → 从食谱的选品清单，按视觉权重从高到低排序，用品类+视觉特征描述每件物品及其摆放位置
-6. **禁止元素** → 从食谱的禁止列表转为 negative prompt，必须包含 `no cropped corner view, no close-up, no side angle, no L-shaped desk corner, no objects cropped by image edges, no mismatched monitor bezels, no thick bezels, no missing computer host`
+6. **禁止元素** → 从食谱的禁止列表转为 negative prompt：
+   - 所有模式共用：`no objects cropped by image edges, no mismatched monitor bezels, no thick bezels, no missing computer host`
+   - front-wide / overhead-45 额外：`no cropped corner view, no close-up, no side angle, no L-shaped desk corner`
+   - diagonal / doorframe：`no close-up, no desk surface only`（允许环境边缘裁切）
 
 **组装顺序：** 构图 → 色彩 → 光线 → 3D布局 → 物品（按权重排序）→ 禁止元素
 
@@ -138,23 +217,23 @@ Dream studio setup. Gallery-like dedicated space with 12+ items forming a compre
 
 每张图不同的部分（从 plan 的执行指令包中读取差异化变量）：
 
-- **机位微调**：正面稍俯视 15°/ 正面稍俯视 20° / 正面稍俯视 25°（均为正面中心机位，水平偏幅 < 20°，机位高度 140-160cm，禁止平视、仰视、侧面或角落视角）
+- **构图模式**：由 plan 指定（front-wide / overhead-45 / diagonal / doorframe / split-ab）
 - **焦点产品**：不同物件作为画面重心
 - **色调微调**：同风格下的冷暖变体
 - **光线变化**：日光 / 暖光夜景 / RGB氛围光
 
 ## 图组编排参考
 
-| 位置 | 作用 | 视角建议 |
+| 位置 | 作用 | 推荐构图 |
 |------|------|---------|
-| 图1（封面） | 信息流吸引点击 | 正面稍俯视广角全景，核心产品全入镜 |
-| 图2 | 氛围变体 | 正面稍俯视广角，暗调/夜景灯光 |
-| 图3 | 展示重点 | 正面稍俯视广角，突出墙面陈列系统 |
-| 图4 | 色调变体 | 正面稍俯视广角，同布局但暖/冷色调 |
-| 图5 | 风格变体 | 正面稍俯视广角，不同子风格主题 |
-| 图6 | 氛围收尾 | 正面稍俯视广角，最大化视觉冲击 |
+| 图1（封面） | 信息流截流 | front-wide 或 overhead-45（信息密度最大化） |
+| 图2 | 氛围变体 | front-wide（夜景灯光） |
+| 图3 | 多样化 | overhead-45 或 diagonal（与图1不同） |
+| 图4 | 色调/风格变体 | front-wide |
+| 图5 | 深入展示 | diagonal 或 doorframe（代入感） |
+| 图6 | 视觉收尾 | front-wide 或 overhead-45（最大冲击） |
 
-> **禁止**：侧面视角、角落L形构图、局部特写裁切。所有图必须展示完整桌面+墙面空间。
+> **约束**：6 张图至少使用 2 种不同构图模式。所有构图必须展示完整桌面核心区。
 
 ## 品牌白名单（分层）
 
