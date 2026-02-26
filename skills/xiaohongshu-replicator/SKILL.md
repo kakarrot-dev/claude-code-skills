@@ -18,7 +18,7 @@ description: 小红书桌搭灵感图生成器，选题策划 → 文案生成 �
 | `xiaohongshu-replicator:plan` | 选题策划：三源查询（style-dna + design-library + item-library）+ 动态食谱组装 |
 | `xiaohongshu-replicator:copy` | 文案生成：灵感推荐风格的小红书笔记文案 |
 | `xiaohongshu-replicator:generate` | 批量生图：消费 plan 的执行指令包 + Poe API 生成 18 张候选图 |
-| `xiaohongshu-replicator:review` | 审核选图：3 维度评估，18 选 6 最佳组合 |
+| `xiaohongshu-replicator:review` | 审核选图：4 维度评估，18 选 6 最佳组合 |
 | `xiaohongshu-replicator:cover` | 封面合成：配图网格/单图/对比分屏 + 文字排版，生成高点击率封面 |
 
 **关键原则：**
@@ -61,10 +61,10 @@ description: 小红书桌搭灵感图生成器，选题策划 → 文案生成 �
 
 选填：
   📝 内容角色：（默认「风格合集」）
-    - 风格合集：6种风格变体展示
-    - 预算分级：2-3组不同预算方案对比
-    - 氛围沉浸：同风格6个不同视角/氛围
-    - 单品种草：1个核心产品在6种场景中
+    - 风格合集：6种风格变体展示（封面：grid / vote）
+    - 预算分级：2-3组不同预算方案对比（封面：compare）
+    - 氛围沉浸：同风格6个不同视角/氛围（封面：single / before-after）
+    - 单品种草：1个核心产品在6种场景中（封面：single / before-after）
 ```
 
 ### 3. 确认后开始执行
@@ -97,7 +97,7 @@ Phase 3: generate（批量生图）
   - 「重新生成第N张」→ 调整提示词后重生成
 
 Phase 4: review（审核选图）
-  ├── 3维度评估18张候选
+  ├── 4维度评估18张候选
   └── 推荐最佳6张组合 → review.md
 
 ⏸ 确认节点2：选择最终6张组合
@@ -144,16 +144,16 @@ Phase 8: 打包输出 + 自动归档
 - 目标人群
 - 内容角色
 
-plan 执行三源查询（style-dna.md + design-library.md + item-library.md），输出每张图的执行指令包。
+plan 执行三源查询（style-dna.md + design-library.md + item-library.md），**新增营销策略映射**（钩子类型 + 内容结构 + 构图分配 + 封面类型），输出每张图的执行指令包。
 
 产出选题方案后展示给用户，**自动进入 Phase 2**。
 
 ### Phase 2：文案生成
 
 调用 `xiaohongshu-replicator:copy`，传入：
-- 选题方案（图组编排 + 产品推荐清单）
+- 选题方案（图组编排 + 产品推荐清单 + **营销策略指令**）
 
-产出 `note.md`，展示给用户，**自动进入 Phase 3**。
+产出 `note.md`（标题 + 正文 + 话题标签 + **评论区运营方案** + **私信话术**），展示给用户，**自动进入 Phase 3**。
 
 ### Phase 3：批量生图
 
@@ -294,9 +294,12 @@ python generate_cover.py \
 | 内容角色 | 封面类型 | `--style` 参数 |
 |---------|---------|---------------|
 | 风格合集 | 拼图网格 | `grid` |
+| 风格合集(互动) | A/B 投票 | `vote` |
 | 预算分级 | 对比分屏 | `compare` |
 | 氛围沉浸 | 单图暗化 | `single` |
+| 氛围沉浸(对比) | 前后对比 | `before-after` |
 | 单品种草 | 单图暗化 | `single` |
+| 单品种草(对比) | 前后对比 | `before-after` |
 
 ### ⏸ 确认节点5
 
