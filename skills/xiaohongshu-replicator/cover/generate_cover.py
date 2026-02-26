@@ -143,6 +143,53 @@ def make_compare_background(
     return bg
 
 
+def make_vote_background(
+    top_path: str,
+    bottom_path: str,
+    overlay_rgba: tuple,
+    top_label: str = "",
+    bottom_label: str = "",
+) -> Image.Image:
+    """上下分屏 A/B 投票背景"""
+    bg = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 255))
+    half_h = HEIGHT // 2
+    divider_h = 80  # VS 分割带高度
+
+    # 上半区 + 下半区
+    for path, area_h, y_offset in [
+        (top_path, half_h - divider_h // 2, 0),
+        (bottom_path, half_h - divider_h // 2, half_h + divider_h // 2),
+    ]:
+        img = Image.open(path).convert("RGBA")
+        ratio = max(WIDTH / img.width, area_h / img.height)
+        img = img.resize((int(img.width * ratio), int(img.height * ratio)), Image.LANCZOS)
+        left_crop = (img.width - WIDTH) // 2
+        top_crop = (img.height - area_h) // 2
+        img = img.crop((left_crop, top_crop, left_crop + WIDTH, top_crop + area_h))
+        bg.paste(img, (0, y_offset))
+
+    # VS 分割带
+    divider = Image.new("RGBA", (WIDTH, divider_h), (0, 0, 0, 180))
+    bg.paste(divider, (0, half_h - divider_h // 2), divider)
+    draw = ImageDraw.Draw(bg)
+    font_vs = load_font(FONT_TITLE, 48)
+    vs_y = half_h
+    draw.text((WIDTH // 2, vs_y), "VS", font=font_vs, fill=(255, 255, 255), anchor="mm")
+
+    # 方案标签
+    if top_label or bottom_label:
+        font_label = load_font(FONT_BODY, 36)
+        if top_label:
+            draw_tag_pill(draw, (WIDTH // 4, vs_y), top_label, font_label, "#FFFFFF", "#1A1A1A")
+        if bottom_label:
+            draw_tag_pill(draw, (WIDTH * 3 // 4, vs_y), bottom_label, font_label, "#FFFFFF", "#1A1A1A")
+
+    # 整体暗化遮罩
+    overlay = Image.new("RGBA", (WIDTH, HEIGHT), overlay_rgba)
+    bg = Image.alpha_composite(bg, overlay)
+    return bg
+
+
 def make_single_background(image_path: str, overlay_rgba: tuple, blur: int = 3) -> Image.Image:
     """单张图暗化 + 模糊作为背景"""
     img = Image.open(image_path).convert("RGBA")
@@ -218,7 +265,11 @@ def generate_cover(
     scheme = SCHEMES.get(scheme_name, SCHEMES["dark"])
 
     # 1. 背景
-    if style == "compare" and len(image_paths) >= 2:
+    if style == "vote" and len(image_paths) >= 2:
+        top_label = budget_labels[0] if budget_labels and len(budget_labels) > 0 else ""
+        bottom_label = budget_labels[1] if budget_labels and len(budget_labels) > 1 else ""
+        bg = make_vote_background(image_paths[0], image_paths[1], scheme["overlay"], top_label, bottom_label)
+    elif style == "compare" and len(image_paths) >= 2:
         left_label = budget_labels[0] if budget_labels and len(budget_labels) > 0 else ""
         right_label = budget_labels[1] if budget_labels and len(budget_labels) > 1 else ""
         bg = make_compare_background(image_paths[0], image_paths[1], scheme["overlay"], left_label, right_label)
@@ -287,7 +338,7 @@ def main():
     parser.add_argument("--title", required=True, help="主标题")
     parser.add_argument("--subtitle", default="", help="副标题")
     parser.add_argument("--tags", nargs="*", default=[], help="标签词列表")
-    parser.add_argument("--style", choices=["grid", "single", "compare"], default="grid", help="封面类型")
+    parser.add_argument("--style", choices=["grid", "single", "compare", "vote", "before-after"], default="grid", help="封面类型")
     parser.add_argument("--budget-labels", nargs="*", default=None, help="预算标签（compare 模式，如 ¥3,000 ¥30,000）")
     parser.add_argument("--scheme", choices=list(SCHEMES.keys()), default="dark", help="配色方案")
     parser.add_argument("--title-y-offset", type=int, default=0, help="标题Y轴偏移")

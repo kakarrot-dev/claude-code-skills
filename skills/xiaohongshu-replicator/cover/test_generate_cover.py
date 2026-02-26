@@ -74,3 +74,54 @@ class TestGenerateCoverCompareMode:
             output_path=output,
         )
         assert os.path.exists(output)
+
+
+class TestMakeVoteBackground:
+    def test_returns_correct_dimensions(self, sample_images):
+        from generate_cover import make_vote_background
+        bg = make_vote_background(sample_images[0], sample_images[1], (0, 0, 0, 140))
+        assert bg.size == (WIDTH, HEIGHT)
+
+    def test_returns_rgba_image(self, sample_images):
+        from generate_cover import make_vote_background
+        bg = make_vote_background(sample_images[0], sample_images[1], (0, 0, 0, 140))
+        assert bg.mode == "RGBA"
+
+    def test_with_labels(self, sample_images):
+        from generate_cover import make_vote_background
+        bg = make_vote_background(
+            sample_images[0], sample_images[1], (0, 0, 0, 140),
+            top_label="极简风", bottom_label="赛博风",
+        )
+        assert bg.size == (WIDTH, HEIGHT)
+
+
+class TestGenerateCoverVoteMode:
+    def test_vote_style_creates_file(self, sample_images, tmp_path):
+        output = str(tmp_path / "cover_vote.png")
+        generate_cover(
+            image_paths=sample_images[:2],
+            title="测试标题",
+            subtitle="副标题",
+            tags=["标签1"],
+            style="vote",
+            scheme_name="dark",
+            output_path=output,
+            budget_labels=["极简风", "赛博风"],
+        )
+        assert os.path.exists(output)
+        img = Image.open(output)
+        assert img.size == (WIDTH, HEIGHT)
+
+    def test_vote_style_no_labels(self, sample_images, tmp_path):
+        output = str(tmp_path / "cover_vote.png")
+        generate_cover(
+            image_paths=sample_images[:2],
+            title="测试",
+            subtitle="",
+            tags=[],
+            style="vote",
+            scheme_name="warm",
+            output_path=output,
+        )
+        assert os.path.exists(output)
