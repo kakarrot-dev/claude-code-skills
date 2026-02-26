@@ -190,6 +190,72 @@ def make_vote_background(
     return bg
 
 
+def make_before_after_background(
+    before_path: str,
+    after_path: str,
+    overlay_rgba: tuple,
+) -> Image.Image:
+    """左右分屏前后对比背景：左40% BEFORE（降饱和）+ 右60% AFTER（全彩）"""
+    from PIL import ImageEnhance
+
+    bg = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 255))
+    left_w = int(WIDTH * 0.4)
+    right_w = WIDTH - left_w
+    # 图片区域占画面上部 75%
+    img_area_h = int(HEIGHT * 0.75)
+
+    # BEFORE（左侧，降饱和）
+    img_before = Image.open(before_path).convert("RGBA")
+    ratio = max(left_w / img_before.width, img_area_h / img_before.height)
+    img_before = img_before.resize(
+        (int(img_before.width * ratio), int(img_before.height * ratio)), Image.LANCZOS
+    )
+    crop_left = (img_before.width - left_w) // 2
+    crop_top = (img_before.height - img_area_h) // 2
+    img_before = img_before.crop((crop_left, crop_top, crop_left + left_w, crop_top + img_area_h))
+    # 降饱和
+    img_before_rgb = img_before.convert("RGB")
+    enhancer = ImageEnhance.Color(img_before_rgb)
+    img_before_desat = enhancer.enhance(0.3).convert("RGBA")
+    bg.paste(img_before_desat, (0, 0))
+
+    # AFTER（右侧，全彩）
+    img_after = Image.open(after_path).convert("RGBA")
+    ratio = max(right_w / img_after.width, img_area_h / img_after.height)
+    img_after = img_after.resize(
+        (int(img_after.width * ratio), int(img_after.height * ratio)), Image.LANCZOS
+    )
+    crop_left = (img_after.width - right_w) // 2
+    crop_top = (img_after.height - img_area_h) // 2
+    img_after = img_after.crop((crop_left, crop_top, crop_left + right_w, crop_top + img_area_h))
+    bg.paste(img_after, (left_w, 0))
+
+    # 中间箭头
+    draw = ImageDraw.Draw(bg)
+    arrow_x = left_w
+    arrow_y = img_area_h // 2
+    font_arrow = load_font(FONT_TITLE, 64)
+    # 白色圆形背景
+    circle_r = 40
+    draw.ellipse(
+        [arrow_x - circle_r, arrow_y - circle_r, arrow_x + circle_r, arrow_y + circle_r],
+        fill=(255, 255, 255, 220),
+    )
+    draw.text((arrow_x, arrow_y), "→", font=font_arrow, fill=(0, 0, 0), anchor="mm")
+
+    # BEFORE / AFTER 标签
+    font_label = load_font(FONT_BODY, 32)
+    label_y = img_area_h - 50
+    draw_tag_pill(draw, (left_w // 2, label_y), "BEFORE", font_label, "#666666", "#FFFFFF")
+    draw_tag_pill(draw, (left_w + right_w // 2, label_y), "AFTER", font_label, "#4CAF50", "#FFFFFF")
+
+    # 下半部分暗化
+    overlay = Image.new("RGBA", (WIDTH, HEIGHT - img_area_h), overlay_rgba)
+    bg.paste(overlay, (0, img_area_h), overlay)
+
+    return bg
+
+
 def make_single_background(image_path: str, overlay_rgba: tuple, blur: int = 3) -> Image.Image:
     """单张图暗化 + 模糊作为背景"""
     img = Image.open(image_path).convert("RGBA")
@@ -269,6 +335,8 @@ def generate_cover(
         top_label = budget_labels[0] if budget_labels and len(budget_labels) > 0 else ""
         bottom_label = budget_labels[1] if budget_labels and len(budget_labels) > 1 else ""
         bg = make_vote_background(image_paths[0], image_paths[1], scheme["overlay"], top_label, bottom_label)
+    elif style == "before-after" and len(image_paths) >= 2:
+        bg = make_before_after_background(image_paths[0], image_paths[1], scheme["overlay"])
     elif style == "compare" and len(image_paths) >= 2:
         left_label = budget_labels[0] if budget_labels and len(budget_labels) > 0 else ""
         right_label = budget_labels[1] if budget_labels and len(budget_labels) > 1 else ""
