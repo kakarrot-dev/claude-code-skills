@@ -130,8 +130,9 @@ Top half: [方案A描述]. Bottom half: [方案B描述].
 ### 构图约束总则
 
 - **全局约束**（所有模式共享）：`All objects fully visible within frame, 5% safety margin from all edges`（桌面核心区）
+- **全局距离约束**：Camera must be positioned at least 150-180cm horizontal distance from desk front edge. Desk area should occupy 40-70% of frame area. Prohibit close-up framing where desk fills more than 80% of frame. Room must feel spacious with visible floor/ceiling/wall margins.
 - `front-wide` / `overhead-45`：严格全景，所有物件完整入画
-- `diagonal` / `doorframe`：桌面核心区完整，允许环境边缘元素裁切
+- `diagonal` / `doorframe`：桌面核心区完整，允许环境边缘元素裁切。Must show at least 50cm foreground space for depth. Full desk setup must be visible, not close-up partial view.
 - `split-ab`：两个半区各自独立约束
 - **6 张图至少 2 种不同构图**（由 plan 保证）
 
@@ -139,7 +140,7 @@ Top half: [方案A描述]. Bottom half: [方案B描述].
 
 **所有物件必须完整入画，禁止任何物体被画面边缘裁切。**
 
-- **椅子**：必须完整可见（至少椅背+扶手+坐垫），不能只露出椅背顶部或被桌面遮挡大半
+- **椅子**：`front-wide` 模式必须完整可见（至少椅背+扶手+坐垫）；`overhead-45` 模式允许仅显示椅背上方部分（俯拍角度几何限制）
 - **音箱**：左右两只必须完整可见，不能被画面边缘切掉一半
 - **显示器**：双屏必须完整可见，不能有任何一边被裁切
 - **桌面**：桌面左右两端必须在画面内，不能超出画幅
@@ -157,7 +158,7 @@ Top half: [方案A描述]. Bottom half: [方案B描述].
 VERTICAL PORTRAIT, 1080x1440 pixels, 3:4 aspect ratio.
 Editorial desk setup photography, [风格名] aesthetic.
 All objects fully visible within frame, no objects cropped by image edges, 5% safety margin from all edges.
-Dual monitors must be identical model with matching thin bezels, same bezel color. A visible computer host (Mac mini, MacBook on stand, or PC tower) must be present.
+Exactly TWO monitors only (no more, no less), must be identical model with matching thin bezels, same bezel color. No triple monitor setup, no ultrawide plus secondary monitor. A visible computer host (Mac mini, MacBook on stand, or PC tower) must be present.
 ```
 
 **模块 1b：构图模式指令（从构图模式库动态切换）：**
@@ -326,7 +327,7 @@ Tier 3 品牌**不在提示词中使用品牌名**，改用视觉特征描述：
 ### 双模式生图执行
 
 ```bash
-python generate_image.py dual_prompts.md ./ --count 3 --prefix dual
+python3 generate_image.py dual_prompts.md ./ --count 3 --prefix dual
 ```
 
 - 每张生成 3 个变体
@@ -356,7 +357,7 @@ python generate_image.py dual_prompts.md ./ --count 3 --prefix dual
 ### 2. 调用 generate_image.py
 
 ```bash
-python generate_image.py prompts.md ./ --count 3
+python3 generate_image.py prompts.md ./ --count 3
 ```
 
 - 每张生成 **3 个版本**
@@ -366,7 +367,7 @@ python generate_image.py prompts.md ./ --count 3
 ### 3. 如需重生成某张
 
 ```bash
-python generate_image.py prompts.md ./ --index 3 --count 3
+python3 generate_image.py prompts.md ./ --index 3 --count 3
 ```
 
 仅重新生成第 3 张的 3 个版本。
@@ -378,11 +379,13 @@ python generate_image.py prompts.md ./ --index 3 --count 3
 - [ ] 是否有明显畸形（手指、物体变形）
 - [ ] 是否有文字乱码
 - [ ] 风格是否匹配 DNA
+- [ ] **显示器数量是否恰好为 2**（禁止三屏/超宽+侧屏/单屏）
 - [ ] 双屏边框颜色是否一致（禁止一黑一白）
 - [ ] 双屏是否都是窄边框/无边框
 - [ ] 所有物件是否完整入画（椅子/音箱/显示器/桌面/墙饰未被裁切）
 - [ ] 是否有可见的主机（Mac mini/MacBook/PC）
 - [ ] 白天场景台灯是否关闭（不发光）
 - [ ] 屏幕是否显示OS界面（非纯壁纸/黑屏）
+- [ ] **视角是否足够宽**（桌面不超过画面 80%，可见地板/天花板/墙壁留白）
 
 有问题的立即标记，后续 review 阶段处理。

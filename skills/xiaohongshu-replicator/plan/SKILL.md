@@ -24,7 +24,7 @@ description: 选题策划：三源查询（style-dna + design-library + item-lib
 
 **发布库路径：**
 ```
-/Users/kakarrot/Library/CloudStorage/OneDrive-个人/知识库/小红书发布库/
+/Users/kakarrot/Library/CloudStorage/OneDrive-个人/知识库/小红书/
 ```
 
 **扫描范围：** 读取发布库下所有 `*/plan.md` 文件，提取每篇笔记的：
@@ -82,7 +82,7 @@ description: 选题策划：三源查询（style-dna + design-library + item-lib
 
 ### Step 1：三源查询
 
-**知识库路径：** `/Users/kakarrot/Library/CloudStorage/OneDrive-个人/知识库/AI图像参考库/`
+**知识库路径：** `/Users/kakarrot/Library/CloudStorage/OneDrive-个人/知识库/AI图像创作/`
 
 依次读取三份知识资产：
 
@@ -274,6 +274,8 @@ description: 选题策划：三源查询（style-dna + design-library + item-lib
 - 机位：[正面稍俯视 15-25°，机位高度 140-160cm，水平偏幅 < 20°]
 - 色调微调：[暖/冷/中性]
 - 光线：[日光 / 暖光 / RGB]
+- **光线模式**：Light（日间/自然光主导）/ Night（夜间/人工光主导）
+- **双模式翻转目标**：[Light → Night / Night → Light]
 
 ---
 

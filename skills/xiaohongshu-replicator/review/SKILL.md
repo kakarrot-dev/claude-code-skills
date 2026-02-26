@@ -15,7 +15,7 @@ description: 审核选图：从18张候选中评估视觉质量、风格一致�
 - **note.md**（文案）
 - **prompts.md**（提示词，用于理解每张图的意图）
 
-## 3 维度评估
+## 4 维度评估
 
 ### 维度 1: 视觉质量
 
@@ -180,7 +180,7 @@ description: 审核选图：从18张候选中评估视觉质量、风格一致�
 2. 针对性修改 `prompts.md` 中对应图的提示词
 3. 重新调用 generate_image.py：
    ```bash
-   python generate_image.py prompts.md ./ --index N --count 3
+   python3 generate_image.py prompts.md ./ --index N --count 3
    ```
 4. 重新审核修改后的图
 
@@ -194,7 +194,7 @@ Phase 5 生成 18 张双模式候选图后，进入双模式审核。
 - **原始 6 张选中图**（`image_1.png` ~ `image_6.png`，作为配对参照）
 - **dual_prompts.md**（翻转后的提示词）
 
-### 评估维度（在原 3 维度基础上增加配对一致性）
+### 评估维度（在原 4 维度基础上增加配对一致性）
 
 #### 维度 4: 配对一致性
 

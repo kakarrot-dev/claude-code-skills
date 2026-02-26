@@ -27,6 +27,7 @@ description: 小红书桌搭灵感图生成器，选题策划 → 文案生成 �
 - 文案定位为「灵感推荐 / 方案种草」，不用第一人称
 - 所有推荐产品必须**真实可购买**
 - 发布时必须勾选「AI辅助创作」标识
+- 子 skill 不通过 Skill tool 嵌套调用，而是直接读取对应 `子skill/SKILL.md` 文件并在当前上下文中就地执行
 
 ---
 
@@ -38,7 +39,7 @@ description: 小红书桌搭灵感图生成器，选题策划 → 文案生成 �
 
 读取风格库目录：
 ```
-/Users/kakarrot/Library/CloudStorage/OneDrive-个人/知识库/AI图像参考库/clusters/
+/Users/kakarrot/Library/CloudStorage/OneDrive-个人/知识库/AI图像创作/clusters/
 ```
 
 列出所有子目录名称作为可用风格：
@@ -138,7 +139,7 @@ Phase 8: 打包输出 + 自动归档
 
 ### Phase 1：选题策划
 
-调用 `xiaohongshu-replicator:plan`，传入：
+读取 `plan/SKILL.md`，按其流程就地执行。传入：
 - 风格名称
 - 预算范围
 - 目标人群
@@ -150,14 +151,14 @@ plan 执行三源查询（style-dna.md + design-library.md + item-library.md）�
 
 ### Phase 2：文案生成
 
-调用 `xiaohongshu-replicator:copy`，传入：
+读取 `copy/SKILL.md`，按其流程就地执行。传入：
 - 选题方案（图组编排 + 产品推荐清单 + **营销策略指令**）
 
 产出 `note.md`（标题 + 正文 + 话题标签 + **评论区运营方案** + **私信话术**），展示给用户，**自动进入 Phase 3**。
 
 ### Phase 3：批量生图
 
-调用 `xiaohongshu-replicator:generate`，传入：
+读取 `generate/SKILL.md`，按其流程就地执行。传入：
 - plan 输出的每张图执行指令包（动态食谱）
 
 产出 `prompts.md` + 18 张候选图。
@@ -176,7 +177,7 @@ plan 执行三源查询（style-dna.md + design-library.md + item-library.md）�
 
 ### Phase 4：审核选图
 
-调用 `xiaohongshu-replicator:review`，传入：
+读取 `review/SKILL.md`，按其流程就地执行。传入：
 - 18 张候选图
 - note.md
 - prompts.md
@@ -212,7 +213,7 @@ plan 执行三源查询（style-dna.md + design-library.md + item-library.md）�
 4. 输出 `dual_prompts.md`
 5. 调用 generate_image.py 生成候选图：
    ```bash
-   python generate_image.py dual_prompts.md ./ --count 3 --prefix dual
+   python3 generate_image.py dual_prompts.md ./ --count 3 --prefix dual
    ```
 6. 产出 18 张双模式候选图（`dual_N_vM.png`）
 
@@ -230,7 +231,7 @@ plan 执行三源查询（style-dna.md + design-library.md + item-library.md）�
 
 ### Phase 6：双模式审核
 
-调用 `xiaohongshu-replicator:review`（双模式审核流程），传入：
+读取 `review/SKILL.md`（双模式审核流程），按其流程就地执行。传入：
 - 18 张双模式候选图
 - 原始 6 张选中图（配对参照）
 - dual_prompts.md
@@ -262,7 +263,7 @@ plan 执行三源查询（style-dna.md + design-library.md + item-library.md）�
 
 ### Phase 7：封面合成
 
-调用 `xiaohongshu-replicator:cover`，执行：
+读取 `cover/SKILL.md`，按其流程就地执行：
 
 1. 从 note.md 提取主标题、副标题、标签词
 2. 用推荐的 6 张配图作为网格背景
@@ -271,7 +272,7 @@ plan 执行三源查询（style-dna.md + design-library.md + item-library.md）�
 产出 `cover_v1.png` / `cover_v2.png` / `cover_v3.png`。
 
 ```bash
-python generate_cover.py \
+python3 generate_cover.py \
   --images [6张推荐图路径] \
   --title "主标题" --subtitle "副标题" \
   --tags "标签1" "标签2" \
@@ -281,7 +282,7 @@ python generate_cover.py \
 
 **预算分级模式：**
 ```bash
-python generate_cover.py \
+python3 generate_cover.py \
   --images [低预算最佳图] [高预算最佳图] \
   --title "主标题" --subtitle "副标题" \
   --tags "标签1" "标签2" \
@@ -346,10 +347,11 @@ v3: 赛博方案（青色标签）
 
 ## 归档
 
-打包完成后自动归档到：
+打包完成后，工作目录即为最终归档目录（无需移动）：
 ```
-知识库/小红书发布库/YYYY-MM-DD-{风格}{人群}桌搭/
+/Users/kakarrot/Library/CloudStorage/OneDrive-个人/知识库/小红书/YYYY-MM-DD-{风格名}{人群}桌搭/
 ```
+归档文件清单：cover.png / note.md / prompts.md / dual_prompts.md / review.md / plan.md / image_*_light.png / image_*_night.png
 
 ---
 
@@ -362,5 +364,6 @@ v3: 赛博方案（青色标签）
 | design-library.md 不存在 | 提示用户先运行 `/style-dna-builder` 生成全局设计模式库 |
 | item-library.md 不存在 | 提示用户先运行 `/style-dna-builder` 生成全局物品库 |
 | Poe API 失败 | 保存 prompts.md，提示用户手动生成图片后继续 |
+| generate_cover.py 不存在或报错 | 提示用户「封面脚本不可用，请手动制作封面，参考 cover/SKILL.md 的排版规范」|
 | 用户要求重新生成某张图 | 调用 `generate_image.py --index N --count 3` 仅重生成该图 |
 | 所有版本都不合格 | review 阶段标记需重生成，给出提示词调整建议 |

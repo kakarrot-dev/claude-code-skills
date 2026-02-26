@@ -150,7 +150,7 @@ description: 封面生成：基于笔记文案和配图，生成带文字排版�
 
 **调用方式：**
 ```bash
-python generate_cover.py \
+python3 generate_cover.py \
   --images [低预算图路径] [高预算图路径] \
   --title "主标题" --subtitle "副标题" \
   --tags "标签1" "标签2" \
@@ -201,7 +201,7 @@ python generate_cover.py \
 
 **调用方式：**
 ```bash
-python generate_cover.py \
+python3 generate_cover.py \
   --images [方案A图] [方案B图] \
   --title "主标题" --subtitle "副标题" \
   --tags "标签1" "标签2" \
@@ -243,7 +243,7 @@ python generate_cover.py \
 
 **调用方式：**
 ```bash
-python generate_cover.py \
+python3 generate_cover.py \
   --images [night版图路径] [light版图路径] \
   --title "主标题" --subtitle "副标题" \
   --tags "标签1" "标签2" \
@@ -280,7 +280,7 @@ python generate_cover.py \
 调用 `generate_cover.py`：
 
 ```bash
-python generate_cover.py \
+python3 generate_cover.py \
   --images image_1.png image_2.png ... \
   --title "主标题" \
   --subtitle "副标题" \
