@@ -56,6 +56,30 @@ description: 选题策划：三源查询（style-dna + design-library + item-lib
 5. **装饰物品** — 挂画内容、摆件类型、绿植品种换新
 6. **空间布局** — 信息密度、前景/背景关系变化
 
+### Step 0.5：营销策略映射
+
+**目的：** 根据内容角色 + 目标人群，映射本次笔记的文案策略、构图策略和封面策略，写入 plan.md 供下游 copy/generate/cover 消费。
+
+**映射表：**
+
+| 内容角色 | 推荐钩子类型 | 推荐内容结构 | 推荐构图分配（6 张） | 封面类型 |
+|---|---|---|---|---|
+| 风格合集 | 身份标签 + 场景代入 | 场景展示型 | 3 front-wide + 2 overhead-45 + 1 diagonal | grid / vote |
+| 预算分级 | 损失厌恶 + 避坑警示 | 误区方案型 | 2 front-wide(低) + 2 front-wide(高) + 2 overhead-45 | compare |
+| 氛围沉浸 | 情绪金句 + 年龄自嘲 | 情绪沉浸型 | 2 front-wide + 2 diagonal + 1 overhead-45 + 1 doorframe | single / before-after |
+| 单品种草 | 热点借势 + 选择困难 | 痛点解决型 | 3 front-wide + 2 overhead-45 + 1 diagonal | single / before-after |
+
+**情绪触发映射：**
+
+| 目标人群 | 核心情绪触发 | 适合钩子类型 |
+|---|---|---|
+| 程序员 | 风格焦虑→风格自信 / 效率提升 | 身份标签 + 损失厌恶 |
+| 游戏玩家 | 装备满配→空间满配 / 社交展示 | 热点借势 + 场景代入 |
+| 设计师 | 审美自我表达 / 专业空间 | 情绪金句 + 身份标签 |
+| 大学生 | 性价比焦虑→超值方案 | 损失厌恶 + 避坑警示 |
+
+**执行：** 根据用户输入的「内容角色」和「目标人群」，从映射表中查找对应行，填写到 plan.md 输出的「营销策略指令」板块。
+
 ### Step 1：三源查询
 
 **知识库路径：** `/Users/kakarrot/Library/CloudStorage/OneDrive-个人/知识库/AI图像参考库/`
@@ -89,9 +113,10 @@ description: 选题策划：三源查询（style-dna + design-library + item-lib
 基于源 2 查询结果，为 6 张图分配设计模式：
 
 **构图分配：**
-- 6 张图选 2-3 种构图模式组合（避免 6 张全用同一构图）
-- 封面图（图 1）优先用「正面广角全景」或「中轴对称」
-- 收尾图（图 6）用与封面不同的构图增加变化
+- 读取 Step 0.5 的「构图分配」指令，为每张图分配对应的构图模式 ID
+- 构图模式 ID 映射到 generate skill 的构图模式库（front-wide / overhead-45 / diagonal / doorframe / split-ab）
+- 封面图（图 1）优先 front-wide 或 overhead-45
+- 6 张图至少使用 2 种不同构图模式
 
 **色彩锁定：**
 - 从 ★★★ 色彩体系获取 Prompt 色彩指令
@@ -204,6 +229,19 @@ description: 选题策划：三源查询（style-dna + design-library + item-lib
 
 ## 内容角色
 [角色名] — [标题方向]
+
+## 营销策略指令
+- **钩子类型**：[从映射表查得，如：身份标签 + 场景代入]
+- **内容结构**：[从映射表查得，如：场景展示型]
+- **构图分配**：
+  - image_1: [构图模式ID，如 front-wide]
+  - image_2: [如 overhead-45]
+  - image_3: [如 front-wide]
+  - image_4: [如 diagonal]
+  - image_5: [如 front-wide]
+  - image_6: [如 overhead-45]
+- **封面类型**：[从映射表查得，如 grid]
+- **情绪触发**：[从情绪映射表查得，如：风格焦虑→风格自信]
 
 ## 每张图执行指令包
 
