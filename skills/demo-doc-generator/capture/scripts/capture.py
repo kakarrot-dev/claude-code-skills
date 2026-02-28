@@ -167,13 +167,55 @@ def get_page_info(page):
     }""")
 
 
-def run_discover(url, output_path, viewport):
+def run_login(url, storage_state_path, timeout=120):
+    """登录模式：打开有头浏览器让用户手动登录，保存登录态"""
+    output = Path(storage_state_path)
+    output.parent.mkdir(parents=True, exist_ok=True)
+
+    from urllib.parse import urlparse
+    login_path = urlparse(url).path or "/"
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=False)
+        context = browser.new_context()
+        page = context.new_page()
+
+        print(f"正在打开页面: {url}")
+        page.goto(url, wait_until="networkidle", timeout=30000)
+
+        print("请在浏览器中完成登录操作...")
+        print(f"检测到离开 {login_path} 页面后自动保存登录态（超时 {timeout}s）")
+
+        # 等待 URL 从登录页变化
+        elapsed = 0
+        while elapsed < timeout:
+            current_path = urlparse(page.url).path
+            if current_path != login_path:
+                print(f"检测到页面跳转到: {page.url}")
+                page.wait_for_timeout(2000)  # 等待页面稳定
+                break
+            page.wait_for_timeout(1000)
+            elapsed += 1
+
+        if elapsed >= timeout:
+            print("超时，但仍尝试保存当前状态...")
+
+        context.storage_state(path=str(output))
+        print(f"登录态已保存到: {output}")
+
+        browser.close()
+
+
+def run_discover(url, output_path, viewport, storage_state=None):
     """探测模式：提取页面元素信息"""
     w, h = parse_viewport(viewport)
 
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
-        context = browser.new_context(viewport={"width": w, "height": h})
+        ctx_opts = {"viewport": {"width": w, "height": h}}
+        if storage_state and Path(storage_state).exists():
+            ctx_opts["storage_state"] = storage_state
+        context = browser.new_context(**ctx_opts)
         page = context.new_page()
 
         print(f"正在加载页面: {url}")
@@ -268,7 +310,7 @@ def remove_highlight(page, selector):
     }}""", selector)
 
 
-def run_capture(url, plan_path, output_dir, viewport):
+def run_capture(url, plan_path, output_dir, viewport, storage_state=None):
     """截图模式：按计划执行截图"""
     w, h = parse_viewport(viewport)
 
@@ -280,7 +322,10 @@ def run_capture(url, plan_path, output_dir, viewport):
 
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
-        context = browser.new_context(viewport={"width": w, "height": h})
+        ctx_opts = {"viewport": {"width": w, "height": h}}
+        if storage_state and Path(storage_state).exists():
+            ctx_opts["storage_state"] = storage_state
+        context = browser.new_context(**ctx_opts)
         page = context.new_page()
 
         print(f"正在加载页面: {url}")
@@ -514,11 +559,17 @@ def main():
     parser = argparse.ArgumentParser(description="Demo Doc Generator - 截图工具")
     subparsers = parser.add_subparsers(dest="command", help="运行模式")
 
+    # login 子命令
+    login_parser = subparsers.add_parser("login", help="打开浏览器手动登录并保存登录态")
+    login_parser.add_argument("--url", required=True, help="登录页面 URL")
+    login_parser.add_argument("--storage-state", default="./screenshots/auth.json", help="登录态保存路径")
+
     # discover 子命令
     discover_parser = subparsers.add_parser("discover", help="探测页面元素")
     discover_parser.add_argument("--url", required=True, help="目标页面 URL")
     discover_parser.add_argument("--output", default="./discovery.json", help="输出文件路径")
     discover_parser.add_argument("--viewport", default="1440x900", help="视口尺寸 (宽x高)")
+    discover_parser.add_argument("--storage-state", default=None, help="登录态文件路径")
 
     # capture 子命令
     capture_parser = subparsers.add_parser("capture", help="执行截图计划")
@@ -526,13 +577,16 @@ def main():
     capture_parser.add_argument("--plan", required=True, help="截图计划 JSON 文件")
     capture_parser.add_argument("--output", default="./screenshots", help="输出目录")
     capture_parser.add_argument("--viewport", default="1440x900", help="视口尺寸 (宽x高)")
+    capture_parser.add_argument("--storage-state", default=None, help="登录态文件路径")
 
     args = parser.parse_args()
 
-    if args.command == "discover":
-        run_discover(args.url, args.output, args.viewport)
+    if args.command == "login":
+        run_login(args.url, args.storage_state)
+    elif args.command == "discover":
+        run_discover(args.url, args.output, args.viewport, args.storage_state)
     elif args.command == "capture":
-        run_capture(args.url, args.plan, args.output, args.viewport)
+        run_capture(args.url, args.plan, args.output, args.viewport, args.storage_state)
     else:
         parser.print_help()
         sys.exit(1)
