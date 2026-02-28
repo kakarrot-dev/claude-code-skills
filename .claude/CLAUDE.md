@@ -75,6 +75,14 @@
   - `style-dna-builder:analyze-aesthetics` - 设计美学：情绪+色彩体系+空间美学
   - `style-dna-builder:cluster` - 聚类 + 写入三份知识资产
 
+**9. demo-doc-generator** (`/demo-doc-generator`)
+- 前端 Demo 文档生成器
+- 对任何 localhost 前端页面进行自动探测、分层截图、文档生成
+- 包含 3 个子 skill：
+  - `demo-doc-generator:capture` - 页面探测 + 分层截图
+  - `demo-doc-generator:product-spec` - 产品文档生成（业务流程图 + 数据流转图）
+  - `demo-doc-generator:user-guide` - 用户操作说明生成（Step by Step）
+
 ### Skills 使用指南
 
 #### AI 创作工具
@@ -85,6 +93,12 @@
 | `video-prompt-generator` | 需要生成 AI 视频 | 图片 + 场景描述 | Kling/Sora 视频提示词 |
 | `xiaohongshu-replicator` | 1:1仿写复刻小红书笔记 | 参考笔记文件夹 | note.md + 配图 |
 | `style-dna-builder` | 从参考图学习设计风格 | inbox/ 参考图 | design-library + item-library + style-dna |
+
+#### 文档生成工具
+
+| Skill | 使用场景 | 输入 | 输出 |
+|-------|---------|------|------|
+| `demo-doc-generator` | 从前端Demo生成产品文档和用户手册 | localhost URL | 截图 + 产品文档 + 用户指南 |
 
 #### 产品开发工具
 
@@ -215,6 +229,22 @@ skillsets/
 │       └── archive/
 │           ├── skill.json
 │           └── SKILL.md
+├── demo-doc-generator/            # 前端Demo文档生成器
+│   ├── skill.json
+│   ├── SKILL.md
+│   ├── setup.sh
+│   ├── capture/
+│   │   ├── skill.json
+│   │   ├── SKILL.md
+│   │   └── scripts/
+│   │       ├── capture.py
+│   │       └── requirements.txt
+│   ├── product-spec/
+│   │   ├── skill.json
+│   │   └── SKILL.md
+│   └── user-guide/
+│       ├── skill.json
+│       └── SKILL.md
 └── docs/                              # 文档目录
     └── plans/                         # 设计文档
         ├── YYYY-MM-DD-{skill-name}-design.md
