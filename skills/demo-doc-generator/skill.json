@@ -1,0 +1,4 @@
+{
+  "name": "demo-doc-generator",
+  "description": "前端Demo文档生成器（主入口），页面探测 → 分层截图 → 产品文档 + 用户操作说明，可对任何 localhost 前端页面使用"
+}
