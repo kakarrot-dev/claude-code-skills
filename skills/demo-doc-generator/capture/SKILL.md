@@ -23,7 +23,7 @@ description: 页面探测与分层截图：访问本地页面 → 识别可交�
 ```bash
 python3 {skill_dir}/capture/scripts/capture.py discover \
   --url {url} \
-  --output {project_dir}/screenshots/discovery.json \
+  --output {project_dir}/demo-docs/screenshots/discovery.json \
   --viewport 1440x900
 ```
 
@@ -125,8 +125,8 @@ python3 {skill_dir}/capture/scripts/capture.py discover \
 ```bash
 python3 {skill_dir}/capture/scripts/capture.py capture \
   --url {url} \
-  --plan {project_dir}/screenshots/plan.json \
-  --output {project_dir}/screenshots \
+  --plan {project_dir}/demo-docs/screenshots/plan.json \
+  --output {project_dir}/demo-docs/screenshots \
   --viewport 1440x900
 ```
 
@@ -142,7 +142,7 @@ python3 {skill_dir}/capture/scripts/capture.py capture \
 ## 输出产物
 
 ```
-{project_dir}/screenshots/
+{project_dir}/demo-docs/screenshots/
 ├── overview/              全局截图
 ├── elements/              元素标注截图
 ├── interactions/          交互前后截图

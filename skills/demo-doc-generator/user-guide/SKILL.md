@@ -29,12 +29,12 @@ description: 用户操作说明生成：基于截图和 manifest.json 生成面�
 
 ## 输入
 
-- `{project_dir}/screenshots/manifest.json` — 截图清单
-- `{project_dir}/screenshots/` — 截图目录
+- `{project_dir}/demo-docs/screenshots/manifest.json` — 截图清单
+- `{project_dir}/demo-docs/screenshots/` — 截图目录
 
 ## 输出
 
-- `{project_dir}/docs/user-guide.md`
+- `{project_dir}/demo-docs/user-guide.md`
 
 ## 文档结构
 
@@ -56,7 +56,7 @@ description: 用户操作说明生成：基于截图和 manifest.json 生成面�
 >
 > 在这里你可以切换不同的功能模块。
 >
-> ![导航栏](../screenshots/overview/module-nav-region.png)
+> ![导航栏](./screenshots/overview/module-nav-region.png)
 
 每个区域 2-3 句话，不要过度展开。
 
@@ -72,11 +72,11 @@ description: 用户操作说明生成：基于截图和 manifest.json 生成面�
 
 **Step 1:** {操作描述，口语化}
 
-![Step 1](../screenshots/flows/xxx/step-01-xxx.png)
+![Step 1](./screenshots/flows/xxx/step-01-xxx.png)
 
 **Step 2:** {操作描述}
 
-![Step 2](../screenshots/flows/xxx/step-02-xxx.png)
+![Step 2](./screenshots/flows/xxx/step-02-xxx.png)
 
 ...
 
@@ -100,7 +100,7 @@ description: 用户操作说明生成：基于截图和 manifest.json 生成面�
 
 A: 解答。{如果相关，配截图}
 
-![](../screenshots/elements/xxx.png)
+![](./screenshots/elements/xxx.png)
 
 **常见问题方向：**
 - 按钮点不了 / 变灰了怎么办？→ 检查前置条件
@@ -134,5 +134,5 @@ A: 解答。{如果相关，配截图}
 5. 按上述文档结构组织内容
 6. 确保每个操作步骤都配了截图
 7. 生成 FAQ（基于对功能的理解预测常见问题）
-8. 输出到 `docs/user-guide.md`
+8. 输出到 `demo-docs/user-guide.md`
 9. 展示文档摘要（任务列表 + FAQ 数量 + 字数统计）

@@ -37,7 +37,7 @@ description: 前端Demo文档生成器（主入口），页面探测 → 分层�
 
 ### Step 2: 检查已有截图
 
-检查当前项目目录下是否已有 `screenshots/manifest.json`：
+检查当前项目目录下是否已有 `demo-docs/screenshots/manifest.json`：
 
 - **有 manifest.json** → 用 `AskUserQuestion` 询问：
   - 基于已有截图生成文档（跳过截图阶段）
@@ -112,7 +112,7 @@ description: 前端Demo文档生成器（主入口），页面探测 → 分层�
 ```
 截图完成:
 · 实际截图: N 张
-· 输出目录: screenshots/
+· 输出目录: demo-docs/screenshots/
 · manifest.json 已生成
 ```
 
@@ -121,9 +121,9 @@ description: 前端Demo文档生成器（主入口），页面探测 → 分层�
 如果用户选择了生成产品文档：
 
 1. 读取 `product-spec/SKILL.md`
-2. 读取 `screenshots/manifest.json`
+2. 读取 `demo-docs/screenshots/manifest.json`
 3. 逐一阅读相关截图（使用 Read 工具读取图片）
-4. 按 SKILL.md 中定义的文档结构生成 `docs/product-spec.md`
+4. 按 SKILL.md 中定义的文档结构生成 `demo-docs/product-spec.md`
 5. 展示文档摘要
 
 ### 阶段 3: 用户操作说明生成
@@ -131,9 +131,9 @@ description: 前端Demo文档生成器（主入口），页面探测 → 分层�
 如果用户选择了生成用户操作说明：
 
 1. 读取 `user-guide/SKILL.md`
-2. 读取 `screenshots/manifest.json`（复用已读取的数据）
+2. 读取 `demo-docs/screenshots/manifest.json`（复用已读取的数据）
 3. 逐一阅读相关截图
-4. 按 SKILL.md 中定义的文档结构生成 `docs/user-guide.md`
+4. 按 SKILL.md 中定义的文档结构生成 `demo-docs/user-guide.md`
 5. 展示文档摘要
 
 ### 完成
@@ -141,9 +141,9 @@ description: 前端Demo文档生成器（主入口），页面探测 → 分层�
 展示最终摘要：
 ```
 文档生成完成!
-· 截图: screenshots/ ({N} 张)
-· 产品文档: docs/product-spec.md ({X} 字)
-· 用户指南: docs/user-guide.md ({Y} 字)
+· 截图: demo-docs/screenshots/ ({N} 张)
+· 产品文档: demo-docs/product-spec.md ({X} 字)
+· 用户指南: demo-docs/user-guide.md ({Y} 字)
 ```
 
 ## 增量更新
@@ -161,5 +161,4 @@ description: 前端Demo文档生成器（主入口），页面探测 → 分层�
 - 首次使用前需运行 `setup.sh` 安装 Playwright 和 Chromium
 - 确保目标页面的本地开发服务已启动
 - 截图基于 headless 浏览器，不会弹出窗口
-- 截图输出到当前项目的 `screenshots/` 目录
-- 文档输出到当前项目的 `docs/` 目录
+- 截图和文档统一输出到当前项目的 `demo-docs/` 目录
