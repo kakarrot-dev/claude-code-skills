@@ -63,16 +63,56 @@ def discover_elements(page):
 
                 // 生成唯一选择器
                 const genSelector = (el) => {
-                    if (el.id) return `#${el.id}`;
+                    // 优先使用稳定属性
+                    if (el.id) return `#${CSS.escape(el.id)}`;
                     if (el.getAttribute('data-testid')) return `[data-testid="${el.getAttribute('data-testid')}"]`;
+                    if (el.getAttribute('data-cy')) return `[data-cy="${el.getAttribute('data-cy')}"]`;
                     if (el.getAttribute('name')) return `${el.tagName.toLowerCase()}[name="${el.getAttribute('name')}"]`;
 
-                    let path = el.tagName.toLowerCase();
-                    if (el.className && typeof el.className === 'string') {
-                        const cls = el.className.trim().split(/\\s+/).slice(0, 2).join('.');
-                        if (cls) path += '.' + cls;
-                    }
-                    return path;
+                    // 构建从根到元素的完整路径，确保唯一性
+                    const buildPath = (node) => {
+                        const segments = [];
+                        let current = node;
+                        while (current && current !== document.body && current !== document.documentElement) {
+                            let seg = current.tagName.toLowerCase();
+
+                            // 尝试用 class 缩短路径
+                            if (current.className && typeof current.className === 'string') {
+                                const cls = current.className.trim().split(/\\s+/).filter(c => !c.match(/^(active|hover|focus|selected|open|show|hidden|disabled)/)).slice(0, 2).join('.');
+                                if (cls) {
+                                    const candidate = seg + '.' + cls;
+                                    if (document.querySelectorAll(candidate).length === 1) {
+                                        segments.unshift(candidate);
+                                        return segments.join(' > ');
+                                    }
+                                    seg = candidate;
+                                }
+                            }
+
+                            // 加 nth-of-type 保证同级唯一
+                            const parent = current.parentElement;
+                            if (parent) {
+                                const siblings = Array.from(parent.children).filter(c => c.tagName === current.tagName);
+                                if (siblings.length > 1) {
+                                    const idx = siblings.indexOf(current) + 1;
+                                    seg += `:nth-of-type(${idx})`;
+                                }
+                            }
+
+                            segments.unshift(seg);
+
+                            // 检查当前路径是否已唯一
+                            const fullPath = segments.join(' > ');
+                            if (document.querySelectorAll(fullPath).length === 1) {
+                                return fullPath;
+                            }
+
+                            current = parent;
+                        }
+                        return segments.join(' > ');
+                    };
+
+                    return buildPath(el);
                 };
 
                 // 判断交互类型
@@ -310,7 +350,7 @@ def remove_highlight(page, selector):
     }}""", selector)
 
 
-def run_capture(url, plan_path, output_dir, viewport, storage_state=None):
+def run_capture(url, plan_path, output_dir, viewport, storage_state=None, page_name=None):
     """截图模式：按计划执行截图"""
     w, h = parse_viewport(viewport)
 
@@ -384,7 +424,7 @@ def run_capture(url, plan_path, output_dir, viewport, storage_state=None):
                     "text": item.get("text", ""),
                     "interactionType": item.get("interactionType", ""),
                     "region": item.get("region", ""),
-                    "screenshots": [f"elements/{hl_file}"]
+                    "screenshots": [{"name": "highlight", "path": f"elements/{hl_file}"}]
                 }
 
                 # 状态截图
@@ -403,12 +443,16 @@ def run_capture(url, plan_path, output_dir, viewport, storage_state=None):
 
                         page.wait_for_timeout(500)
                         take_screenshot(page, selector, elements_dir / state_file, f"状态: {state_name}")
-                        manifest_entry["screenshots"].append(f"elements/{state_file}")
+                        manifest_entry["screenshots"].append({"name": state_name, "path": f"elements/{state_file}"})
 
                         # 恢复状态
                         if action in ["hover", "focus"]:
                             page.mouse.move(0, 0)
                             page.evaluate("document.activeElement?.blur()")
+                        elif action == "click":
+                            # click 可能触发弹窗/导航/状态变化，重新加载页面恢复
+                            page.goto(url, wait_until="networkidle", timeout=30000)
+                            page.wait_for_timeout(1000)
 
                 manifest_entries.append(manifest_entry)
 
@@ -457,10 +501,10 @@ def run_capture(url, plan_path, output_dir, viewport, storage_state=None):
                     "text": item.get("text", ""),
                     "action": action,
                     "description": item.get("description", ""),
-                    "screenshots": {
-                        "before": f"interactions/{before_file}",
-                        "after": f"interactions/{after_file}"
-                    }
+                    "screenshots": [
+                        {"name": "before", "path": f"interactions/{before_file}"},
+                        {"name": "after", "path": f"interactions/{after_file}"}
+                    ]
                 })
 
                 # 尝试恢复页面状态（重新加载）
@@ -528,8 +572,14 @@ def run_capture(url, plan_path, output_dir, viewport, storage_state=None):
                 })
 
         # ── 写入 manifest.json ──
+        # 多页面模式下为每个 entry 标注来源页面
+        if page_name:
+            for entry in manifest_entries:
+                entry["page"] = page_name
+
         manifest = {
             "url": url,
+            "pageName": page_name,
             "viewport": f"{w}x{h}",
             "capturedAt": time.strftime("%Y-%m-%d %H:%M:%S"),
             "entries": manifest_entries
@@ -578,6 +628,7 @@ def main():
     capture_parser.add_argument("--output", default="./screenshots", help="输出目录")
     capture_parser.add_argument("--viewport", default="1440x900", help="视口尺寸 (宽x高)")
     capture_parser.add_argument("--storage-state", default=None, help="登录态文件路径")
+    capture_parser.add_argument("--page-name", default=None, help="页面名称，多页面模式下用于标注 manifest entry 来源")
 
     args = parser.parse_args()
 
@@ -586,7 +637,7 @@ def main():
     elif args.command == "discover":
         run_discover(args.url, args.output, args.viewport, args.storage_state)
     elif args.command == "capture":
-        run_capture(args.url, args.plan, args.output, args.viewport, args.storage_state)
+        run_capture(args.url, args.plan, args.output, args.viewport, args.storage_state, args.page_name)
     else:
         parser.print_help()
         sys.exit(1)

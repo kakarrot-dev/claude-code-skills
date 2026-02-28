@@ -27,15 +27,51 @@ description: 前端Demo文档生成器（主入口），页面探测 → 分层�
 
 ### Step 1: 确定 URL
 
+支持单页面和多页面两种模式。
+
 如果用户在调用时传入了 URL（如 `/demo-doc-generator http://localhost:3000`），直接使用。
 
-否则，询问用户：
+否则，用 `AskUserQuestion` 询问：
 
+- 单页面模式 — 只截一个页面
+- 多页面模式 — 截多个页面/路由（适合 SPA 应用）
+
+**单页面模式：** 用户提供一个 URL。
+
+**多页面模式：** 用户提供多个 URL（逐行输入），例如：
 ```
-请提供要生成文档的页面 URL（如 http://localhost:3000）
+http://localhost:3000/
+http://localhost:3000/dashboard
+http://localhost:3000/settings
 ```
 
-### Step 2: 检查已有截图
+多页面模式下的执行策略：
+- 每个 URL 独立执行阶段 0（探测）和阶段 1（截图）
+- 截图输出到各自的子目录：`demo-docs/screenshots/{page-name}/`（page-name 取 URL path，`/` 对应 `index`）
+- manifest.json 合并所有页面的 entries，每个 entry 额外增加 `"page"` 字段标注来源页面
+- 文档生成阶段（阶段 2、3）读取合并后的 manifest，按页面分节组织内容
+
+### Step 2: 检查是否需要登录
+
+用 `AskUserQuestion` 询问用户：
+
+- 页面无需登录，直接访问（默认）
+- 页面需要登录（将打开浏览器窗口让你手动登录）
+
+如果用户选择"需要登录"：
+
+1. 执行登录命令：
+```bash
+{skill_dir}/.venv/bin/python3 {skill_dir}/capture/scripts/capture.py login \
+  --url {url} \
+  --storage-state {project_dir}/demo-docs/screenshots/auth.json
+```
+
+2. 脚本会打开有头浏览器，用户手动完成登录
+3. 检测到页面跳转后自动保存登录态到 `auth.json`
+4. 后续所有 discover / capture 命令都需要加上 `--storage-state {project_dir}/demo-docs/screenshots/auth.json` 参数
+
+### Step 3: 检查已有截图
 
 检查当前项目目录下是否已有 `demo-docs/screenshots/manifest.json`：
 
@@ -45,7 +81,7 @@ description: 前端Demo文档生成器（主入口），页面探测 → 分层�
 
 - **无 manifest.json** → 直接进入截图阶段
 
-### Step 3: 确定输出内容
+### Step 4: 确定输出内容
 
 用 `AskUserQuestion` 询问要生成哪些文档：
 - 全部生成（产品文档 + 用户操作说明）
@@ -146,15 +182,9 @@ description: 前端Demo文档生成器（主入口），页面探测 → 分层�
 · 用户指南: demo-docs/user-guide.md ({Y} 字)
 ```
 
-## 增量更新
+## 重新截图
 
-当检测到已有 `manifest.json` 且用户选择重新截图时：
-
-1. 重新执行页面探测
-2. 与旧 manifest 对比，找出新增/删除/变化的元素
-3. 只对变化部分重新截图
-4. 合并 manifest
-5. 重新生成文档
+当检测到已有 `manifest.json` 且用户选择重新截图时，会**完整重新执行**截图流程（覆盖已有截图和 manifest），然后重新生成文档。
 
 ## 注意事项
 

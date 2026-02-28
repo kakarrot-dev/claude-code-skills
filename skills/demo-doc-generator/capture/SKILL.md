@@ -13,6 +13,10 @@ description: 页面探测与分层截图：访问本地页面 → 识别可交�
 
 截图脚本: `skills/demo-doc-generator/capture/scripts/capture.py`
 
+**`{skill_dir}` 获取方式：** 此 SKILL.md 文件所在目录的上一级，即 `skills/demo-doc-generator`。Claude 在执行时，根据此 SKILL.md 的实际加载路径推导。例如，如果 SKILL.md 位于 `/Users/xxx/Developer/skillsets/skills/demo-doc-generator/capture/SKILL.md`，则 `{skill_dir}` = `/Users/xxx/Developer/skillsets/skills/demo-doc-generator`。
+
+**`{project_dir}` 获取方式：** 用户当前工作目录（即 Claude Code 的 cwd）。
+
 ## 执行流程
 
 ### 阶段 A: 页面探测
@@ -21,10 +25,11 @@ description: 页面探测与分层截图：访问本地页面 → 识别可交�
 
 **执行:**
 ```bash
-python3 {skill_dir}/capture/scripts/capture.py discover \
+{skill_dir}/.venv/bin/python3 {skill_dir}/capture/scripts/capture.py discover \
   --url {url} \
   --output {project_dir}/demo-docs/screenshots/discovery.json \
-  --viewport 1440x900
+  --viewport 1440x900 \
+  [--storage-state {project_dir}/demo-docs/screenshots/auth.json]  # 如果用户在 Step 2 中执行了登录
 ```
 
 **输出:** `discovery.json`，包含页面上所有可交互元素的结构化信息
@@ -71,7 +76,9 @@ python3 {skill_dir}/capture/scripts/capture.py discover \
 
 #### B4: 输出截图计划
 
-生成截图计划 JSON 文件（`plan.json`），结构如下：
+将分析结果组织为截图计划 JSON，**使用 Write 工具写入到 `{project_dir}/demo-docs/screenshots/plan.json`**。
+
+结构如下：
 
 ```json
 {
@@ -123,11 +130,12 @@ python3 {skill_dir}/capture/scripts/capture.py discover \
 
 **执行:**
 ```bash
-python3 {skill_dir}/capture/scripts/capture.py capture \
+{skill_dir}/.venv/bin/python3 {skill_dir}/capture/scripts/capture.py capture \
   --url {url} \
   --plan {project_dir}/demo-docs/screenshots/plan.json \
   --output {project_dir}/demo-docs/screenshots \
-  --viewport 1440x900
+  --viewport 1440x900 \
+  [--storage-state {project_dir}/demo-docs/screenshots/auth.json]  # 如果用户在 Step 2 中执行了登录
 ```
 
 ### 阶段 D: 结果确认
@@ -153,6 +161,23 @@ python3 {skill_dir}/capture/scripts/capture.py capture \
 ├── discovery.json         探测结果（中间产物）
 ├── plan.json              截图计划（中间产物）
 └── manifest.json          结构化截图清单（最终产物）
+```
+
+**manifest.json 中 screenshots 字段统一为数组格式：**
+
+```json
+"screenshots": [
+  {"name": "highlight", "path": "elements/btn-submit-highlight.png"},
+  {"name": "hover", "path": "elements/btn-submit-hover.png"}
+]
+```
+
+对于 interactions 类：
+```json
+"screenshots": [
+  {"name": "before", "path": "interactions/btn-submit-before.png"},
+  {"name": "after", "path": "interactions/btn-submit-after.png"}
+]
 ```
 
 ## 注意事项
