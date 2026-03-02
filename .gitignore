@@ -37,6 +37,10 @@ Temporary Items
 *.tmp
 *.bak
 
+# Python
+.venv/
+__pycache__/
+
 # Test outputs
 test-output/
 skills/douyin-content-analyzer/douyin_analysis/
