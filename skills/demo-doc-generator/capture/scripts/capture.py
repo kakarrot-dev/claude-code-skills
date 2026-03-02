@@ -78,7 +78,7 @@ def discover_elements(page):
 
                             // 尝试用 class 缩短路径
                             if (current.className && typeof current.className === 'string') {
-                                const cls = current.className.trim().split(/\\s+/).filter(c => !c.match(/^(active|hover|focus|selected|open|show|hidden|disabled)/)).slice(0, 2).join('.');
+                                const cls = current.className.trim().split(/\\s+/).filter(c => !c.match(/^(active|hover|focus|selected|open|show|hidden|disabled)/)).slice(0, 2).map(c => CSS.escape(c)).join('.');
                                 if (cls) {
                                     const candidate = seg + '.' + cls;
                                     if (document.querySelectorAll(candidate).length === 1) {
@@ -153,6 +153,72 @@ def discover_elements(page):
                     return 'main';
                 };
 
+                // 获取关联 label 文本
+                const getLabel = (el) => {
+                    // 1. <label for="id"> 关联
+                    if (el.id) {
+                        const label = document.querySelector(`label[for="${CSS.escape(el.id)}"]`);
+                        if (label) return label.textContent.trim().substring(0, 50);
+                    }
+                    // 2. 父级 <label> 包裹
+                    const parentLabel = el.closest('label');
+                    if (parentLabel) {
+                        const text = parentLabel.textContent.trim().substring(0, 50);
+                        const inputText = (el.value || el.textContent || '').trim();
+                        return text.replace(inputText, '').trim() || text;
+                    }
+                    // 3. aria-label
+                    if (el.getAttribute('aria-label')) return el.getAttribute('aria-label');
+                    // 4. placeholder 兜底
+                    return el.getAttribute('placeholder') || '';
+                };
+
+                // 字段分类
+                const getFieldCategory = (el) => {
+                    const type = (el.getAttribute('type') || '').toLowerCase();
+                    const name = (el.getAttribute('name') || '').toLowerCase();
+                    const autocomplete = (el.getAttribute('autocomplete') || '').toLowerCase();
+                    const placeholder = (el.getAttribute('placeholder') || '').toLowerCase();
+                    const label = getLabel(el).toLowerCase();
+                    const all = `${type} ${name} ${autocomplete} ${placeholder} ${label}`;
+
+                    if (type === 'password' || autocomplete.includes('password')) return 'password';
+                    if (type === 'email' || autocomplete.includes('email') || name.includes('email')) return 'email';
+                    if (type === 'tel' || /phone|tel|手机|电话|mobile/.test(all)) return 'phone';
+                    if (/username|用户名|账号|account/.test(all) && type !== 'password') return 'username';
+                    if (type === 'url') return 'url';
+                    if (type === 'number' || (el.getAttribute('inputmode') || '').toLowerCase() === 'numeric') return 'number';
+                    if (['date', 'datetime-local', 'time', 'month', 'week'].includes(type)) return 'date';
+                    if (/code|验证码|captcha|otp/.test(all)) return 'code';
+                    if (/身份证|idcard|id.?number|identity/.test(all)) return 'id_number';
+                    if (autocomplete.includes('address') || /地址|address/.test(all)) return 'address';
+                    if (/name|姓名|昵称|名称|real.?name/.test(all) && !/username|用户名|账号/.test(all)) return 'name';
+                    return 'generic';
+                };
+
+                // 获取输入框校验元数据
+                const getInputMeta = (el) => {
+                    const tag = el.tagName.toLowerCase();
+                    if (tag !== 'input' && tag !== 'textarea' && tag !== 'select') return null;
+
+                    return {
+                        inputType: (el.getAttribute('type') || (tag === 'textarea' ? 'textarea' : tag === 'select' ? 'select' : 'text')).toLowerCase(),
+                        name: el.getAttribute('name') || '',
+                        autocomplete: el.getAttribute('autocomplete') || '',
+                        label: getLabel(el),
+                        required: el.required || el.getAttribute('aria-required') === 'true',
+                        maxlength: el.maxLength > 0 && el.maxLength < 524288 ? el.maxLength : null,
+                        minlength: el.minLength > 0 ? el.minLength : null,
+                        pattern: el.getAttribute('pattern') || null,
+                        min: el.getAttribute('min') || null,
+                        max: el.getAttribute('max') || null,
+                        step: el.getAttribute('step') || null,
+                        title: el.getAttribute('title') || '',
+                        inputMode: el.getAttribute('inputmode') || '',
+                        fieldCategory: getFieldCategory(el)
+                    };
+                };
+
                 results.push({
                     tag: node.tagName.toLowerCase(),
                     type: (node.getAttribute('type') || '').toLowerCase(),
@@ -170,7 +236,8 @@ def discover_elements(page):
                         height: Math.round(rect.height)
                     },
                     disabled: node.disabled || node.getAttribute('aria-disabled') === 'true',
-                    visible: true
+                    visible: true,
+                    inputMeta: getInputMeta(node)
                 });
             }
         }
@@ -426,6 +493,10 @@ def run_capture(url, plan_path, output_dir, viewport, storage_state=None, page_n
                     "region": item.get("region", ""),
                     "screenshots": [{"name": "highlight", "path": f"elements/{hl_file}"}]
                 }
+
+                # 透传 inputMeta（如有）
+                if item.get("inputMeta"):
+                    manifest_entry["inputMeta"] = item["inputMeta"]
 
                 # 状态截图
                 if "states" in item:

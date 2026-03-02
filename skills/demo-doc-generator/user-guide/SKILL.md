@@ -84,6 +84,30 @@ description: 用户操作说明生成：基于截图和 manifest.json 生成面�
 
 ---
 
+**当步骤涉及输入框操作时（manifest entry 含 `inputMeta`），在截图后添加填写提示：**
+
+#### 如何{任务描述}
+
+**Step 1:** 填写{label}
+
+![Step 1](./screenshots/flows/xxx/step-01-fill-xxx.png)
+
+> 💡 {根据 inputMeta 生成的填写提示，1-2 条}
+
+**填写提示生成规则：**
+- `required=true` → "此项为必填，不能跳过"
+- `maxlength` 存在 → "最多输入 {maxlength} 个字符"
+- `fieldCategory=phone` → "请输入 11 位手机号码，以 1 开头"
+- `fieldCategory=password` → "建议包含大小写字母和数字，让密码更安全"
+- `fieldCategory=email` → "请输入有效的邮箱地址，如 name@example.com"
+- `fieldCategory=code` → "请查看手机/邮箱收到的验证码"
+- `fieldCategory=url` → "请输入完整网址，需以 http:// 或 https:// 开头"
+- `fieldCategory=id_number` → "请输入 18 位身份证号码"
+
+**约束：每个步骤最多 1-2 条提示，挑最相关的，不堆砌。**
+
+---
+
 **任务组织原则：**
 - 从 flows 中提取多步骤操作 → 每个 flow 对应一个"如何xxx"任务
 - 从 interactions 中提取单步操作 → 相关的合并为一个任务
@@ -111,6 +135,16 @@ A: 解答。{配相关截图}
 - 看到了 disabled 元素 → 按钮点不了 / 变灰了怎么办？
 - 看到了表单必填标记 → 保存失败怎么办？
 - 页面有多个入口/Tab → 找不到某个功能？
+
+**基于 inputMeta 的校验相关 FAQ（仅在 manifest 中存在对应 fieldCategory 时生成）：**
+- 存在 `required=true` 的字段 → Q: 提交时提示"请填写 XX"怎么办？
+- 存在 `fieldCategory=password` → Q: 密码要求是什么？/ 密码不够安全怎么办？
+- 存在 `fieldCategory=phone` → Q: 手机号格式不对怎么办？
+- 存在 `fieldCategory=email` → Q: 邮箱收不到验证邮件怎么办？
+- 存在 `fieldCategory=code` → Q: 验证码过期了怎么办？/ 收不到验证码？
+- 存在 `fieldCategory=name` 或 `username` → Q: 提示名称已存在怎么办？
+
+> 校验类 FAQ 与其他 FAQ 统一排序，总数仍控制在 3-5 条。不要因为有 inputMeta 就超额生成。
 
 生成 3-5 个 FAQ，宁少勿编。
 

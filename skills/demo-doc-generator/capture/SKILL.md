@@ -60,6 +60,7 @@ description: 页面探测与分层截图：访问本地页面 → 识别可交�
    - 主要操作按钮（提交/保存/确认）→ 必截，含前后对比
    - 导航/切换类（Tab/菜单）→ 必截，展示切换效果
    - 表单输入类（输入框/下拉/开关）→ 截聚焦态 + 错误态
+     - **如果 discovery.json 中该元素有 `inputMeta` 字段，须原样透传到 plan.json 的对应 element 中**
    - 辅助操作（重置/取消/关闭）→ 简单截一张
    - 重复性元素（列表中每行的按钮）→ 只截一个代表
 
@@ -97,6 +98,32 @@ description: 页面探测与分层截图：访问本地页面 → 识别可交�
       "states": [
         {"name": "hover", "action": "hover"},
         {"name": "disabled", "action": "none"}
+      ]
+    },
+    {
+      "name": "input-username",
+      "selector": "#username",
+      "text": "",
+      "interactionType": "input",
+      "region": "main-form",
+      "inputMeta": {
+        "inputType": "text",
+        "name": "username",
+        "autocomplete": "username",
+        "label": "用户名",
+        "required": true,
+        "maxlength": 20,
+        "minlength": 3,
+        "pattern": null,
+        "min": null,
+        "max": null,
+        "step": null,
+        "title": "",
+        "inputMode": "",
+        "fieldCategory": "username"
+      },
+      "states": [
+        {"name": "focus", "action": "focus"}
       ]
     }
   ],
@@ -178,6 +205,34 @@ description: 页面探测与分层截图：访问本地页面 → 识别可交�
   {"name": "before", "path": "interactions/btn-submit-before.png"},
   {"name": "after", "path": "interactions/btn-submit-after.png"}
 ]
+```
+
+**对于含 `inputMeta` 的元素，manifest.json 中透传该字段：**
+
+```json
+{
+  "category": "elements",
+  "name": "input-username",
+  "selector": "#username",
+  "text": "",
+  "interactionType": "input",
+  "region": "main-form",
+  "inputMeta": {
+    "inputType": "text",
+    "name": "username",
+    "autocomplete": "username",
+    "label": "用户名",
+    "required": true,
+    "maxlength": 20,
+    "minlength": 3,
+    "pattern": null,
+    "fieldCategory": "username"
+  },
+  "screenshots": [
+    {"name": "highlight", "path": "elements/input-username-highlight.png"},
+    {"name": "focus", "path": "elements/input-username-focus.png"}
+  ]
+}
 ```
 
 ## 注意事项
