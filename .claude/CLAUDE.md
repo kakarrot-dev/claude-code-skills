@@ -78,8 +78,11 @@
 **9. demo-doc-generator** (`/demo-doc-generator`)
 - 前端 Demo 文档生成器
 - 对任何 localhost 前端页面进行自动探测、分层截图、文档生成
-- 包含 3 个子 skill：
-  - `demo-doc-generator:capture` - 页面探测 + 分层截图
+- 支持三种输入源：localhost URL / Figma 设计稿 / 本地设计图
+- 支持增量更新：设计稿变更后只更新变化部分
+- 包含 4 个子 skill：
+  - `demo-doc-generator:capture` - 页面探测 + 分层截图（localhost 模式）
+  - `demo-doc-generator:figma-capture` - 设计稿结构提取 + 截图（Figma / 本地图片模式）
   - `demo-doc-generator:product-spec` - 产品文档生成（业务流程图 + 数据流转图）
   - `demo-doc-generator:user-guide` - 用户操作说明生成（Step by Step）
 
@@ -239,6 +242,9 @@ skillsets/
 │   │   └── scripts/
 │   │       ├── capture.py
 │   │       └── requirements.txt
+│   ├── figma-capture/             # 新增：Figma/本地图片模式
+│   │   ├── skill.json
+│   │   └── SKILL.md
 │   ├── product-spec/
 │   │   ├── skill.json
 │   │   └── SKILL.md
