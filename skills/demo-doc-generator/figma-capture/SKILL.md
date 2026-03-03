@@ -306,20 +306,57 @@ Figma MCP 未连接。请先执行以下配置：
 
 用 `AskUserQuestion` 让用户确认后执行。
 
-**D3: 执行截图**
+**D3: 预览截图并生成下载清单**
 
-对 plan.json 中的每个条目（排除 `changeType: "unchanged"`）：
+对 plan.json 中的每个条目（排除 `changeType: "unchanged"`），调用 `get_screenshot` 预览，同时记录每张截图的**期望保存路径**。
 
-1. **overview 截图：** 调用 `get_screenshot`，传入顶层 Frame 的 nodeId
-   - 保存到 `screenshots/overview/{frame-name}-full.png`
+预览完成后，先用 Bash 创建所有需要的目录：
 
-2. **elements 截图：** 调用 `get_screenshot`，传入组件的 nodeId
-   - 默认状态：保存到 `screenshots/elements/{element-name}.png`
-   - 如有 Variant 变体：逐个切换变体状态，分别截图
-     - 保存到 `screenshots/elements/{element-name}-{state}.png`
+```bash
+mkdir -p {project_dir}/demo-docs/screenshots/overview
+mkdir -p {project_dir}/demo-docs/screenshots/elements
+mkdir -p {project_dir}/demo-docs/screenshots/flows/{flow-name}
+```
 
-3. **flows 截图：** 调用 `get_screenshot`，传入每个步骤对应的 Frame/Variant nodeId
-   - 保存到 `screenshots/flows/{flow-name}/step-{NN}-{step-name}.png`
+然后向用户展示**截图下载清单**，格式如下：
+
+```
+📥 请下载以下截图到对应路径：
+
+全局截图：
+  1. {Frame 名称} → demo-docs/screenshots/overview/{frame-name}-full.png
+
+元素截图：
+  2. {元素名} → demo-docs/screenshots/elements/{element-name}.png
+  3. {元素名}-{状态} → demo-docs/screenshots/elements/{element-name}-{state}.png
+
+流程截图：
+  4. {步骤名} → demo-docs/screenshots/flows/{flow-name}/step-{NN}-{step-name}.png
+
+共 {N} 张，下载完成后请告诉我图片所在路径（如果路径与上述一致可直接说"已完成"）。
+```
+
+**提示规则：**
+- 每张截图标注序号，方便用户对照
+- 期望路径是建议，用户可以放在其他位置
+- 如果用户提供了不同的路径，后续 manifest 中使用用户实际提供的路径
+
+### ⏸ 确认节点: 等待用户下载截图
+
+用 `AskUserQuestion` 确认：
+
+- 已按清单下载到指定路径
+- 已下载但路径不同（请提供实际路径）
+- 部分截图跳过（请说明跳过哪些）
+
+**用户响应处理：**
+
+| 用户响应 | 处理方式 |
+|---------|---------|
+| "已完成" / 选择"已按清单下载" | 用 Glob 验证期望路径下文件是否存在，存在则继续 |
+| 提供了不同路径 | 更新对应条目的截图路径，继续 |
+| 提供了一个文件夹路径 | 用 Glob 扫描文件夹内图片，按文件名匹配清单条目，自动映射路径 |
+| 部分跳过 | 跳过的条目在 manifest 中标记 `"screenshots": []`，文档生成时该条目不插入截图 |
 
 ### Phase E: 输出 manifest.json
 
