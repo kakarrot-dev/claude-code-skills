@@ -1,6 +1,7 @@
 ---
 name: xiaohongshu-replicator:cover
-description: 封面生成：基于笔记文案和配图，生成带文字排版的高点击率封面图
+description: 基于笔记文案和配图生成带文字排版的高点击率封面图，支持多种封面模板。由主入口路由调用。
+user-invocable: false
 ---
 
 # 封面生成（Cover）

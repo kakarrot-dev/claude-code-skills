@@ -1,6 +1,7 @@
 ---
 name: xiaohongshu-replicator:generate
-description: 批量生图：消费plan输出的执行指令包，组装提示词，调用Poe API生成18张候选图
+description: 消费 plan 输出的执行指令包，组装提示词并调用 Poe API 批量生成候选配图。由主入口路由调用。
+user-invocable: false
 ---
 
 # 批量生图（Generate）

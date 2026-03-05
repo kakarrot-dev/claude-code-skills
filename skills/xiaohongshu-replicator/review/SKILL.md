@@ -1,6 +1,7 @@
 ---
 name: xiaohongshu-replicator:review
-description: 审核选图：从18张候选中评估视觉质量、风格一致性和产品自然度，推荐最佳6张发布组合
+description: 从候选图中评估视觉质量、风格一致性和产品自然度，推荐最佳发布组合。由主入口路由调用。
+user-invocable: false
 ---
 
 # 审核选图（Review）

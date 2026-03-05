@@ -1,6 +1,7 @@
 ---
 name: xiaohongshu-replicator:plan
-description: 选题策划：三源查询（style-dna + design-library + item-library）+ 动态食谱组装
+description: 执行选题策划，三源查询风格 DNA、设计库和物品库，组装每张图的动态执行食谱。由主入口路由调用。
+user-invocable: false
 ---
 
 # 选题策划（Plan）

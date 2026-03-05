@@ -1,6 +1,7 @@
 ---
 name: xiaohongshu-replicator:copy
-description: 文案生成：基于选题方案生成灵感推荐风格的小红书笔记文案
+description: 基于选题方案生成小红书起粉文案，遵循五节点规范和心理钩子体系。由主入口路由调用。
+user-invocable: false
 ---
 
 # 文案生成（Copy）
