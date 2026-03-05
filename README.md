@@ -9,7 +9,7 @@ skillsets/
 ├── .github/workflows/    # GitHub Actions CI 配置
 ├── skills/              # Skills 源代码
 │   ├── image-prompt-generator/      # 图片提示词生成器
-│   ├── video-prompt-generator/      # 视频提示词生成器
+│   ├── video-prompt-generator/      # 视频提示词生成器（+ 6 参考文档）
 │   ├── pm/                          # 产品 AI 团队（3 子 skill）
 │   ├── douyin-content-analyzer/     # 抖音视频转录分析
 │   ├── obsidian-knowledge-writer/   # 知识库文档生成
@@ -122,15 +122,26 @@ docs/plans/YYYY-MM-DD-<skill-name>-design.md
 
 ### 2. 实现阶段
 
-创建新 skill：
-```bash
-make new
-# 按提示输入 skill 名称和描述
+每个 skill 由 `SKILL.md` 定义（YAML frontmatter + 提示词内容）：
+
+```yaml
+---
+name: my-skill
+description: 这个 skill 做什么。当需要 XX 时使用。
+---
+
+# Skill 内容...
 ```
 
-编辑 skill 文件：
-- `skills/<skill-name>/skill.json` - 配置
-- `skills/<skill-name>/SKILL.md` - 提示词
+子 skill 需标记 `user-invocable: false`：
+
+```yaml
+---
+name: team:sub-skill
+description: 子 skill 描述。由主入口路由调用。
+user-invocable: false
+---
+```
 
 ### 3. 测试阶段
 
@@ -153,9 +164,8 @@ git push
 ## 📊 CI/CD
 
 GitHub Actions 自动运行：
-- ✅ Skill 格式校验
-- ✅ skill.json 字段检查
-- ✅ SKILL.md 存在性检查
+- ✅ SKILL.md 存在性和 frontmatter 检查
+- ✅ 子 skill `user-invocable: false` 标记检查
 
 每次推送到 `main` 或创建 PR 时自动触发。
 
@@ -166,4 +176,4 @@ Private repository - All rights reserved
 ---
 
 **当前 Skills：** 9 个主 skill + 20 个子 skill
-**最后更新：** 2026-03-02
+**最后更新：** 2026-03-05
