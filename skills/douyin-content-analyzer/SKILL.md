@@ -1,6 +1,6 @@
 ---
 name: douyin-content-analyzer
-description: 当用户需要分析抖音或TikTok视频文件时使用，适用于内容提取、音频转录、从中文短视频构建知识库等场景
+description: 对抖音/TikTok 视频进行音频提取和 Whisper 转录，并自动调用 obsidian-knowledge-writer 生成知识库文档。当需要从短视频中提取内容时使用。
 ---
 
 # 抖音内容分析器

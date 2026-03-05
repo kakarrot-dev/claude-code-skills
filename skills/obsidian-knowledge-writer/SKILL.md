@@ -1,6 +1,6 @@
 ---
 name: obsidian-knowledge-writer
-description: 当用户需要分析本地视频内容并生成知识库文章时使用，支持视频转录、内容分析、智能分类，输出为Obsidian格式的结构化文档
+description: 从视频转录、文章等内容生成结构化 Obsidian 知识库文档，支持 AI 深度分析、智能分类和自动索引。当需要将内容转化为知识文档时使用。
 ---
 
 # 知识库文档生成器
