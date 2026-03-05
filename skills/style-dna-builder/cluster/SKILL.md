@@ -1,6 +1,7 @@
 ---
 name: style-dna-builder:cluster
-description: 基于三维分析结果自动聚类，写入style-dna.md并递增更新design-library和item-library
+description: 基于三维分析结果自动聚类，写入 style-dna 并递增更新 design-library 和 item-library。由主入口路由调用。
+user-invocable: false
 ---
 
 # 聚类与知识库写入（Cluster）

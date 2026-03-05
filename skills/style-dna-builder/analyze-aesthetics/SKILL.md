@@ -1,6 +1,7 @@
 ---
 name: style-dna-builder:analyze-aesthetics
-description: 分析单张图片的设计美学：情绪基因+空间美学+色彩体系(含Prompt映射)+设计流派
+description: 分析单张图片的设计美学，提取情绪基因、色彩体系、空间美学和设计流派。由主入口路由调用。
+user-invocable: false
 ---
 
 # 设计美学（Analyze Aesthetics）

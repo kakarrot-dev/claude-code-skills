@@ -1,6 +1,7 @@
 ---
 name: style-dna-builder:scan
-description: 扫描inbox图片，计算MD5哈希，去重后输出待分析图片列表
+description: 扫描 inbox 目录图片并通过 MD5 哈希去重，输出待分析图片列表。由主入口路由调用。
+user-invocable: false
 ---
 
 # 扫描去重（Scan）

@@ -1,6 +1,7 @@
 ---
 name: style-dna-builder:analyze-items
-description: 识别单张图片中的物品：清单+品牌+3D空间坐标+视觉权重+预算估算+物品间关系
+description: 识别单张图片中的物品，提取品牌、3D 坐标、视觉权重、预算估算和物品间关系。由主入口路由调用。
+user-invocable: false
 ---
 
 # 物品识别（Analyze Items）

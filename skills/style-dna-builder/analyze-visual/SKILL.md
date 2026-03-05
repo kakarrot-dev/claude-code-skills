@@ -1,6 +1,7 @@
 ---
 name: style-dna-builder:analyze-visual
-description: 3D空间视角分析单张图片：技术真实感+光线系统+构图模式+3D布局地图
+description: 对单张图片执行 3D 空间视角分析，提取技术真实感、光线系统、构图模式和空间布局。由主入口路由调用。
+user-invocable: false
 ---
 
 # 画面分析（Analyze Visual）
