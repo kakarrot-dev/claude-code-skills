@@ -1,6 +1,7 @@
 ---
 name: demo-doc-generator:figma-capture
-description: 从 Figma 设计稿或本地设计图获取页面结构和截图，输出 manifest.json
+description: 从 Figma 设计稿或本地设计图提取页面结构和截图，输出与 capture 兼容的 manifest.json。由主入口路由调用。
+user-invocable: false
 ---
 
 # Figma 设计稿截图与结构提取

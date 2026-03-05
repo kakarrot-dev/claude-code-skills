@@ -1,6 +1,7 @@
 ---
 name: demo-doc-generator:user-guide
-description: 用户操作说明生成：基于截图和 manifest.json 生成面向终端用户的 Step by Step 操作手册
+description: 基于截图和 manifest.json 生成面向终端用户的 Step-by-Step 操作手册。由主入口路由调用。
+user-invocable: false
 ---
 
 # 用户操作说明生成

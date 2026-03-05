@@ -1,6 +1,7 @@
 ---
 name: demo-doc-generator:product-spec
-description: 产品文档生成：基于截图和 manifest.json 生成面向团队的产品规格文档，含业务流程图和数据流转图
+description: 基于截图和 manifest.json 生成面向团队的产品规格文档，包含业务流程图和数据流转图。由主入口路由调用。
+user-invocable: false
 ---
 
 # 产品文档生成

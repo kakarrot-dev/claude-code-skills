@@ -1,6 +1,6 @@
 ---
 name: demo-doc-generator
-description: 前端Demo文档生成器（主入口），支持 localhost 页面 / Figma 设计稿 / 本地设计图三种输入，生成产品文档 + 用户操作说明
+description: 对前端 Demo 页面进行自动探测和分层截图，生成产品文档和用户操作说明，支持 localhost/Figma/本地设计图三种输入源。当需要从前端页面生成文档时使用。
 ---
 
 # 前端 Demo 文档生成器

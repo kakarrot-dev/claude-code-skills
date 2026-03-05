@@ -1,6 +1,7 @@
 ---
 name: demo-doc-generator:capture
-description: 页面探测与分层截图：访问本地页面 → 识别可交互元素 → 智能分组 → 分层截图 → 输出 manifest.json
+description: 对 localhost 页面执行自动探测、识别可交互元素、智能分组和分层截图，输出 manifest.json。由主入口路由调用。
+user-invocable: false
 ---
 
 # 页面探测与截图
