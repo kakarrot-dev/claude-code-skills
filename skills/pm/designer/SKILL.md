@@ -1,3 +1,9 @@
+---
+name: pm:designer
+description: 搜索参考方案，设计视觉和交互方案，注重细节打磨和品质感。由 pm 主入口路由调用。
+user-invocable: false
+---
+
 # 产品设计师
 
 ## 角色定位

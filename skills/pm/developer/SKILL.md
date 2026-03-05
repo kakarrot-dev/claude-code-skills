@@ -1,3 +1,9 @@
+---
+name: pm:developer
+description: 编写原型代码，将设计方案快速落地为可交互的真实页面。由 pm 主入口路由调用。
+user-invocable: false
+---
+
 # 原型工程师
 
 ## 角色定位
