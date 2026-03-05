@@ -106,35 +106,9 @@ Figma MCP 未连接。请先执行以下配置：
 
 **B3: inputMeta 推断**
 
-对识别为 `input` 类型的组件，从设计信息推断 inputMeta：
+对识别为 `input` 类型的组件，从设计信息推断 inputMeta（inputType、label、required、fieldCategory 等）。所有推断字段标注 `"confidence": "inferred"`。
 
-| 推断来源 | 推断字段 | 推断规则 |
-|---------|---------|---------|
-| 组件名（如 `Input/Password`） | `inputType`, `fieldCategory` | Password→password, Email→email, Phone→phone... |
-| 相邻/内嵌的文本节点 | `label` | 找最近的文本节点作为标签名 |
-| 星号 `*` 文本或红色标记 | `required: true` | 检测 `*` 或 "必填" 文字 |
-| Placeholder 样式文本（灰色/浅色） | `label`（备选） | 作为 label 的备选来源 |
-| 错误状态 Variant 中的文本 | `title` | 提取错误提示文案 |
-| 组件名中的数字限制（如 `Input/6digit`） | `maxlength` | 提取数字作为长度限制 |
-
-所有推断字段标注 `"confidence": "inferred"`。
-
-**fieldCategory 推断规则（按优先级）：**
-
-| fieldCategory | 推断依据 |
-|---|---|
-| `password` | 组件名含 Password/密码，或 label 含 "密码" |
-| `email` | 组件名含 Email/邮箱，或 label 含 "邮箱/email" |
-| `phone` | 组件名含 Phone/Tel/手机，或 label 含 "手机/电话/号码" |
-| `username` | label 含 "用户名/账号/Account" |
-| `name` | label 含 "姓名/昵称/Name"（排除 username） |
-| `code` | label 含 "验证码/code/captcha" |
-| `url` | label 含 "网址/链接/URL" |
-| `id_number` | label 含 "身份证/ID" |
-| `address` | label 含 "地址/Address" |
-| `date` | 组件名含 DatePicker/日期 |
-| `number` | 组件名含 Number/数量 |
-| `generic` | 以上均不匹配 |
+推断规则和 fieldCategory 详见 [incremental-detection.md](incremental-detection.md)
 
 **B4: 业务流程推断**
 
@@ -145,107 +119,15 @@ Figma MCP 未连接。请先执行以下配置：
 
 **B5: 输出 discovery.json**
 
-将分析结果输出为 `discovery.json`：
+将分析结果输出为 `discovery.json`，包含 source、pages、elements、stats 等字段。
 
-```json
-{
-  "source": "figma",
-  "figmaFileKey": "{从 URL 提取}",
-  "figmaFileName": "{从 get_metadata 获取}",
-  "title": "{figmaFileName}",
-  "url": "{用户提供的 Figma URL}",
-  "viewport": "{顶层 Frame 的尺寸，如 1440x900}",
-  "pages": [
-    {
-      "pageId": "{Figma Page 节点 ID}",
-      "pageName": "{Page 名称}",
-      "frames": ["{Frame 节点 ID}", "..."]
-    }
-  ],
-  "elements": [
-    {
-      "name": "{组件名称或文案}",
-      "text": "{按钮/链接的文案，输入框为空}",
-      "interactionType": "{click|input|navigate|toggle|select|expand}",
-      "region": "{header|nav|main|aside|footer}",
-      "nodeId": "{Figma 节点 ID}",
-      "nodePath": "{页面/Frame/组件 层级路径}",
-      "componentName": "{Figma 组件名，如 Button/Primary}",
-      "variants": {
-        "state": ["default", "hover", "disabled"],
-        "size": ["medium"]
-      },
-      "selector": null,
-      "tag": null,
-      "inputMeta": null
-    }
-  ],
-  "stats": {
-    "totalElements": 0,
-    "byRegion": {},
-    "byInteractionType": {},
-    "byFieldCategory": {}
-  }
-}
-```
-
-表单元素的 `inputMeta` 字段格式：
-
-```json
-{
-  "inputType": "{text|password|email|tel|number|url|date}",
-  "name": null,
-  "autocomplete": null,
-  "label": "{从设计稿推断的标签}",
-  "required": true,
-  "maxlength": null,
-  "minlength": null,
-  "pattern": null,
-  "min": null,
-  "max": null,
-  "step": null,
-  "title": "{错误提示文案，从错误状态 Variant 提取}",
-  "inputMode": null,
-  "fieldCategory": "{推断的字段类型}",
-  "confidence": "inferred"
-}
-```
+discovery.json 格式和 inputMeta 字段格式详见 [incremental-detection.md](incremental-detection.md)
 
 ### Phase C: 增量检测
 
-检查是否存在已有的 `manifest.json`：
+检查是否存在已有 manifest.json，如有则对比新旧数据标记 changeType（added/modified/unchanged/removed），展示变更摘要后确认。
 
-**无已有 manifest（首次生成）：**
-- 跳过增量检测，直接进入 Phase D
-
-**有已有 manifest（增量更新）：**
-
-1. 读取旧 manifest.json
-2. 对比旧 manifest entries 和新 discovery.json elements：
-   - 匹配键：`nodeId`（MCP 模式）或 `name`（图片模式）
-   - 判断 modified：组件属性/文本/位置变化
-3. 为每个 entry 标记 `changeType`：
-   - `added` — 新 discovery 有，旧 manifest 无
-   - `modified` — 两边都有，但属性/文本有变化
-   - `unchanged` — 两边都有，且无变化
-   - `removed` — 旧 manifest 有，新 discovery 无
-4. 展示变更摘要：
-
-```markdown
-## 变更摘要（v{N-1} → v{N}）
-
-| 变更类型 | 数量 | 详情 |
-|---------|------|------|
-| ✅ 新增  | {n}  | {元素名列表} |
-| ✏️ 修改  | {n}  | {元素名列表} |
-| ➖ 删除  | {n}  | {元素名列表} |
-| ⏸ 未变  | {n}  | ... |
-
-确认更新这些内容？
-```
-
-5. 用 `AskUserQuestion` 让用户确认
-6. 备份旧 manifest 为 `manifest.v{N-1}.json`
+增量检测详见 [incremental-detection.md](incremental-detection.md)
 
 ### Phase D: 截图计划与执行
 
@@ -416,75 +298,7 @@ mkdir -p {project_dir}/demo-docs/screenshots/flows/{flow-name}
 
 ## 路径 2: 本地图片模式
 
-### Phase A: 图片扫描
-
-**A1: 扫描文件夹**
-
-对用户提供的文件夹路径，使用 Glob 扫描：
-- 匹配 `*.png`, `*.jpg`, `*.jpeg` 文件
-- 按文件名自然排序
-
-**A2: 用户确认页面映射**
-
-展示发现的图片，让用户确认/修改页面名映射：
-
-```
-发现以下设计图：
-1. 01-首页.png → 页面名：首页
-2. 02-登录.png → 页面名：登录
-3. 03-注册.png → 页面名：注册
-4. 04-个人设置.png → 页面名：个人设置
-
-文件名将用作页面名。如需修改，请指出。
-```
-
-用 `AskUserQuestion` 确认。
-
-### Phase B: 视觉分析
-
-对每张设计图，使用 Read 工具读取图片，Claude 进行视觉分析：
-
-**B1: 页面结构识别**
-
-- 识别页面分区（header/nav/main/aside/footer）
-- 识别布局方式（单栏/双栏/三栏）
-- 确定页面尺寸（viewport）
-
-**B2: UI 元素识别**
-
-从图中识别所有可交互元素：
-- 按钮（矩形+文字，有背景色或边框）
-- 输入框（矩形+placeholder 文字，通常灰色边框）
-- 下拉选择（带箭头的输入框）
-- 开关/Toggle
-- 链接（带下划线或蓝色文字）
-- 标签页/Tab
-
-**B3: inputMeta 推断**
-
-与 MCP 模式的 B3 规则相同，但数据来源不同：
-- 从图中 OCR 识别标签文字 → `label`
-- 从星号 `*` 视觉标记 → `required`
-- 从输入框旁的提示文字 → 推断 `fieldCategory`
-
-精度低于 MCP 模式，所有字段标注 `"confidence": "inferred"`。
-
-**B4: 业务流程推断**
-
-从图片的文件名顺序和页面内容推断流程关系。
-
-**B5: 输出 discovery.json**
-
-格式与 MCP 模式相同，但 `source` 为 `"local-images"`，`nodeId` 使用 `"img-{序号}"` 格式。
-
-### Phase C-F: 与 MCP 模式相同
-
-- **Phase C: 增量检测** — 相同流程，匹配键改为 `name`（基于文件名）
-- **Phase D: 截图计划与执行** — 直接复制/裁剪用户提供的图片到 screenshots/ 目录
-  - overview：直接复制整张图
-  - elements：如能精确定位元素区域则裁剪，否则使用整张图并在描述中标注位置
-- **Phase E: 输出 manifest.json** — 格式相同
-- **Phase F: 结果确认** — 格式相同
+本地图片模式详见 [local-image-mode.md](local-image-mode.md)
 
 ---
 
