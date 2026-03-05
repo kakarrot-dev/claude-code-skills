@@ -1,6 +1,7 @@
 ---
 name: obsidian-markdown-formatter:archive
-description: 智能归档：根据分析结果将文档移动到正确目录，展示归档计划并等待用户确认
+description: 根据分析结果将文档移动到正确的知识库目录，展示归档计划并等待用户确认后执行。由主入口路由调用。
+user-invocable: false
 ---
 
 # 智能归档引擎

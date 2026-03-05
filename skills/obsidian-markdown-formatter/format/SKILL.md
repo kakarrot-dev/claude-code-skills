@@ -1,6 +1,7 @@
 ---
 name: obsidian-markdown-formatter:format
-description: 5 Phase Markdown 格式化 + frontmatter 统一
+description: 对 Markdown 文档执行 5 阶段格式化（frontmatter 统一、排版规范、可读性增强），确保知识库排版一致性。由主入口路由调用。
+user-invocable: false
 ---
 
 # Markdown 格式化引擎

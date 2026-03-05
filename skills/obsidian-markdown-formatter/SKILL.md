@@ -1,6 +1,6 @@
 ---
 name: obsidian-markdown-formatter
-description: Obsidian 知识库文档格式化工具（主入口），支持 AI 分析 + 格式化 + 智能归档三种模式，批量场景自动并行加速
+description: 对 Obsidian 知识库文档执行 AI 分析、格式规范和智能归档，支持完整处理/仅格式化/仅分析三种模式。当需要批量规范化文档格式时使用。
 ---
 
 # Obsidian Markdown Formatter v5

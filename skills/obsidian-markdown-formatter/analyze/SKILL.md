@@ -1,6 +1,7 @@
 ---
 name: obsidian-markdown-formatter:analyze
-description: AI 内容分析：读取文档内容，智能判断 category/tags/description 和目标归档目录
+description: 从文档内容智能判断分类和标签，支持三层信心等级和归档决策，用于知识库整理的分析阶段。由主入口路由调用。
+user-invocable: false
 ---
 
 # AI 内容分析引擎
