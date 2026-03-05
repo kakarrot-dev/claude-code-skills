@@ -1,4 +1,0 @@
-{
-  "name": "obsidian-knowledge-writer",
-  "description": "通用知识库写入工具。将任何内容（文章、视频、对话等）写入 Obsidian 知识库，支持智能分类、标签管理、自动索引、去重处理。可被其他 skill 调用。"
-}

@@ -1,4 +1,0 @@
-{
-  "name": "style-dna-builder:scan",
-  "description": "扫描inbox图片，计算MD5哈希，去重后输出待分析图片列表"
-}

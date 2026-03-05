@@ -1,4 +1,0 @@
-{
-  "name": "douyin-content-analyzer",
-  "description": "抖音视频 Whisper 转录工具：提取音频并转录，然后调用 obsidian-knowledge-writer 生成完整知识文档并保存到 OneDrive"
-}
