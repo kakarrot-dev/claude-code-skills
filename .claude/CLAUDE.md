@@ -19,10 +19,11 @@
 - 智能场景分析，电影级提示词，双语输出
 
 **3. pm** (`/pm`)
-- AI 产品经理 Skill 团队（v3.0）
-- 模块化架构 + 智能记忆系统
+- AI 产品经理 Skill 团队（v4.0 - 多项目支持）
+- 自动检测当前项目（cwd），首次使用引导配置
+- 项目配置存储在 `memory/projects/{项目名}/config.md`
 - 包含 4 个角色：
-  - 产品经理 - 主入口，协调者
+  - 产品经理 - 主入口，协调者，项目发现
   - `pm:architect` - 需求架构师
   - `pm:designer` - 产品设计师
   - `pm:developer` - 原型工程师
@@ -86,6 +87,16 @@
   - `demo-doc-generator:product-spec` - 产品文档生成（业务流程图 + 数据流转图）
   - `demo-doc-generator:user-guide` - 用户操作说明生成（Step by Step）
 
+**10. ai-paper-hub** (`/ai-paper-hub`)
+- AI 论文/教程采集翻译中心
+- 从 arXiv/HF Papers/Papers With Code 搜索前沿论文
+- 英文全文翻译为产品经理视角的自然中文
+- 双语双文档（.zh-cn.md + .en.md）存储到 VitePress
+- 包含 3 个子 skill：
+  - `ai-paper-hub:search` - 多源搜索 + 教程推荐
+  - `ai-paper-hub:translate` - 全文翻译 + 双语格式化
+  - `ai-paper-hub:publish` - VitePress 发布 + 索引更新
+
 ### Skills 使用指南
 
 #### AI 创作工具
@@ -116,6 +127,7 @@
 | `douyin-content-analyzer` | 分析抖音/TikTok 视频 | 视频文件 | 转录文本 + 知识文档 |
 | `obsidian-knowledge-writer` | 从内容生成知识文档 | 视频/文章/转录等 | 结构化知识文档 |
 | `obsidian-markdown-formatter` | 格式化 + 分析 + 归档已有文档 | 现有 .md 文件 | 格式规范的文档 + 智能归档 |
+| `ai-paper-hub` | 搜索/翻译 AI 论文和教程 | 关键词/URL/PDF | 双语 Markdown 文档（VitePress） |
 
 #### Skills 协作关系
 
