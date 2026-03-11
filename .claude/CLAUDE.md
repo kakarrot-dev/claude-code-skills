@@ -22,9 +22,10 @@
 - AI 产品经理 Skill 团队（v4.0 - 多项目支持）
 - 自动检测当前项目（cwd），首次使用引导配置
 - 项目配置存储在 `memory/projects/{项目名}/config.md`
-- 包含 4 个角色：
+- 包含 5 个角色：
   - 产品经理 - 主入口，协调者，项目发现
   - `pm:architect` - 需求架构师
+  - `pm:ai-architect` - AI 架构师（上下文工程/RAG/记忆系统/Agent/输出质量/成本性能）
   - `pm:designer` - 产品设计师
   - `pm:developer` - 原型工程师
 
@@ -559,7 +560,7 @@ skills/{team-name}/
 - `skills/video-prompt-generator/` - 视频提示词生成器
 
 **Skill 团队示例：**
-- `skills/pm/` - PM 产品经理团队（4 个协作 skills）
+- `skills/pm/` - PM 产品经理团队（5 个协作 skills）
 - `skills/obsidian-markdown-formatter/` - 格式化工具团队（3 个子 skill）
 
 **带脚本的 Skill 示例：**
