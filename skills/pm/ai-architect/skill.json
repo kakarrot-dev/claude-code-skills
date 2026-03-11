@@ -1,0 +1,4 @@
+{
+  "name": "pm:ai-architect",
+  "description": "从产品视角设计 AI 底层服务架构（上下文工程/RAG/记忆系统/Agent），支持架构设计和架构审查两种模式。由 pm 主入口路由调用。"
+}
