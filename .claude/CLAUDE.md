@@ -22,12 +22,13 @@
 - AI 产品经理 Skill 团队（v4.0 - 多项目支持）
 - 自动检测当前项目（cwd），首次使用引导配置
 - 项目配置存储在 `memory/projects/{项目名}/config.md`
-- 包含 5 个角色：
+- 包含 6 个角色：
   - 产品经理 - 主入口，协调者，项目发现
   - `pm:architect` - 需求架构师
   - `pm:ai-architect` - AI 架构师（上下文工程/RAG/记忆系统/Agent/输出质量/成本性能）
   - `pm:designer` - 产品设计师
   - `pm:developer` - 原型工程师
+  - `pm:progress` - 项目日报生成器（时间戳游标，自动接续，不遗漏 commit）
 
 **4. douyin-content-analyzer** (`/douyin-content-analyzer`)
 - 抖音视频分析器
@@ -98,12 +99,6 @@
   - `ai-paper-hub:translate` - 全文翻译 + 双语格式化
   - `ai-paper-hub:publish` - VitePress 发布 + 索引更新
 
-**11. project-progress** (`/project-progress`)
-- 项目进度日报生成器
-- 从本地 Git 仓库分析团队代码提交记录
-- 生成 AI 智能日报，按人汇总产出，识别活跃模块
-- 输出 Markdown 文件，可直接用于向上级汇报
-
 ### Skills 使用指南
 
 #### AI 创作工具
@@ -126,7 +121,7 @@
 | Skill | 使用场景 | 输入 | 输出 |
 |-------|---------|------|------|
 | `pm` | 产品需求分析、设计协调 | 产品需求或想法 | 需求文档/设计方案/原型 |
-| `project-progress` | 从 Git 提交生成项目日报 | 本地 Git 仓库 | AI 智能日报（Markdown） |
+| `pm`（模式 E） | 从 Git 提交生成项目日报 | 本地 Git 仓库 | AI 智能日报（Markdown） |
 
 #### 知识库工具
 
@@ -209,10 +204,12 @@ skillsets/
 │   ├── pm/                           # PM Skill 团队
 │   │   ├── skill.json
 │   │   ├── SKILL.md
-│   │   ├── brainstorming-and-audit/
-│   │   ├── solution-designer/
-│   │   ├── documentation-manager/
-│   │   └── prototype-developer/
+│   │   ├── architect/
+│   │   ├── ai-architect/
+│   │   ├── designer/
+│   │   ├── developer/
+│   │   ├── progress/
+│   │   └── memory/
 │   ├── douyin-content-analyzer/       # 抖音视频分析器
 │   │   ├── skill.json
 │   │   ├── SKILL.md
