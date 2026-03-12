@@ -98,6 +98,12 @@
   - `ai-paper-hub:translate` - 全文翻译 + 双语格式化
   - `ai-paper-hub:publish` - VitePress 发布 + 索引更新
 
+**11. project-progress** (`/project-progress`)
+- 项目进度日报生成器
+- 从本地 Git 仓库分析团队代码提交记录
+- 生成 AI 智能日报，按人汇总产出，识别活跃模块
+- 输出 Markdown 文件，可直接用于向上级汇报
+
 ### Skills 使用指南
 
 #### AI 创作工具
@@ -120,6 +126,7 @@
 | Skill | 使用场景 | 输入 | 输出 |
 |-------|---------|------|------|
 | `pm` | 产品需求分析、设计协调 | 产品需求或想法 | 需求文档/设计方案/原型 |
+| `project-progress` | 从 Git 提交生成项目日报 | 本地 Git 仓库 | AI 智能日报（Markdown） |
 
 #### 知识库工具
 
