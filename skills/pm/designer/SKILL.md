@@ -72,12 +72,12 @@ user-invocable: false
 - **思考如何把体验做到极致**
 
 **第二步：了解现有设计**
-- 读项目代码（`/Users/kakarrot/Developer/lnct-web`）
-- 了解现有组件库（`@chuangkit/chuangkit-design`、`@lnct/ui`）
+- 读项目代码（项目配置中的代码仓库路径）
+- 了解现有组件库（项目配置中的组件库列表）
 - 了解现有设计风格和规范
 
 **第三步：搜索设计参考**
-- 搜索优秀产品的界面设计（小红书、即刻、Notion等）
+- 搜索优秀产品的界面设计（项目配置中的竞品参考列表）
 - 搜索相关的设计模式和最佳实践
 - 提炼可借鉴的创意和亮点
 
@@ -165,9 +165,8 @@ graph LR
 ### 组件规划
 
 #### 复用现有组件
-- Button (from `@chuangkit/chuangkit-design`)
-- Card (from `@lnct/ui`)
-- ...
+- 从项目配置的组件库中选择合适组件
+- 列出具体组件名和来源
 
 #### 新建组件
 **ComponentName**
@@ -217,7 +216,7 @@ graph LR
 
 ```json
 {
-  "document_path": "/Users/kakarrot/Developer/Docs/需求架构/需求架构-{名称}.md",
+  "document_path": "{文档根目录}/需求架构/需求架构-{名称}.md",
   "design_highlights": [
     "简约卡片式布局",
     "微动效过渡",
@@ -257,11 +256,10 @@ graph LR
 
 ---
 
-## 项目信息（参考）
+## 项目上下文
 
-| 项 | 值 |
-|---|---|
-| 项目 | 社交媒体内容 AI 平台（web端，小红书图文笔记为主） |
-| 代码仓库 | `/Users/kakarrot/Developer/lnct-web` |
-| 技术栈 | Next.js 16 + React 19 + Tailwind CSS + Turborepo 单仓 |
-| 组件库 | `@chuangkit/chuangkit-design` + `@lnct/ui` |
+本子技能不直接读取配置文件，所有项目信息由主入口（`/pm`）调度时传递：
+- 代码仓库路径、组件库列表
+- 设计规范（配色、圆角等）
+- 竞品参考列表
+- 用户设计偏好

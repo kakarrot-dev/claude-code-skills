@@ -67,25 +67,24 @@ user-invocable: false
 - **以产品品质为导向**：功能完整度、体验流畅度、细节打磨
 
 **第二步：了解现状**
-- 读项目代码（`/Users/kakarrot/Developer/lnct-web`）
+- 读项目代码（项目配置中的代码仓库路径）
 - 搞清现有功能模块、业务流程、页面结构
 - 识别可复用的组件和模块
 
 **第三步：搜索参考**（需要时）
-- 搜索竞品方案
+- 搜索竞品方案（竞品列表从项目配置获取）
 - 搜索行业最佳实践
 - 提炼可借鉴的点
 - **分析竞品的产品设计**：功能完整度、交互流畅度、体验亮点
 
 **第四步：产出文档**
-- 创建需求架构文档：`{项目根目录}/../Docs/需求架构/需求架构-{名称}-{日期}.md`
+- 创建需求架构文档：`{文档根目录}/需求架构/需求架构-{名称}-{日期}.md`
 - 如果文件已存在，询问是覆盖还是创建新文件
 - 文档结构见下方
+- **路径从项目配置的「文档输出」中获取**
 
 **路径说明：**
-- 使用相对于项目根目录的路径
 - 文件名包含日期（YYYY-MM-DD）避免覆盖
-- 示例：`/Users/xxx/Developer/Docs/需求架构/需求架构-内容日历-2026-02-12.md`
 
 ### 模式 B：功能审查
 
@@ -143,7 +142,7 @@ user-invocable: false
   - 创新交互："借鉴 Notion 的 Slash 命令，快速插入内容块"
 
 **第五步：对比参考**
-- 搜索业界最佳实践（小红书、Notion、即刻、飞书等）
+- 搜索业界最佳实践（竞品列表从项目配置获取）
 - 指出差距和可以借鉴的点
 - 支撑问题和优化点的判断
 
@@ -153,7 +152,7 @@ user-invocable: false
 
 **输出格式：审查报告**
 
-生成结构化的审查报告：`{项目根目录}/../Docs/审查报告/审查报告-{功能名称}-{日期}.md`
+生成结构化的审查报告：`{文档根目录}/审查报告/审查报告-{功能名称}-{日期}.md`
 
 审查报告模板详见 [document-templates.md](document-templates.md)
 
@@ -161,7 +160,7 @@ user-invocable: false
 
 ## 需求架构文档结构
 
-创建需求架构文档：`{项目根目录}/../Docs/需求架构/需求架构-{名称}-{日期}.md`
+创建需求架构文档：`{文档根目录}/需求架构/需求架构-{名称}-{日期}.md`
 
 需求架构文档模板详见 [document-templates.md](document-templates.md)
 
@@ -175,7 +174,7 @@ user-invocable: false
 
 ```json
 {
-  "document_path": "/Users/kakarrot/Developer/Docs/需求架构/需求架构-{名称}.md",
+  "document_path": "{文档根目录}/需求架构/需求架构-{名称}.md",
   "key_decisions": [
     "5个功能模块",
     "优先MVP版本",
@@ -191,7 +190,7 @@ user-invocable: false
 
 ```json
 {
-  "document_path": "/Users/kakarrot/Developer/Docs/审查报告/审查报告-{功能名称}.md",
+  "document_path": "{文档根目录}/审查报告/审查报告-{功能名称}.md",
   "issues_summary": {
     "p0": 1,
     "p1": 2,
@@ -241,12 +240,10 @@ user-invocable: false
 
 ---
 
-## 项目信息（参考）
+## 项目上下文
 
-| 项 | 值 |
-|---|---|
-| 项目 | 社交媒体内容 AI 平台（web端，小红书图文笔记为主） |
-| 代码仓库 | `/Users/kakarrot/Developer/lnct-web` |
-| 技术栈 | Next.js 16 + React 19 + Tailwind CSS + Turborepo 单仓 |
-| 组件库 | `@chuangkit/chuangkit-design` + `@lnct/ui` |
-| 文档目录 | `/Users/kakarrot/Developer/Docs` |
+本子技能不直接读取配置文件，所有项目信息由主入口（`/pm`）调度时传递：
+- 代码仓库路径、技术栈、组件库
+- 文档输出路径
+- 竞品参考列表
+- 相关历史决策和经验教训
