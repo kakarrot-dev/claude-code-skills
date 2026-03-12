@@ -1,13 +1,13 @@
 ---
 name: ai-paper-hub
-description: 采集前沿 AI 论文和基础教程，翻译为简体中文，双语双文档存储到 VitePress 文档站。当需要搜索/翻译/学习 AI 论文时使用。
+description: 搜索前沿 AI 论文并翻译为简体中文，双语双文档存储到 VitePress 文档站。当需要搜索论文、翻译 paper、查找 AI 最新研究、或阅读 arXiv 论文时使用。
 ---
 
-# AI Paper Hub
+# ai-paper-hub
 
 ## 概述
 
-前沿 AI 论文采集、翻译和知识管理中心。从 arXiv/HF Papers/Papers With Code 搜索论文，或处理手动提供的 URL/PDF，翻译为产品经理视角的自然中文，双语双文档存储到 VitePress。
+前沿 AI 论文搜索、翻译和知识管理中心。从 arXiv/HF Papers/Papers With Code 搜索论文，或处理手动提供的 URL/PDF，翻译为产品经理视角的自然中文，双语双文档存储到 VitePress。
 
 **触发方式：** `/ai-paper-hub` 或 `/ai-paper-hub {关键词}`
 
@@ -23,15 +23,14 @@ description: 采集前沿 AI 论文和基础教程，翻译为简体中文，双
 
 ---
 
-**📚 AI Paper Hub — 你想做什么？**
+**📚 ai-paper-hub — 你想做什么？**
 
 | 序号 | 功能 | 说明 |
 |------|------|------|
 | 1 | 🔍 搜索前沿论文 | 按主题/关键词搜索 arXiv、HF Papers、Papers With Code |
-| 2 | 📥 处理指定内容 | 提供论文/教程的 URL 或本地 PDF 路径 |
-| 3 | 📚 浏览教程推荐 | 查看 AI 基础教程推荐清单 |
+| 2 | 📥 处理指定论文 | 提供论文的 URL 或本地 PDF 路径 |
 
-请选择（1/2/3）或直接输入搜索关键词：
+请选择（1/2）或直接输入搜索关键词：
 
 ---
 
@@ -39,7 +38,6 @@ description: 采集前沿 AI 论文和基础教程，翻译为简体中文，双
 
 - 选择 1 或直接输入关键词 → 调用 `ai-paper-hub:search`
 - 选择 2 → 询问 URL/路径，然后调用 `ai-paper-hub:translate`
-- 选择 3 → 展示教程清单，用户选择后调用 `ai-paper-hub:search` 搜索对应教程
 
 ## 完整流程
 
@@ -47,7 +45,7 @@ description: 采集前沿 AI 论文和基础教程，翻译为简体中文，双
 用户 → 主入口（路由）
         ↓
    ai-paper-hub:search（搜索筛选）
-        ↓ 用户选择论文/教程
+        ↓ 用户选择论文
    ai-paper-hub:translate（全文翻译，输出双语 Markdown）
         ↓
    ai-paper-hub:publish（写入 VitePress + 更新索引）
@@ -59,19 +57,13 @@ description: 采集前沿 AI 论文和基础教程，翻译为简体中文，双
 
 ```
 /Users/kakarrot/Developer/vitePress/docs/
-├── papers/           ← 论文
-│   ├── index.md      ← 论文总索引
-│   ├── agent/
-│   ├── rag/
-│   ├── multimodal/
-│   ├── training/
-│   ├── foundation/
-│   ├── reasoning/
-│   └── other/
-└── tutorials/        ← 教程
-    ├── index.md      ← 教程总索引
-    ├── transformer/
-    ├── attention/
-    ├── llm-basics/
-    └── prompt-engineering/
+└── papers/           ← 论文
+    ├── index.md      ← 论文总索引
+    ├── agent/
+    ├── rag/
+    ├── multimodal/
+    ├── training/
+    ├── foundation/
+    ├── reasoning/
+    └── other/
 ```

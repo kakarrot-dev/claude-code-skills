@@ -1,11 +1,10 @@
 ---
 name: obsidian-knowledge-writer
-description: 从视频转录、文章等内容生成结构化 Obsidian 知识库文档，支持 AI 深度分析、智能分类和自动索引。当需要将内容转化为知识文档时使用。
+description: 从视频转录、文章、网页等内容生成结构化 Obsidian 知识库文档，支持 AI 深度分析、智能分类和自动索引。当需要写知识库文档、整理学习笔记、归档内容到 Obsidian、或从任何内容生成文档时使用。
 ---
 
 # 知识库文档生成器
 
-> **重要：** 本 skill 遵循 [Obsidian Frontmatter 统一规范](../obsidian-frontmatter-standard.md)
 
 ## 概述
 

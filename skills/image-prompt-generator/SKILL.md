@@ -1,6 +1,6 @@
 ---
 name: image-prompt-generator
-description: 为 AI 图像生成模型（Gemini Image 等）创建摄影级提示词，支持多参考图分析、主体一致性控制和反 AI 美学处理。当需要生成高质量图片提示词时使用。
+description: 为 AI 图像生成模型（Gemini Image 等）创建摄影级提示词，支持多参考图分析、主体一致性控制和反 AI 美学处理。当需要生成图片、写图片提示词、用 AI 画图、生成配图、或提到 Gemini Image/Flux/Midjourney 提示词时使用。
 ---
 
 # 图像提示词生成器

@@ -1,24 +1,24 @@
 ---
 name: ai-paper-hub:translate
-description: 将英文 AI 论文/教程翻译为产品经理视角的自然中文，输出双语双文档（.zh-cn.md + .en.md），保留专业术语和数学公式。
+description: 将英文 AI 论文翻译为产品经理视角的自然中文，输出双语双文档（.zh-cn.md + .en.md），保留专业术语和数学公式。
+user-invocable: false
 ---
 
-# Translate — 翻译格式化
+# Translate — 论文翻译格式化
 
 ## 概述
 
-将英文论文/教程翻译为自然流畅的中文，同时保留英文原版，输出双语双文档。
+将英文论文翻译为自然流畅的中文，同时保留英文原版，输出双语双文档。
 
 ## 输入
 
 接收两种输入：
 
-1. **URL**（论文/教程链接）→ 使用 WebFetch 抓取全文内容
+1. **URL**（论文链接）→ 使用 WebFetch 抓取全文内容
 2. **本地 PDF 路径** → 使用 Read 工具读取
 
 额外接收 search 传递的元数据：
 - 标题、作者、日期、来源、URL
-- 内容类型：papers / tutorials
 - 主题分类：agent / rag / multimodal / training / foundation / reasoning / other
 
 ## 翻译规范
@@ -56,7 +56,7 @@ description: 将英文 AI 论文/教程翻译为产品经理视角的自然中�
 {slug}.en.md       ← 英文原版
 ```
 
-### 中文版模板（论文）
+### 中文版模板
 
 ```markdown
 ---
@@ -67,7 +67,6 @@ url: "https://arxiv.org/abs/xxxx.xxxxx"
 date: 2026-03-10
 authors: ["Author1", "Author2"]
 tags: ["agent", "reasoning"]
-category: "papers"
 topic: "agent"
 lang: "zh-CN"
 original: "./{slug}.en.md"
@@ -89,39 +88,6 @@ original: "./{slug}.en.md"
 （按原文章节结构继续翻译）
 ```
 
-### 中文版模板（教程）
-
-```markdown
----
-title: "教程标题中文翻译"
-titleEN: "Original Tutorial Title"
-source: "Blog / Website Name"
-url: "https://..."
-date: 2026-03-10
-authors: ["Author"]
-tags: ["transformer", "basics"]
-category: "tutorials"
-topic: "transformer"
-lang: "zh-CN"
-original: "./{slug}.en.md"
----
-
-# 教程标题中文翻译
-
-> 原文：[Original Title](url) | 作者：Author
-> 中文版由 AI 翻译，仅供学习参考
-
-## 前置知识
-
-- 学习本教程需要了解的基础概念
-
-## 学完能做什么
-
-- 本教程的学习目标
-
-（按原文结构翻译）
-```
-
 ### 英文版模板
 
 ```markdown
@@ -132,7 +98,6 @@ url: "https://arxiv.org/abs/xxxx.xxxxx"
 date: 2026-03-10
 authors: ["Author1", "Author2"]
 tags: ["agent", "reasoning"]
-category: "papers"
 topic: "agent"
 lang: "en"
 translation: "./{slug}.zh-cn.md"
@@ -145,7 +110,7 @@ translation: "./{slug}.zh-cn.md"
 
 ## 主题自动分类
 
-根据论文/教程内容自动判断 topic：
+根据论文内容自动判断 topic：
 
 | 关键词信号 | topic |
 |-----------|-------|

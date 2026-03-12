@@ -1,18 +1,18 @@
 ---
 name: ai-paper-hub:search
-description: 从 arXiv、Hugging Face Papers、Papers With Code 搜索前沿 AI 论文和教程，展示筛选列表供用户选择。
+description: 从 arXiv、Hugging Face Papers、Papers With Code 搜索前沿 AI 论文，展示筛选列表供用户选择。
+user-invocable: false
 ---
 
-# Search — 论文/教程搜索采集
+# Search — 论文搜索采集
 
 ## 概述
 
-从多个学术来源搜索 AI 论文和教程，去重合并后展示结果列表，用户选择后传递给 translate 子 skill。
+从多个学术来源搜索 AI 论文，去重合并后展示结果列表，用户选择后传递给 translate 子 skill。
 
 ## 输入
 
 - **关键词/主题**：如 "RAG 最新进展"、"Agent 架构"
-- **内容类型**：论文（papers）或教程（tutorials），默认论文
 
 ## 数据源
 
@@ -68,21 +68,6 @@ WebSearch("site:paperswithcode.com {关键词}")
 ### Step 5: 用户选择后
 
 将选中论文的信息（标题、URL、来源、日期、作者）传递给 `ai-paper-hub:translate`。
-
-## 教程推荐清单
-
-当用户选择「浏览教程推荐」时，展示以下清单：
-
-| # | 主题 | 说明 | 推荐搜索词 |
-|---|------|------|-----------|
-| 1 | Transformer 架构 | 自注意力机制、编码器-解码器 | "Transformer architecture explained" |
-| 2 | 注意力机制 | Self-Attention、Multi-Head Attention | "attention mechanism deep learning tutorial" |
-| 3 | 大模型训练与微调 | 预训练、SFT、RLHF、LoRA | "LLM training fine-tuning tutorial" |
-| 4 | RAG 检索增强生成 | 向量数据库、检索策略、生成融合 | "RAG retrieval augmented generation tutorial" |
-| 5 | AI Agent 开发 | ReAct、工具调用、多智能体 | "AI agent development tutorial" |
-| 6 | Prompt Engineering | 提示词设计、Few-shot、Chain-of-Thought | "prompt engineering guide" |
-
-用户选择后，使用对应搜索词执行搜索，内容类型标记为 `tutorials`。
 
 ## 注意事项
 

@@ -1,6 +1,7 @@
 ---
 name: ai-paper-hub:publish
-description: 将翻译后的双语 Markdown 文档写入 VitePress 文档站，自动创建目录、更新索引和站点导航。
+description: 将翻译后的双语论文 Markdown 写入 VitePress 文档站，自动创建目录、更新索引和站点导航。
+user-invocable: false
 ---
 
 # Publish — VitePress 发布
@@ -14,7 +15,7 @@ description: 将翻译后的双语 Markdown 文档写入 VitePress 文档站，�
 接收 translate 产出的：
 - 中文版 Markdown 内容（含 frontmatter）
 - 英文版 Markdown 内容（含 frontmatter）
-- 元数据：slug、category（papers/tutorials）、topic
+- 元数据：slug、topic
 
 ## VitePress 根目录
 
@@ -28,33 +29,27 @@ description: 将翻译后的双语 Markdown 文档写入 VitePress 文档站，�
 docs/
 ├── index.md                    ← 首页
 ├── 产品相关文档/                ← 已有，不修改
-├── papers/                     ← 论文
-│   ├── index.md                ← 论文总索引
-│   ├── agent/
-│   │   ├── {slug}.zh-cn.md
-│   │   └── {slug}.en.md
-│   ├── rag/
-│   ├── multimodal/
-│   ├── training/
-│   ├── foundation/
-│   ├── reasoning/
-│   └── other/
-└── tutorials/                  ← 教程
-    ├── index.md                ← 教程总索引
-    ├── transformer/
-    ├── attention/
-    ├── llm-basics/
-    └── prompt-engineering/
+└── papers/                     ← 论文
+    ├── index.md                ← 论文总索引
+    ├── agent/
+    │   ├── {slug}.zh-cn.md
+    │   └── {slug}.en.md
+    ├── rag/
+    ├── multimodal/
+    ├── training/
+    ├── foundation/
+    ├── reasoning/
+    └── other/
 ```
 
 ## 发布流程
 
 ### Step 1: 确保目录存在
 
-检查 `docs/{category}/{topic}/` 目录是否存在，不存在则创建。
+检查 `docs/papers/{topic}/` 目录是否存在，不存在则创建。
 
 ```bash
-mkdir -p /Users/kakarrot/Developer/vitePress/docs/{category}/{topic}/
+mkdir -p /Users/kakarrot/Developer/vitePress/docs/papers/{topic}/
 ```
 
 ### Step 2: 写入双语文件
@@ -62,13 +57,13 @@ mkdir -p /Users/kakarrot/Developer/vitePress/docs/{category}/{topic}/
 将两个文件写入目标目录：
 
 ```
-docs/{category}/{topic}/{slug}.zh-cn.md
-docs/{category}/{topic}/{slug}.en.md
+docs/papers/{topic}/{slug}.zh-cn.md
+docs/papers/{topic}/{slug}.en.md
 ```
 
 ### Step 3: 更新索引
 
-检查 `docs/{category}/index.md` 是否存在：
+检查 `docs/papers/index.md` 是否存在：
 
 **如果不存在**，创建索引文件：
 
@@ -92,7 +87,7 @@ title: 论文索引
 
 ### Step 4: 更新首页（仅首次）
 
-如果是首次创建 `papers/` 或 `tutorials/` 目录，更新 `docs/index.md`：
+如果是首次创建 `papers/` 目录，更新 `docs/index.md`：
 
 在 hero.actions 中添加对应链接：
 
@@ -100,9 +95,6 @@ title: 论文索引
 - theme: alt
   text: AI 论文库
   link: /papers/
-- theme: alt
-  text: AI 教程
-  link: /tutorials/
 ```
 
 ### Step 5: 确认完成
@@ -115,9 +107,9 @@ title: 论文索引
 
 | 项目 | 详情 |
 |------|------|
-| 中文版 | `docs/{category}/{topic}/{slug}.zh-cn.md` |
-| 英文版 | `docs/{category}/{topic}/{slug}.en.md` |
-| 索引 | 已更新 `docs/{category}/index.md` |
+| 中文版 | `docs/papers/{topic}/{slug}.zh-cn.md` |
+| 英文版 | `docs/papers/{topic}/{slug}.en.md` |
+| 索引 | 已更新 `docs/papers/index.md` |
 
 ---
 

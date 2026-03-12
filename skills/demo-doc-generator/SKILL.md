@@ -1,6 +1,6 @@
 ---
 name: demo-doc-generator
-description: 对前端 Demo 页面进行自动探测和分层截图，生成产品文档和用户操作说明，支持 localhost/Figma/本地设计图三种输入源。当需要从前端页面生成文档时使用。
+description: 对前端 Demo 页面进行自动探测和分层截图，生成产品文档和用户操作说明，支持 localhost/Figma/本地设计图三种输入源。当需要截图生成文档、写产品说明书、做用户手册、或从页面生成操作指南时使用。
 ---
 
 # 前端 Demo 文档生成器

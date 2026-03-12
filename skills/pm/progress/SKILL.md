@@ -1,3 +1,9 @@
+---
+name: pm:progress
+description: 从 Git 提交记录生成项目日报，支持时间戳游标自动接续、AI 智能分析和多仓库聚合。由 pm 主入口路由调用。
+user-invocable: false
+---
+
 # 项目日报生成器
 
 ## 概述

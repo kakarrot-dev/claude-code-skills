@@ -1,6 +1,6 @@
 ---
 name: video-prompt-generator
-description: 从图片生成 AI 视频提示词，支持 Kling/Seedance/Veo/Sora 等平台，提供智能场景分析、电影级运动物理和双语结构化输出。当需要图生视频提示词时使用。
+description: 从图片生成 AI 视频提示词，支持 Kling/Seedance/Veo/Sora 等平台，提供智能场景分析、电影级运动物理和双语结构化输出。当需要图生视频、写视频提示词、让图片动起来、或提到任何 AI 视频平台时使用。
 ---
 
 # 视频提示词生成器

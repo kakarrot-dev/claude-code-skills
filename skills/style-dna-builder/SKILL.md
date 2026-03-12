@@ -1,6 +1,6 @@
 ---
 name: style-dna-builder
-description: 从桌搭参考图中提取视觉基因，批量分析后聚类生成 design-library、item-library 和 style-dna 三份知识资产。当需要从参考图学习设计风格时使用。
+description: 从桌搭参考图中提取视觉基因，批量分析后聚类生成 design-library、item-library 和 style-dna 三份知识资产。当需要分析设计风格、提取参考图特征、学习桌搭美学、或构建风格模板时使用。
 ---
 
 # Style DNA Builder
