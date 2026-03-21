@@ -28,7 +28,7 @@
   - `pm:ai-architect` - AI 架构师（上下文工程/RAG/记忆系统/Agent/输出质量/成本性能）
   - `pm:designer` - 产品设计师
   - `pm:developer` - 原型工程师
-  - `pm:progress` - 项目日报生成器（时间戳游标，自动接续，不遗漏 commit）
+  - `pm:progress` - 已迁移为独立 skill `daily-report`
 
 **4. douyin-content-analyzer** (`/douyin-content-analyzer`)
 - 抖音视频分析器
@@ -99,6 +99,12 @@
   - `ai-paper-hub:translate` - 全文翻译 + 双语格式化
   - `ai-paper-hub:publish` - VitePress 发布 + 索引更新
 
+**11. daily-report** (`/daily-report`)
+- 项目日报生成器（独立 skill，从 pm:progress 迁移）
+- 从 Git 提交记录生成项目日报、文档变更、版本变更、功能迭代四份追踪文档
+- 支持时间戳游标自动接续、AI 智能分析
+- 功能迭代文档以 semver 版本号组织，AI 产品视角的版本更新日志
+
 ### Skills 使用指南
 
 #### AI 创作工具
@@ -122,6 +128,7 @@
 |-------|---------|------|------|
 | `pm` | 产品需求分析、设计协调 | 产品需求或想法 | 需求文档/设计方案/原型 |
 | `pm`（模式 E） | 从 Git 提交生成项目日报 | 本地 Git 仓库 | AI 智能日报（Markdown） |
+| `daily-report` | 生成日报+文档变更+版本变更+功能迭代 | 本地 Git 仓库 | 四份追踪文档（Markdown） |
 
 #### 知识库工具
 
