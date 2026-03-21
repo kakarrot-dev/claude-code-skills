@@ -125,7 +125,7 @@ git -C {仓库路径} diff --stat {commit}^..{commit} 2>/dev/null || \
 
 ```bash
 git -C {仓库路径} log --since="{开始时间}" --until="{结束时间}" \
-  --format="%H|%an|%ad|%s" --date=format:"%H:%M" -- docs/src/
+  --format="%H|%an|%ad|%s" --date=format:"%H:%M" --all -- docs/src/
 ```
 
 对每个 commit 获取文件变更明细：
@@ -138,10 +138,19 @@ git -C {仓库路径} diff-tree --no-commit-id -r --name-status {commit} -- docs
 
 ```bash
 git -C {仓库路径} log --since="{开始时间}" --until="{结束时间}" \
-  --format="%H|%an|%ad|%s" --date=format:"%H:%M" -- . ':!docs/'
+  --format="%H|%an|%ad|%s" --date=format:"%H:%M" --all -- . ':!docs/'
 ```
 
 > 3.5 和 3.6 可与 3.1 并行执行，提高效率。
+
+**3.7 采集功能迭代数据（用于 Step 8，仅主分支）**
+
+```bash
+git -C {仓库路径} log --since="{开始时间}" --until="{结束时间}" \
+  --format="%H|%an|%ad|%s" --date=format:"%H:%M" --first-parent main -- . ':!docs/'
+```
+
+> 功能迭代文档只关注合入主分支的变更，不包含其他分支的进行中提交。若主分支名为 `master`，替换 `main` 为 `master`。
 
 ### Step 4: AI 分析与报告生成
 
@@ -304,13 +313,13 @@ tags:
 
 ### Step 8: 生成功能迭代文档
 
-复用 Step 3.6 采集的代码 commit 数据，不额外查询 git。
+使用 Step 3.7 采集的主分支 commit 数据（不含其他分支的进行中提交）。
 
-**7.5.1 判断是否生成**
+**8.1 判断是否生成**
 
 扫描本次所有 commit message，提取 conventional commit 类型。如果全部是 `chore` / `refactor` / `docs` / `test`（无用户可感知变更），**跳过本步骤**，其他三份文档照常生成。
 
-**7.5.2 版本号推算**
+**8.2 版本号推算**
 
 读取游标中的 `current_version`（首次默认 `0.1.0`）。按优先级递增：
 
@@ -322,7 +331,7 @@ tags:
 
 同一批 commit 中有多种类型时，取最高级别（breaking > feat > fix）。版本号只递增一次，不叠加。
 
-**7.5.3 内容分类**
+**8.3 内容分类**
 
 将 commit 按以下规则分为三类：
 
@@ -336,7 +345,7 @@ tags:
 - 多个相关 commit 可合并为一条描述
 - 空分类直接省略
 
-**7.5.4 文档模板**
+**8.4 文档模板**
 
 文件路径：`{文档输出路径}/项目追踪/YYYY-MM-DD-功能迭代.md`
 
@@ -363,7 +372,7 @@ tags:
 
 ### Step 9: 更新汇总页和 sidebar
 
-**8.1 更新汇总页**
+**9.1 更新汇总页**
 
 四个汇总页需同步更新：
 
@@ -374,7 +383,7 @@ tags:
 
 如果对应日期已存在，更新变更数；否则新增一行（按日期倒序插入）。
 
-**8.2 更新 sidebar**
+**9.2 更新 sidebar**
 
 在 `docs/.vitepress/config.mts` 的 `/项目追踪/` sidebar 中：
 
