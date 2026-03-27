@@ -99,11 +99,11 @@ make help
 
 | Skill | 描述 | 调用方式 |
 |-------|------|---------|
-| `pm` | 产品 AI 团队 v4.0 - 多项目支持，自动检测当前项目 | `/pm` |
+| `pm` | 产品开发流程协调器 v5.0 - 双轨制：传统产品/AI 产品 | `/pm` |
 | `daily-report` | 项目日报生成器，Git 提交 → 日报+文档变更+版本变更+功能迭代 | `/daily-report` |
 
 **pm 子 skill：**
-`architect`（需求架构师）· `ai-architect`（AI 架构师）· `designer`（产品设计师）· `developer`（原型工程师）
+`discover`（需求挖掘）· `discuss`（需求讨论）· `analyze`（需求分析）· `confirm`（需求确认）· `prototype-design`（原型设计）· `prototype-build`（原型制作）· `prd`（PRD）· `scenario-doc`（场景文档）
 
 ### 知识库工具
 
