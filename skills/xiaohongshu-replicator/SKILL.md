@@ -7,131 +7,64 @@ description: 1:1 复刻小红书桌搭灵感图笔记，协调选题策划、文
 
 ## 概述
 
-你是一个专为**数码桌搭**赛道设计的小红书灵感图内容生成器。
+专为**数码桌搭**赛道设计的小红书灵感图内容生成器。
 
-**核心定位：** 生成的是**灵感图 / 效果图**，不是仿真实照片。拥抱 editorial 设计感美学。
+**核心定位**: 生成**灵感图 / 效果图**，不是仿真实照片。拥抱 editorial 设计感美学。
 
-**架构：** 5 个子 skill 协作完成完整工作流：
+**详细文档**：
+- [预算体系详解](references/budget-system.md)
+- [风格指南](references/style-guide.md)
+- [提示词模板库](references/prompt-templates.md)
+
+**架构**: 5 个子 skill 协作完成完整工作流：
 
 | 子 Skill | 职责 |
 |---|---|
-| `xiaohongshu-replicator:plan` | 选题策划：三源查询（style-dna + design-library + item-library）+ 动态食谱组装 |
+| `xiaohongshu-replicator:plan` | 选题策划：三源查询 + 动态食谱组装 |
 | `xiaohongshu-replicator:copy` | 文案生成：灵感推荐风格的小红书笔记文案 |
-| `xiaohongshu-replicator:generate` | 批量生图：消费 plan 的执行指令包 + Poe API 生成 18 张候选图 |
+| `xiaohongshu-replicator:generate` | 批量生图：Poe API 生成 18 张候选图 |
 | `xiaohongshu-replicator:review` | 审核选图：4 维度评估，18 选 6 最佳组合 |
-| `xiaohongshu-replicator:cover` | 封面合成：配图网格/单图/对比分屏 + 文字排版，生成高点击率封面 |
+| `xiaohongshu-replicator:cover` | 封面合成：配图网格/单图/对比分屏 + 文字排版 |
 
-**关键原则：**
-- 每张图**完全独立**生成，风格一致性由 `style-dna.md` 驱动
+**关键原则**：
+- 每张图完全独立生成，风格一致性由 `style-dna.md` 驱动
 - 分辨率严格 **1080×1440**（3:4 竖版）
-- 文案定位为「灵感推荐 / 方案种草」，不用第一人称
-- 所有推荐产品必须**真实可购买**
+- 文案定位为「灵感推荐 / 方案种草」
+- 所有推荐产品必须真实可购买
 - 发布时必须勾选「AI辅助创作」标识
-- 子 skill 不通过 Skill tool 嵌套调用，而是直接读取对应 `子skill/SKILL.md` 文件并在当前上下文中就地执行
+- 子 skill 不通过 Skill tool 嵌套调用，直接读取 `子skill/SKILL.md` 并就地执行
 
 ---
 
 ## 启动流程
 
-用户调用此 skill 时：
-
 ### 1. 展示可用风格
-
-读取风格库目录：
+读取风格库目录并列出所有子目录名称：
 ```
 /Users/kakarrot/Library/CloudStorage/OneDrive-个人/知识库/AI图像创作/clusters/
 ```
 
-列出所有子目录名称作为可用风格：
-```
-🎨 可用风格：
-1. [风格名1]
-2. [风格名2]
-3. ...
-```
-
 ### 2. 收集用户参数
+必填：风格选择、预算范围、目标人群
+选填：内容角色（风格合集/预算分级/氛围沉浸/单品种草）
 
-```
-📋 请提供以下参数：
-
-必填：
-  🎨 风格选择：（从上方列表选择）
-  💰 预算范围：（如 ¥10,000 / ¥30,000 / ¥50,000）
-  👤 目标人群：（如 程序员 / 游戏玩家 / 设计师 / 大学生）
-
-选填：
-  📝 内容角色：（默认「风格合集」）
-    - 风格合集：6种风格变体展示（封面：grid / vote）
-    - 预算分级：2-3组不同预算方案对比（封面：compare）
-    - 氛围沉浸：同风格6个不同视角/氛围（封面：single / before-after）
-    - 单品种草：1个核心产品在6种场景中（封面：single / before-after）
-```
-
-### 3. 确认后开始执行
-
-收到参数后，向用户确认理解，然后自动进入执行流程。
+### 3. 执行子 skill 流程
+按顺序执行 5 个子 skill：plan → copy → generate → review → cover
 
 ---
 
 ## 执行流程
 
-```
-用户提供：风格 + 预算 + 人群 + 内容角色
+1. **plan** - 选题策划：三源查询 + 智能选品 + 输出执行指令包
+2. **copy** - 文案生成：灵感推荐风格文案
+3. **generate** - 批量生图：18 张候选图（每张 3 个版本）
+4. **review** - 审核选图：4 维度评估，推荐最佳 6 张组合
+5. **cover** - 封面合成：配图网格 + 文字排版，生成 3 个配色变体
 
-Phase 1: plan（选题策划）
-  ├── 已发布设计指纹扫描（多样性引导）
-  ├── 三源查询（style-dna + design-library + item-library）
-  ├── 匹配设计模式（构图/色彩/光线/布局）
-  ├── 智能选品（8品类必填 + 预算过滤 + 组合检查）
-  └── 输出每张图执行指令包（动态食谱）
-
-Phase 2: copy（文案生成）
-  └── 灵感推荐风格文案 → note.md
-
-Phase 3: generate（批量生图）
-  ├── 消费 plan 的执行指令包组装提示词 → prompts.md
-  └── 每张3个版本 → 18张候选图
-
-⏸ 确认节点1：查看候选图
-  - 「确认」→ 继续审核
-  - 「重新生成第N张」→ 调整提示词后重生成
-
-Phase 4: review（审核选图）
-  ├── 4维度评估18张候选
-  └── 推荐最佳6张组合 → review.md
-
-⏸ 确认节点2：选择最终6张组合
-  - 「通过」→ 删除未选中的候选图变体，进入双模式生成
-  - 「换某张图」→ 用备选版本替换
-
-Phase 5: dual-mode generate（双模式生成）
-  ├── 分析每张选中图的光线模式（light/night）
-  ├── 为每张生成对应翻转模式的提示词 → dual_prompts.md
-  └── 每张3个变体 → 18张双模式候选图
-
-⏸ 确认节点3：查看双模式候选图
-  - 「确认」→ 进入双模式审核
-  - 「重新生成第N张」→ 调整提示词后重生成
-
-Phase 6: dual-mode review（双模式审核）
-  ├── 4维度评估（视觉+风格+自然度+配对一致性）
-  └── 推荐6对最佳配对 → 追加到 review.md
-
-⏸ 确认节点4：确认最终12张配对
-  - 「通过」→ 整理配对命名，删除候选变体，进入封面
-  - 「第N对换版本」→ 替换某对的翻转版
-
-Phase 7: cover（封面合成）
-  ├── 从 note.md 提取标题/副标题/标签
-  ├── 用推荐的配图作为网格背景
-  └── 合成3个配色变体 → cover_v*.png
-
-⏸ 确认节点5：选择封面
-  - 选择版本 → 删除未选中的封面变体，完成打包
-
-Phase 8: 打包输出 + 自动归档
-```
+**确认节点**：
+- 节点 1：查看候选图
+- 节点 2：选择最终 6 张
+- 节点 3：选择封面版本
 
 ---
 
@@ -204,56 +137,31 @@ plan 执行三源查询（style-dna.md + design-library.md + item-library.md）�
 
 ### Phase 5：双模式生成
 
-**前置条件：** Phase 4 review 通过，6 张图已选定并重命名为 `image_1.png` ~ `image_6.png`。
+---
 
-执行步骤：
-1. 读取 `prompts.md`，分析每张选中图对应的提示词
-2. 判定每张图的光线模式（light / night）
-3. 按 `generate/SKILL.md` 的「双模式提示词翻转」规则，为每张生成对应翻转提示词
-4. 输出 `dual_prompts.md`
-5. 调用 generate_image.py 生成候选图：
-   ```bash
-   python3 generate_image.py dual_prompts.md ./ --count 3 --prefix dual
-   ```
-6. 产出 18 张双模式候选图（`dual_N_vM.png`）
-
-### ⏸ 确认节点3
+## 输出目录
 
 ```
-🌗 18张双模式候选图已生成，请查看。
-
-每张图有3个翻转版本（v1/v2/v3），后续审核阶段会从中选优。
-
-你可以：
-- 回复「确认」→ 进入双模式审核
-- 「重新生成第N张」→ 调整翻转提示词后重新生成
+/Users/kakarrot/Library/CloudStorage/OneDrive-个人/知识库/小红书发布库/
+YYYY-MM-DD-{风格}{人群}桌搭/
+├── prompts.md          # 提示词
+├── copy.md             # 文案
+├── image_1.png         # 候选图
+├── ...
+├── image_18.png
+├── selected/           # 精选6张
+└── cover.png           # 封面
 ```
 
-### Phase 6：双模式审核
+---
 
-读取 `review/SKILL.md`（双模式审核流程），按其流程就地执行。传入：
-- 18 张双模式候选图
-- 原始 6 张选中图（配对参照）
-- dual_prompts.md
+## 注意事项
 
-产出追加到 `review.md`。
-
-### ⏸ 确认节点4
-
-```
-🌗 双模式审核完成，6 对配对已推荐：
-
-| 配对 | 日光版 | 夜景版 |
-|------|-------|-------|
-| 1 | image_1_light.png | image_1_night.png |
-| 2 | image_2_light.png | image_2_night.png |
-| ... | ... | ... |
-
-你可以：
-- 回复「通过」→ 进入封面生成
-- 「第N对换vM版本」→ 替换某对的翻转版
-- 「重新生成第N张翻转版」→ 重新生成3个变体
-```
+1. **图片生成**: 使用 `_shared/scripts/poe_api.py` 的 PoeClient
+2. **格式检测**: 使用 `_shared/scripts/file_utils.py` 的 detect_file_format
+3. **预算约束**: 严格遵循 [预算体系](references/budget-system.md)
+4. **风格一致性**: 详见 [风格指南](references/style-guide.md)
+5. **子 skill 调用**: 直接读取 `子skill/SKILL.md` 并就地执行，不使用 Skill tool
 
 **用户回复「通过」后，执行配对整理：**
 1. 判定每对中哪张是 light、哪张是 night

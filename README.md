@@ -6,25 +6,27 @@
 
 ```
 skillsets/
-├── .github/workflows/    # GitHub Actions CI 配置
-├── skills/              # Skills 源代码
+├── skills/              # Skills 源代码（15个）
+│   ├── _shared/                     # 共享工具库（新增）
+│   ├── audio-transcriber/           # 音频转录器（新增）
+│   ├── git-commit-analyzer/         # Git 提交分析器（新增）
+│   ├── image-generator/             # AI 图片生成器（新增）
+│   ├── daily-report/                # 项目日报生成器（已重构）
+│   ├── douyin-content-analyzer/     # 抖音视频转录分析（已重构）
+│   ├── xiaohongshu-replicator/      # 小红书笔记生成（已重构）
 │   ├── image-prompt-generator/      # 图片提示词生成器
-│   ├── video-prompt-generator/      # 视频提示词生成器（+ 6 参考文档）
-│   ├── pm/                          # 产品 AI 团队 v4.0（5 子 skill）
-│   ├── daily-report/                # 项目日报生成器（从 pm:progress 独立）
-│   ├── douyin-content-analyzer/     # 抖音视频转录分析
+│   ├── video-prompt-generator/      # 视频提示词生成器
+│   ├── pm/                          # 产品 AI 团队
 │   ├── obsidian-knowledge-writer/   # 知识库文档生成
-│   ├── obsidian-markdown-formatter/ # Markdown 格式化（3 子 skill）
-│   ├── style-dna-builder/           # 视觉风格 DNA 提取（5 子 skill）
-│   ├── xiaohongshu-replicator/      # 小红书笔记生成（6 子 skill）
-│   ├── demo-doc-generator/          # 前端 Demo 文档生成器（4 子 skill）
-│   └── ai-paper-hub/               # AI 论文采集翻译中心（3 子 skill）
-├── scripts/             # 自动化脚本
-│   ├── link-skills.sh   # 创建符号链接
-│   ├── validate-skill.sh # 校验 skill 格式
-│   └── new-skill.sh     # 创建新 skill
+│   ├── obsidian-markdown-formatter/ # Markdown 格式化
+│   ├── style-dna-builder/           # 视觉风格 DNA 提取
+│   ├── demo-doc-generator/          # 前端 Demo 文档生成器
+│   ├── ai-paper-hub/               # AI 论文采集翻译中心
+│   └── skill-creator/              # Skill 创建器
 ├── docs/                # 文档
+│   ├── standards/       # 工程规范（新增）
 │   └── plans/           # 设计文档
+├── scripts/             # 自动化脚本
 └── Makefile            # 快捷命令
 ```
 
@@ -58,6 +60,16 @@ make help
 ```
 
 ## Skills 一览
+
+**总计**: 15 个主 skill + 26 个子 skill
+
+### 🆕 新增独立 Skills（2026-03-27 重构）
+
+| Skill | 描述 | 调用方式 |
+|-------|------|---------|
+| `audio-transcriber` | Whisper 音频转录，支持多语言 | `/audio-transcriber` |
+| `git-commit-analyzer` | Git 提交分析，代码报告生成 | `/git-commit-analyzer` |
+| `image-generator` | 统一的 AI 图片生成接口 | `/image-generator` |
 
 ### AI 创作工具
 
@@ -183,5 +195,21 @@ Private repository - All rights reserved
 
 ---
 
-**当前 Skills：** 11 个主 skill + 26 个子 skill
-**最后更新：** 2026-03-21
+## 📦 2026-03-27 重构成果
+
+### 标准工程化改造
+
+- ✅ 重构 3 个大型 skills，平均减少 54% 行数
+- ✅ 提取 3 个独立 skills，提高复用性
+- ✅ 建立共享工具库（`_shared/`）
+- ✅ 制定工程规范（`docs/standards/`）
+
+### 详细报告
+
+- [重构计划](docs/plans/2026-03-27-skillsets-refactoring-plan.md)
+- [完成报告](docs/plans/2026-03-27-refactoring-completion-report.md)
+
+---
+
+**当前 Skills：** 15 个主 skill + 26 个子 skill
+**最后更新：** 2026-03-27
