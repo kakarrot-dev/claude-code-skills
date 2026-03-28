@@ -1,0 +1,44 @@
+{
+  "project": "boss-agi",
+  "generated_at": "2026-03-28",
+  "papers": [
+    {
+      "id": "memma_2603_18718",
+      "title": "MemMA: Coordinating the Memory Cycle through Multi-Agent Reasoning and In-Situ Self-Evolution",
+      "authors": "Minhua Lin, Zhiwei Zhang, Hanqing Lu, Hui Liu, Xianfeng Tang, Qi He, Xiang Zhang, Suhang Wang",
+      "arxiv": "2603.18718",
+      "date": "2026-03",
+      "output_file": "01-MemMA多Agent记忆协调与自进化系统.md"
+    },
+    {
+      "id": "tmc_2601_09760",
+      "title": "Investigating Tool-Memory Conflicts in Tool-Augmented LLMs",
+      "authors": "Jiali Cheng, Rui Pan, Hadi Amiri",
+      "arxiv": "2601.09760",
+      "date": "2026-01",
+      "output_file": "02-工具记忆冲突检测与解决机制.md"
+    },
+    {
+      "id": "amem_neurips_2025",
+      "title": "A-Mem: Agentic Memory for LLM Agents",
+      "authors": "Wujiang Xu, Zujie Liang, Kai Mei, Hang Gao, Juntao Tan, Yongfeng Zhang",
+      "conference": "NeurIPS 2025",
+      "date": "2025",
+      "output_file": "03-A-Mem智能记忆组织与知识网络.md"
+    },
+    {
+      "id": "memory_agent_bench_2507_05257",
+      "title": "Evaluating Memory in LLM Agents via Incremental Multi-Turn Interactions",
+      "arxiv": "2507.05257",
+      "date": "2025",
+      "output_file": "04-MemoryAgentBench记忆能力评估基准.md"
+    },
+    {
+      "id": "context_engineering_2508_08322",
+      "title": "Context Engineering for Multi-Agent LLM Systems",
+      "arxiv": "2508.08322",
+      "date": "2025",
+      "output_file": "05-上下文工程多Agent系统的上下文管理.md"
+    }
+  ]
+}
