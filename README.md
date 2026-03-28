@@ -6,11 +6,12 @@
 
 ```
 skillsets/
-├── skills/              # Skills 源代码（14个）
-│   ├── _shared/                     # 共享工具库（新增）
-│   ├── audio-transcriber/           # 音频转录器（新增）
-│   ├── git-commit-analyzer/         # Git 提交分析器（新增）
-│   ├── image-generator/             # AI 图片生成器（新增）
+├── skills/              # Skills 源代码（15个）
+│   ├── _shared/                     # 共享工具库
+│   ├── ai-paper-scout/              # AI 论文调研器（新增）
+│   ├── audio-transcriber/           # 音频转录器
+│   ├── git-commit-analyzer/         # Git 提交分析器
+│   ├── image-generator/             # AI 图片生成器
 │   ├── daily-report/                # 项目日报生成器（已重构）
 │   ├── douyin-content-analyzer/     # 抖音视频转录分析（已重构）
 │   ├── xiaohongshu-replicator/      # 小红书笔记生成（已重构）
@@ -60,12 +61,13 @@ make help
 
 ## Skills 一览
 
-**总计**: 14 个主 skill + 26 个子 skill
+**总计**: 15 个主 skill + 26 个子 skill
 
-### 🆕 新增独立 Skills（2026-03-27 重构）
+### 🆕 新增独立 Skills
 
 | Skill | 描述 | 调用方式 |
 |-------|------|---------|
+| `ai-paper-scout` | AI 论文调研器，搜索前沿论文并生成项目落地方案 | `/ai-paper-scout` |
 | `audio-transcriber` | Whisper 音频转录，支持多语言 | `/audio-transcriber` |
 | `git-commit-analyzer` | Git 提交分析，代码报告生成 | `/git-commit-analyzer` |
 | `image-generator` | 统一的 AI 图片生成接口 | `/image-generator` |
@@ -128,6 +130,7 @@ make help
 📋 格式规范：已有文档 → obsidian-markdown-formatter → 规范文档
 📄 文档生成：前端页面/Figma 设计稿 → demo-doc-generator → 产品文档+用户指南
 📚 论文采集：关键词/URL → ai-paper-hub → 双语 Markdown 文档
+🔬 论文调研：项目路径 → ai-paper-scout → 5篇论文落地方案（按项目记忆去重）
 ```
 
 ## Skill 开发流程
@@ -210,5 +213,5 @@ Private repository - All rights reserved
 
 ---
 
-**当前 Skills：** 14 个主 skill + 26 个子 skill
+**当前 Skills：** 15 个主 skill + 26 个子 skill
 **最后更新：** 2026-03-28
