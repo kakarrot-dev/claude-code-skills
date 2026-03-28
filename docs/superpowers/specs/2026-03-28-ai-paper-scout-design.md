@@ -86,7 +86,8 @@ skills/ai-paper-scout/
   },
   "api_keys": {
     "semantic_scholar": "YOUR_API_KEY_HERE",
-    "openai": "YOUR_API_KEY_HERE"
+    "anthropic": "YOUR_API_KEY_HERE",
+    "github": "YOUR_GITHUB_TOKEN_HERE"
   },
   "search": {
     "max_results": 20,
@@ -189,15 +190,12 @@ LLM 打分筛选（相关性 + 代码 + 学术 + 时效）
 - 限流：100 次/5 分钟
 - 返回字段：引用数、影响力分数、作者机构、相关论文
 
-**Papers with Code API**：
-- 端点：`https://paperswithcode.com/api/v1/papers/`
-- 查询示例：`q=multi-agent`
-- 认证：无需认证
-- 限流：未明确限制（建议 1 秒/次）
-- 返回字段：GitHub 仓库、Star 数、任务类型、数据集
-- **备注**：该 API 文档较少，实现时需验证可用性。如不可用，备选方案：
-  1. 爬取 Papers with Code 网页（需遵守 robots.txt）
-  2. 仅依赖 arXiv + Semantic Scholar，通过论文标题搜索 GitHub
+**Papers with Code 集成**：
+- **API 状态**：原 API (`paperswithcode.com/api/v1`) 已重定向到 Hugging Face，不可用
+- **备选方案**：通过论文标题在 GitHub 搜索代码仓库
+  - 使用 GitHub Search API：`https://api.github.com/search/repositories?q={paper_title}+in:readme`
+  - 筛选条件：Star > 50，README 中包含论文标题
+  - 限流：5000 次/小时（需 GitHub Token）
 
 **去重逻辑**：
 1. 优先使用 arXiv ID 匹配
@@ -257,9 +255,9 @@ LLM 打分筛选（相关性 + 代码 + 学术 + 时效）
 2. **图片处理**：
    - 优先从 arXiv HTML 版本提取图片 URL（格式：`https://arxiv.org/html/{arxiv_id}/extracted/{figure}.png`）
    - **Fallback 方案**：
-     1. 如果论文无 HTML 版本，尝试从 PDF 提取（需要 PyMuPDF 库）
-     2. 如果 PDF 提取失败，标注"该论文暂无图片，请查看原文"
-     3. 如果论文来自 Semantic Scholar（非 arXiv），使用其提供的图片 URL
+     1. 如果论文无 HTML 版本，使用 PyMuPDF 从 PDF 提取图片
+     2. 如果 PDF 提取失败，尝试从 Semantic Scholar 获取预览图
+     3. 如果都失败，标注"该论文暂无图片，请查看原文"
    - 保留原始 URL，不下载到本地
    - Markdown 中用 `![Figure 1](url)` 引用
 
@@ -376,9 +374,14 @@ AI：找到 5 篇相关论文（总分 ≥ 60）：
 ### 2. 定期推送模式
 
 **实现方式**：
-定期推送需要外部调度器，Claude Code Skills 本身不支持 cron。推荐方案：
+定期推送需要外部调度器，Claude Code Skills 本身不支持 cron。
 
-1. **系统 cron（推荐）**：
+**推荐方案（按平台）**：
+- **macOS**：使用 launchd（系统原生，开机自启）
+- **Linux**：使用 systemd timer（系统原生，开机自启）
+- **跨平台**：使用系统 cron（简单但需手动配置）
+
+**系统 cron 示例**（最简单，推荐新手）：
    ```bash
    # 编辑 crontab
    crontab -e
@@ -534,7 +537,6 @@ def generate_markdown(paper: dict, project_name: str) -> tuple[str, str]:
 ## 实现优先级
 
 ### Phase 1：核心搜索功能（MVP）
-- [ ] 验证 Papers with Code API 可用性（如不可用，确定备选方案）
 - [ ] 实现 arXiv API 搜索
 - [ ] 实现 Semantic Scholar API 搜索
 - [ ] 基础去重逻辑
@@ -542,7 +544,7 @@ def generate_markdown(paper: dict, project_name: str) -> tuple[str, str]:
 - [ ] 基础翻译功能（生成中英双语 Markdown）
 
 ### Phase 2：完整打分与代码集成
-- [ ] 集成 Papers with Code API（或实现备选方案）
+- [ ] 实现 GitHub Search API 集成（查找论文代码仓库）
 - [ ] 完整打分逻辑（4 个维度）
 - [ ] 图片 URL 提取
 
