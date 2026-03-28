@@ -235,6 +235,11 @@ LLM 打分筛选（相关性 + 代码 + 学术 + 时效）
 格式：{"score": 35, "reason": "该论文的多 Agent 协作框架与项目的 Agent 调度逻辑高度相关"}
 ```
 
+**错误处理**：
+- 如果 LLM 返回格式不符（非 JSON 或缺少字段），使用正则提取分数，理由设为"格式错误"
+- 如果无法提取分数，默认给 20 分（中等相关性）
+- 记录格式错误日志，便于后续优化 Prompt
+
 **筛选阈值**：
 - 总分 ≥ 70 分：强推荐（定期推送）
 - 总分 60-69 分：推荐（主动查询返回）
@@ -406,14 +411,6 @@ AI：找到 5 篇相关论文（总分 ≥ 60）：
 }
 ```
 
-**注意**：`cron` 字段仅作为文档说明，实际调度由外部 cron/systemd/launchd 实现。
-        "min_score": 70
-      }
-    }
-  }
-}
-```
-
 **推送逻辑**：
 1. 定时触发（如每周一 9:00）
 2. 基于项目关键词搜索
@@ -483,9 +480,11 @@ anthropic         # Claude API（翻译和打分）
 python-dateutil   # 日期处理
 Levenshtein       # 标题去重
 
-# 可选依赖
-PyMuPDF           # PDF 图片提取（fallback 方案）
+# 可选依赖（推荐安装）
+PyMuPDF           # PDF 图片提取（当 arXiv HTML 版本不可用时的 fallback）
 ```
+
+**注意**：如果不安装 PyMuPDF，论文图片提取将跳过 PDF fallback，直接标注"该论文暂无图片"。
 
 ### 关键函数签名
 
@@ -535,6 +534,7 @@ def generate_markdown(paper: dict, project_name: str) -> tuple[str, str]:
 ## 实现优先级
 
 ### Phase 1：核心搜索功能（MVP）
+- [ ] 验证 Papers with Code API 可用性（如不可用，确定备选方案）
 - [ ] 实现 arXiv API 搜索
 - [ ] 实现 Semantic Scholar API 搜索
 - [ ] 基础去重逻辑
@@ -542,7 +542,6 @@ def generate_markdown(paper: dict, project_name: str) -> tuple[str, str]:
 - [ ] 基础翻译功能（生成中英双语 Markdown）
 
 ### Phase 2：完整打分与代码集成
-- [ ] 验证 Papers with Code API 可用性
 - [ ] 集成 Papers with Code API（或实现备选方案）
 - [ ] 完整打分逻辑（4 个维度）
 - [ ] 图片 URL 提取
