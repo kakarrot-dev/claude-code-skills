@@ -1,4 +1,0 @@
-{
-  "name": "obsidian-markdown-formatter:analyze",
-  "description": "从文档内容智能判断分类和标签，支持三层信心等级和归档决策，用于知识库整理的分析阶段。由主入口路由调用。"
-}

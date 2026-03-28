@@ -1,4 +1,0 @@
-{
-  "name": "style-dna-builder:cluster",
-  "description": "基于三维分析结果自动聚类，写入 style-dna 并递增更新 design-library 和 item-library。由主入口路由调用。"
-}

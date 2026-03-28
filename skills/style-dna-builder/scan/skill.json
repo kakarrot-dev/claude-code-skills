@@ -1,4 +1,0 @@
-{
-  "name": "style-dna-builder:scan",
-  "description": "扫描 inbox 目录图片并通过 MD5 哈希去重，输出待分析图片列表。由主入口路由调用。"
-}

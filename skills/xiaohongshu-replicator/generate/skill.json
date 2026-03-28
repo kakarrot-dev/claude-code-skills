@@ -1,4 +1,0 @@
-{
-  "name": "xiaohongshu-replicator:generate",
-  "description": "消费 plan 输出的执行指令包，组装提示词并调用 Poe API 批量生成候选配图。由主入口路由调用。"
-}

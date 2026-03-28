@@ -1,4 +1,0 @@
-{
-  "name": "obsidian-markdown-formatter",
-  "description": "对 Obsidian 知识库文档执行 AI 分析、格式规范和智能归档，支持完整处理/仅格式化/仅分析三种模式。当需要规范文档格式、整理 Markdown、批量格式化知识库、或归档文档到正确目录时使用。"
-}

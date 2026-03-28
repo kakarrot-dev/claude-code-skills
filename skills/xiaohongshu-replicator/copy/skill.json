@@ -1,4 +1,0 @@
-{
-  "name": "xiaohongshu-replicator:copy",
-  "description": "基于选题方案生成小红书起粉文案，遵循五节点规范和心理钩子体系。由主入口路由调用。"
-}

@@ -22,7 +22,6 @@ skillsets/
 │   ├── obsidian-markdown-formatter/ # Markdown 格式化
 │   ├── style-dna-builder/           # 视觉风格 DNA 提取
 │   ├── demo-doc-generator/          # 前端 Demo 文档生成器
-│   ├── ai-paper-hub/               # AI 论文采集翻译中心
 │   └── skill-creator/              # Skill 创建器
 ├── docs/                # 文档
 │   ├── standards/       # 工程规范（新增）
