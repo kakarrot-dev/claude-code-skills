@@ -62,7 +62,14 @@ skills/ai-paper-scout/
             └── YYYY-MM-DD-{title}-zh.md
 ```
 
-### 配置文件示例
+### 配置文件管理
+
+**配置文件结构**：
+- `config.example.json` - 模板文件（提交到 git）
+- `config.json` - 实际配置（包含 API Key，不提交）
+- `.gitignore` 中添加 `config.json`
+
+**config.example.json 示例**：
 
 ```json
 {
@@ -72,15 +79,15 @@ skills/ai-paper-scout/
       "enabled": true,
       "keywords": ["multi-agent", "memory system", "tool calling"],
       "schedule": {
-        "enabled": true,
+        "enabled": false,
         "cron": "0 9 * * MON",
         "min_score": 70
       }
     }
   },
   "api_keys": {
-    "semantic_scholar": "YOUR_API_KEY",
-    "openai": "YOUR_API_KEY"
+    "semantic_scholar": "YOUR_API_KEY_HERE",
+    "openai": "YOUR_API_KEY_HERE"
   },
   "search": {
     "max_results": 20,
@@ -92,6 +99,12 @@ skills/ai-paper-scout/
     "preserve_terms": ["Transformer", "BERT", "GPT"]
   }
 }
+```
+
+**首次使用**：
+```bash
+cp config.example.json config.json
+# 编辑 config.json 填入真实 API Key
 ```
 
 ## 核心流程
@@ -177,7 +190,12 @@ LLM 打分筛选（相关性 + 代码 + 学术 + 时效）
 **Papers with Code API**：
 - 端点：`https://paperswithcode.com/api/v1/papers/`
 - 查询示例：`q=multi-agent`
+- 认证：无需认证
+- 限流：未明确限制（建议 1 秒/次）
 - 返回字段：GitHub 仓库、Star 数、任务类型、数据集
+- **备注**：该 API 文档较少，实现时需验证可用性。如不可用，备选方案：
+  1. 爬取 Papers with Code 网页（需遵守 robots.txt）
+  2. 仅依赖 arXiv + Semantic Scholar，通过论文标题搜索 GitHub
 
 **去重逻辑**：
 1. 优先使用 arXiv ID 匹配
@@ -192,8 +210,8 @@ LLM 打分筛选（相关性 + 代码 + 学术 + 时效）
 | 维度 | 权重 | 评分标准 |
 |------|------|---------|
 | 技术相关性 | 40% | LLM 判断论文与项目技术栈的匹配度（0-40分） |
-| 代码实现 | 30% | 有 GitHub +15分，Star>100 +10分，Star>500 +5分 |
-| 学术质量 | 20% | 顶会/顶刊 +10分，引用>50 +5分，引用>100 +5分 |
+| 代码实现 | 30% | 有 GitHub +15分，Star>100 额外+10分，Star>500 额外+5分（最高 30 分） |
+| 学术质量 | 20% | 顶会/顶刊 +10分，引用>50 额外+5分，引用>100 额外+5分（最高 20 分） |
 | 时效性 | 10% | 3个月内 +10分，6个月内 +5分，1年内 +2分 |
 
 **LLM 打分 Prompt**：
@@ -230,7 +248,11 @@ LLM 打分筛选（相关性 + 代码 + 学术 + 时效）
    - 不翻译：作者名、机构名、专有名词（Transformer、BERT 等）
 
 2. **图片处理**：
-   - 从 arXiv 论文提取图片 URL（格式：`https://arxiv.org/html/{arxiv_id}/extracted/{figure}.png`）
+   - 优先从 arXiv HTML 版本提取图片 URL（格式：`https://arxiv.org/html/{arxiv_id}/extracted/{figure}.png`）
+   - **Fallback 方案**：
+     1. 如果论文无 HTML 版本，尝试从 PDF 提取（需要 PyMuPDF 库）
+     2. 如果 PDF 提取失败，标注"该论文暂无图片，请查看原文"
+     3. 如果论文来自 Semantic Scholar（非 arXiv），使用其提供的图片 URL
    - 保留原始 URL，不下载到本地
    - Markdown 中用 `![Figure 1](url)` 引用
 
@@ -346,6 +368,27 @@ AI：找到 5 篇相关论文（总分 ≥ 60）：
 
 ### 2. 定期推送模式
 
+**实现方式**：
+定期推送需要外部调度器，Claude Code Skills 本身不支持 cron。推荐方案：
+
+1. **系统 cron（推荐）**：
+   ```bash
+   # 编辑 crontab
+   crontab -e
+
+   # 添加任务（每周一 9:00）
+   0 9 * * 1 cd /path/to/skillsets && /ai-paper-scout --project boss-agi
+   ```
+
+2. **systemd timer（Linux）**：
+   创建 `~/.config/systemd/user/ai-paper-scout.timer`
+
+3. **launchd（macOS）**：
+   创建 `~/Library/LaunchAgents/com.user.ai-paper-scout.plist`
+
+4. **手动触发**：
+   用户定期运行 `/ai-paper-scout --weekly-digest`
+
 **配置方式**：
 在 `config.json` 中配置项目的推送计划：
 ```json
@@ -354,7 +397,14 @@ AI：找到 5 篇相关论文（总分 ≥ 60）：
     "boss-agi": {
       "schedule": {
         "enabled": true,
-        "cron": "0 9 * * MON",
+        "min_score": 70
+      }
+    }
+  }
+}
+```
+
+**注意**：`cron` 字段仅作为文档说明，实际调度由外部 cron/systemd/launchd 实现。
         "min_score": 70
       }
     }
@@ -397,6 +447,12 @@ AI：找到 5 篇相关论文（总分 ≥ 60）：
 | API 限流（429） | 指数退避重试（1s, 2s, 4s），3次后跳过该平台 |
 | 网络超时 | 单个请求超时 10s，失败后记录日志继续 |
 | 翻译失败 | 保留英文原文，标注"翻译失败，请查看原文" |
+| 无搜索结果 | 提示："未找到相关论文，可以尝试更具体的关键词" |
+| PDF 无法访问 | 跳过图片提取，仅保存文本内容 |
+| 论文无 GitHub 仓库 | 代码实现维度得 0 分，标注"该论文暂无开源代码" |
+| 关键词提取失败 | 使用预设关键词列表（Multi-Agent、Memory、Tool Calling） |
+| 缓存文件损坏 | 重建缓存，记录警告日志 |
+| 项目路径不存在 | 提示用户检查路径，或使用临时关键词搜索 |
 | 无搜索结果 | 提示："未找到相关论文，可以尝试更具体的关键词" |
 | PDF 无法访问 | 跳过图片提取，仅保存文本内容 |
 | 关键词提取失败 | 使用预设关键词列表（Multi-Agent、Memory、Tool Calling） |
