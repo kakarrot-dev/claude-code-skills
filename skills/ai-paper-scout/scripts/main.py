@@ -11,12 +11,16 @@ from score_papers import score_paper, generate_recommendation_reason
 from translate_paper import translate_content, generate_markdown
 from extract_keywords import extract_keywords
 from cache_manager import load_cache, save_cache, is_recommended, add_to_cache
+from format_digest import format_digest
+from datetime import datetime
 
 def main():
     parser = argparse.ArgumentParser(description='AI Paper Scout')
-    parser.add_argument('--keywords', required=True, help='搜索关键词')
+    parser.add_argument('--keywords', required=True, help='搜索关键词（或 auto 自动提取）')
     parser.add_argument('--project', default='boss-agi', help='项目名称')
     parser.add_argument('--max-results', type=int, default=10, help='最大结果数')
+    parser.add_argument('--weekly-digest', action='store_true', help='生成周报模式')
+    parser.add_argument('--min-score', type=int, default=60, help='最低分数阈值')
     args = parser.parse_args()
 
     config = load_config()
@@ -70,7 +74,7 @@ def main():
         print(f"  {paper['title'][:60]}... -> {scores['total']}/100")
 
     # 过滤低分
-    filtered = [p for p in new_papers if p['score'] >= 60]
+    filtered = [p for p in new_papers if p['score'] >= args.min_score]
     print(f"\n✅ 过滤后: {len(filtered)} 篇")
 
     # 更新缓存
@@ -88,6 +92,13 @@ def main():
         print(f"  ✓ {Path(file_path).name}")
 
     print(f"\n🎉 完成！共生成 {len(filtered)} 篇论文文档")
+
+    # 周报模式
+    if args.weekly_digest:
+        digest = format_digest(filtered, args.project)
+        digest_file = output_dir.parent / f"digest-{datetime.now().strftime('%Y-%m-%d')}.md"
+        digest_file.write_text(digest, encoding='utf-8')
+        print(f"\n📬 周报已生成: {digest_file}")
 
 if __name__ == '__main__':
     main()

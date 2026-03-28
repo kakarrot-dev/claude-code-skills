@@ -52,11 +52,25 @@ export ANTHROPIC_API_KEY=your-key
 python scripts/main.py --keywords "multimodal reasoning" --project boss-agi
 ```
 
+### 自动提取关键词
+
+```bash
+python scripts/main.py --keywords auto --project boss-agi
+```
+
+### 周报模式
+
+```bash
+python scripts/main.py --keywords auto --project boss-agi --weekly-digest
+```
+
 ### 参数说明
 
-- `--keywords`: 搜索关键词（必需）
+- `--keywords`: 搜索关键词（必需），或 `auto` 自动提取
 - `--project`: 项目名称（默认 boss-agi）
 - `--max-results`: 每个平台最大结果数（默认 10）
+- `--weekly-digest`: 生成周报文件
+- `--min-score`: 最低分数阈值（默认 60）
 
 ## 输出
 
@@ -64,16 +78,21 @@ python scripts/main.py --keywords "multimodal reasoning" --project boss-agi
 
 - `{arxiv_id}-en.md` - 英文版
 - `{arxiv_id}-cn.md` - 中文版
+- `digest-{date}.md` - 周报（使用 --weekly-digest）
 
 ## 评分标准
 
-**相关性（0-40分）**：
-- 40分：核心技术直接相关
-- 30分：相关领域重要进展
-- 20分：边缘相关
-- 10分：弱相关
+**4 维度打分（总分 100）**：
+- 相关性（0-40分）：LLM 评估与项目的相关度
+- 代码实现（0-30分）：是否有 GitHub 代码仓库
+- 学术质量（0-20分）：基于引用数
+- 时效性（0-10分）：发布时间越近分数越高
 
-低于 20 分的论文会被过滤。
+默认过滤阈值：60 分
+
+## 定期推送
+
+参考 `docs/scheduling-guide.md` 配置系统定时任务（cron/systemd/launchd）。
 
 ## 成本估算
 
