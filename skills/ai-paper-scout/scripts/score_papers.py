@@ -81,3 +81,24 @@ def _call_llm(client, prompt, max_retries):
                 return 0
             time.sleep(2)
     return 0
+
+def generate_recommendation_reason(paper, project_keywords, api_key):
+    """生成推荐理由"""
+    client = anthropic.Anthropic(api_key=api_key)
+
+    prompt = f"""为什么推荐这篇论文给项目（关键词：{', '.join(project_keywords)}）？
+
+论文标题：{paper['title']}
+摘要：{paper.get('abstract', '')[:300]}
+
+用 1-2 句话说明推荐理由。"""
+
+    try:
+        response = client.messages.create(
+            model="claude-haiku-4-5-20251001",
+            max_tokens=150,
+            messages=[{"role": "user", "content": prompt}]
+        )
+        return response.content[0].text.strip()
+    except:
+        return "相关技术论文"

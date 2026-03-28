@@ -7,8 +7,10 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 from config_loader import load_config, validate_config
 from search_papers import search_arxiv, search_semantic_scholar, deduplicate_papers, search_github_repo
-from score_papers import score_paper
+from score_papers import score_paper, generate_recommendation_reason
 from translate_paper import translate_content, generate_markdown
+from extract_keywords import extract_keywords
+from cache_manager import load_cache, save_cache, is_recommended, add_to_cache
 
 def main():
     parser = argparse.ArgumentParser(description='AI Paper Scout')
@@ -20,24 +22,36 @@ def main():
     config = load_config()
     validate_config(config)
 
-    print(f"🔍 搜索关键词: {args.keywords}")
+    # 提取项目关键词
+    print(f"🔍 分析项目: {args.project}")
+    keywords = extract_keywords(f"./{args.project}", config['anthropic_api_key']) if args.keywords == "auto" else [args.keywords]
+    print(f"关键词: {', '.join(keywords)}")
+
+    # 加载推荐缓存
+    cache = load_cache(args.project)
+
+    print(f"\n🔍 搜索关键词: {' '.join(keywords)}")
 
     # 搜索论文
     print("\n📚 搜索 arXiv...")
-    arxiv_papers = search_arxiv(args.keywords, max_results=args.max_results)
+    arxiv_papers = search_arxiv(' '.join(keywords), max_results=args.max_results)
     print(f"找到 {len(arxiv_papers)} 篇")
 
     print("\n📚 搜索 Semantic Scholar...")
-    ss_papers = search_semantic_scholar(args.keywords, max_results=args.max_results)
+    ss_papers = search_semantic_scholar(' '.join(keywords), max_results=args.max_results)
     print(f"找到 {len(ss_papers)} 篇")
 
     # 去重
     all_papers = deduplicate_papers(arxiv_papers + ss_papers)
     print(f"\n✅ 去重后: {len(all_papers)} 篇")
 
+    # 过滤已推荐
+    new_papers = [p for p in all_papers if not is_recommended(p, cache)]
+    print(f"📌 新论文: {len(new_papers)} 篇")
+
     # 打分
     print("\n⭐ 评分中...")
-    for paper in all_papers:
+    for paper in new_papers:
         # 搜索 GitHub 仓库
         github_repo = search_github_repo(paper, config.get('github_token'))
         if github_repo:
@@ -48,11 +62,21 @@ def main():
         scores = score_paper(paper, config['anthropic_api_key'], github_repo)
         paper['score'] = scores['total']
         paper['score_breakdown'] = scores
+
+        # 生成推荐理由
+        if scores['total'] >= 60:
+            paper['reason'] = generate_recommendation_reason(paper, keywords, config['anthropic_api_key'])
+
         print(f"  {paper['title'][:60]}... -> {scores['total']}/100")
 
     # 过滤低分
-    filtered = [p for p in all_papers if p['score'] >= 60]
+    filtered = [p for p in new_papers if p['score'] >= 60]
     print(f"\n✅ 过滤后: {len(filtered)} 篇")
+
+    # 更新缓存
+    for paper in filtered:
+        add_to_cache(paper, cache)
+    save_cache(args.project, cache)
 
     # 翻译并生成文档
     output_dir = Path(__file__).parent.parent / "output" / args.project / "papers"

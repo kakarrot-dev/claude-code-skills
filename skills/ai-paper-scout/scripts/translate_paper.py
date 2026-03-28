@@ -37,6 +37,10 @@ def generate_markdown(paper, output_dir, translate_fn=None):
 - Quality: {score_breakdown.get('quality', 0)}/20
 - Timeliness: {score_breakdown.get('time', 0)}/10"""
 
+    reason_section = ""
+    if paper.get('reason'):
+        reason_section = f"\n**Why Recommended**: {paper['reason']}\n"
+
     en_content = f"""# {paper['title']}
 
 **Authors**: {', '.join(paper.get('authors', [])[:3])}
@@ -48,7 +52,7 @@ def generate_markdown(paper, output_dir, translate_fn=None):
 **PDF**: {paper.get('pdf_url', 'N/A')}
 {github_section}
 {score_detail}
-
+{reason_section}
 ## Abstract
 
 {paper.get('abstract', 'N/A')}
