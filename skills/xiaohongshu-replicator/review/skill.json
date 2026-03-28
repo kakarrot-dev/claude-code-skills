@@ -1,0 +1,4 @@
+{
+  "name": "xiaohongshu-replicator:review",
+  "description": "从候选图中评估视觉质量、风格一致性和产品自然度，推荐最佳发布组合。由主入口路由调用。"
+}

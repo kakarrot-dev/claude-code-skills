@@ -1,0 +1,4 @@
+openai-whisper>=20230314
+ffmpeg-python>=0.2.0
+PyYAML>=6.0
+opencc-python-reimplemented>=0.1.7

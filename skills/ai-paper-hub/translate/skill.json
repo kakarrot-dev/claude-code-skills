@@ -1,0 +1,4 @@
+{
+  "name": "ai-paper-hub:translate",
+  "description": "将英文 AI 论文翻译为产品经理视角的自然中文，输出双语双文档（.zh-cn.md + .en.md），保留专业术语和数学公式。"
+}

@@ -1,0 +1,115 @@
+# Obsidian Knowledge Writer Configuration
+version: "1.0"
+
+# Knowledge Base Settings
+knowledge_base:
+  # ⚠️ REQUIRED: Update this path to match your OneDrive knowledge base location
+  # Default: ~/Library/CloudStorage/OneDrive-个人/知识库
+  root_path: "/Users/kakarrot/Library/CloudStorage/OneDrive-个人/知识库"
+
+  # Topic Categories
+  categories:
+    AI绘画:
+      keywords: ["Stable Diffusion", "Flux", "Midjourney", "DALL-E", "ComfyUI",
+                 "LoRA", "Checkpoint", "提示词", "AI绘画", "图像生成", "Controlnet",
+                 "AI图", "构图", "光线", "镜头", "视觉", "参数", "风格", "艺术",
+                 "画面", "色彩", "质感"]
+
+    AI视频生成:
+      keywords: ["Sora", "Runway", "Kling", "Pika", "Gen-2", "视频生成",
+                 "AI视频", "动画", "Luma", "Veo"]
+
+    编程开发:
+      keywords: ["Python", "JavaScript", "React", "Vue", "Node.js", "API",
+                 "代码", "编程", "开发", "Git", "Docker", "TypeScript"]
+
+    产品设计:
+      keywords: ["Figma", "UI", "UX", "原型", "设计", "交互", "用户体验",
+                 "界面设计", "产品经理", "Sketch"]
+
+    提示词工程:
+      keywords: ["Prompt", "提示词", "GPT", "Claude", "LLM", "AI对话",
+                 "指令工程", "Prompt Engineering", "指令优化", "提示", "AI交互"]
+
+    其他:
+      keywords: []
+
+  classification_threshold: 2  # Minimum keyword matches required for topic classification
+
+# Whisper Settings
+whisper:
+  model: "base"  # Options: tiny, base, small, medium, large (larger = more accurate, slower)
+  language: "auto"  # 'auto' for detection, or force specific: 'zh', 'en', etc.
+  task: "transcribe"  # 'transcribe' or 'translate'
+  temperature: 0.0  # 0.0 = deterministic, higher = more random
+  beam_size: 5  # Beam search width (higher = better quality, slower)
+  best_of: 5  # Number of candidates to consider
+  initial_prompt: ""  # Optional hint for better transcription
+
+# Audio Processing
+audio:
+  format: "wav"
+  sample_rate: 16000
+  channels: 1
+  noise_reduction: false
+  volume_normalization: false
+
+# Analysis Settings
+analysis:
+  strict_mode: true
+  type_detection:
+    enabled: true
+    confidence_threshold: 0.6
+  modules:
+    summary: true
+    key_points: true
+    detailed_notes: true
+    steps: true
+    concepts: true
+    suggestions: true
+    metadata: true
+    original_transcript: true
+  translation:
+    enabled: true
+    keep_original: true
+    target_language: "zh-CN"
+
+# File Handling
+file:
+  naming_pattern: "video-{video_id}-{title_keywords}.md"
+  conflict_strategy: "auto_rename"
+  keep_temp_files: false
+  temp_dir: "~/.cache/obsidian-knowledge-writer"  # User-specific temp directory
+
+# Index Settings
+index:
+  auto_update: true
+  include_sections:
+    - "by_topic"
+    - "by_date"
+    - "by_source"
+    - "statistics"
+  recent_updates_limit: 10
+
+# Performance
+performance:
+  max_workers: 2  # Number of parallel workers
+  timeout:
+    audio_extraction: 300  # Seconds (5 minutes)
+    transcription: 1800  # Seconds (30 minutes)
+    analysis: 600  # Seconds (10 minutes)
+  max_memory_mb: 4096  # Maximum memory usage (4GB)
+
+# Logging
+logging:
+  level: "INFO"
+  log_file: "logs/video_analysis.log"  # Relative to skill directory
+  error_log: "logs/errors/{date}.log"  # Relative to skill directory
+  format: "[{timestamp}] {level} - {message}"
+  retention_days: 30
+
+# Experimental Features (use at your own risk)
+experimental:
+  batch_processing: false  # Process multiple videos in parallel
+  use_subagent: false  # Delegate analysis to sub-agents
+  auto_summary: false  # Generate executive summaries automatically

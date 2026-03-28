@@ -1,0 +1,4 @@
+{
+  "name": "ai-paper-hub:publish",
+  "description": "将翻译后的双语论文 Markdown 写入 VitePress 文档站，自动创建目录、更新索引和站点导航。"
+}

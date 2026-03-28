@@ -1,0 +1,134 @@
+# ============================================================
+# 抖音视频知识库 - 配置文件
+# ============================================================
+
+# 统一知识库路径（OneDrive）
+knowledge_base:
+  # ★ OneDrive 统一知识库根目录
+  root_path: "/Users/kakarrot/Library/CloudStorage/OneDrive-个人/知识库"
+
+  # 主题分类（AI 自动识别后归类）
+  topics:
+    - "AI绘画"
+    - "AI视频生成"
+    - "提示词工程"
+    - "ComfyUI"
+    - "编程"
+    - "其他"
+
+  # 文件命名格式（dy 前缀表示来自抖音）
+  filename_format: "dy-{video_id}-{short_title}.md"
+
+  # 索引文件名称
+  index_file: "index.md"
+
+# 语音识别配置
+whisper:
+  # 模型大小：tiny, base, small, medium, large
+  # base - 快速，适合日常使用
+  # small - 平衡速度和准确度
+  # medium - 高精度（推荐用于高质量知识库）
+  model: "medium"
+
+  # 识别语言（zh=中文，auto=自动检测）
+  language: "zh"
+
+# 文本处理配置
+text_processing:
+  # 简繁转换（将繁体转为简体）
+  convert_to_simplified: true
+
+  # 标点符号恢复（使用 AI 添加标点）
+  restore_punctuation: true
+
+# 主题识别配置
+topic_detection:
+  # 关键词映射（用于识别视频主题）
+  keywords:
+    AI绘画:
+      - "Stable Diffusion"
+      - "SD"
+      - "SDXL"
+      - "Flux"
+      - "Midjourney"
+      - "LoRA"
+      - "生图"
+      - "绘画"
+      - "画质"
+      - "风格"
+      - "提示词"
+      - "Prompt"
+    AI视频生成:
+      - "Sora"
+      - "视频生成"
+      - "动态"
+      - "视频模型"
+      - "Runway"
+      - "Pika"
+      - "视频"
+    提示词工程:
+      - "提示词"
+      - "Prompt"
+      - "关键词"
+      - "描述词"
+      - "咒语"
+    ComfyUI:
+      - "ComfyUI"
+      - "Comfy"
+      - "工作流"
+      - "节点"
+    编程:
+      - "代码"
+      - "编程"
+      - "Python"
+      - "JavaScript"
+      - "开发"
+      - "算法"
+
+  # 默认主题（无法识别时）
+  default_topic: "其他"
+
+  # 主题识别阈值（关键词匹配次数）
+  threshold: 1
+
+# 输出配置
+output:
+  # 本地临时目录
+  local_temp_dir: "./douyin_analysis"
+
+  # 是否保留本地转录文件
+  keep_local_transcript: true
+
+  # 是否在控制台显示转录内容
+  show_transcript: true
+
+  # Obsidian 格式优化
+  obsidian:
+    # 使用 Front Matter（YAML 元数据）
+    use_frontmatter: true
+
+    # 使用 Callout blocks（提示框）
+    use_callouts: true
+
+    # 自动添加标签
+    auto_tags: true
+
+    # 使用任务列表（实用技巧）
+    use_task_lists: true
+
+# AI 内容分析配置
+ai_analysis:
+  # 是否启用 AI 智能分析
+  enabled: true
+
+  # 生成内容概述
+  generate_summary: true
+
+  # 提取核心知识点
+  extract_key_points: true
+
+  # 提取实用技巧
+  extract_techniques: true
+
+  # 提取工具和参数
+  extract_tools_params: true
