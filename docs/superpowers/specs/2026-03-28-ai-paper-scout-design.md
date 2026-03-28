@@ -80,7 +80,6 @@ skills/ai-paper-scout/
       "keywords": ["multi-agent", "memory system", "tool calling"],
       "schedule": {
         "enabled": false,
-        "cron": "0 9 * * MON",
         "min_score": 70
       }
     }
@@ -93,6 +92,9 @@ skills/ai-paper-scout/
     "max_results": 20,
     "time_range_months": 6,
     "min_citations": 5
+  },
+  "scoring": {
+    "model": "claude-sonnet"
   },
   "translation": {
     "model": "claude-haiku",
@@ -453,11 +455,6 @@ AI：找到 5 篇相关论文（总分 ≥ 60）：
 | 关键词提取失败 | 使用预设关键词列表（Multi-Agent、Memory、Tool Calling） |
 | 缓存文件损坏 | 重建缓存，记录警告日志 |
 | 项目路径不存在 | 提示用户检查路径，或使用临时关键词搜索 |
-| 无搜索结果 | 提示："未找到相关论文，可以尝试更具体的关键词" |
-| PDF 无法访问 | 跳过图片提取，仅保存文本内容 |
-| 关键词提取失败 | 使用预设关键词列表（Multi-Agent、Memory、Tool Calling） |
-| 缓存文件损坏 | 重建缓存，记录警告日志 |
-| 项目路径不存在 | 提示用户检查路径，或使用临时关键词搜索 |
 
 ### 性能约束
 
@@ -487,7 +484,7 @@ python-dateutil   # 日期处理
 Levenshtein       # 标题去重
 
 # 可选依赖
-schedule          # 定期推送（如果需要）
+PyMuPDF           # PDF 图片提取（fallback 方案）
 ```
 
 ### 关键函数签名
@@ -542,12 +539,12 @@ def generate_markdown(paper: dict, project_name: str) -> tuple[str, str]:
 - [ ] 实现 Semantic Scholar API 搜索
 - [ ] 基础去重逻辑
 - [ ] LLM 打分（仅相关性维度）
-- [ ] 生成英文 Markdown 文档
+- [ ] 基础翻译功能（生成中英双语 Markdown）
 
-### Phase 2：翻译与增强
-- [ ] 集成 Papers with Code API
+### Phase 2：完整打分与代码集成
+- [ ] 验证 Papers with Code API 可用性
+- [ ] 集成 Papers with Code API（或实现备选方案）
 - [ ] 完整打分逻辑（4 个维度）
-- [ ] 翻译功能（生成中文版）
 - [ ] 图片 URL 提取
 
 ### Phase 3：项目集成
