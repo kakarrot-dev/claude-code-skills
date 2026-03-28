@@ -3,7 +3,8 @@
 ## 概述
 
 AI Paper Scout 是一个通用的 AI 论文搜索与推荐 skill，能够：
-- 从多个权威平台（arXiv、Semantic Scholar、Papers with Code）搜索前沿论文
+- 从权威平台（arXiv、Semantic Scholar）搜索前沿论文
+- 通过 GitHub Search API 查找论文的开源代码实现
 - 基于目标项目的技术栈智能打分和筛选
 - 自动翻译为中英双语 Markdown 文档
 - 支持主动查询和定期推送两种模式
@@ -125,10 +126,11 @@ cp config.example.json config.json
     ↓
 多平台并行搜索
     ├─ arXiv API
-    ├─ Semantic Scholar API
-    └─ Papers with Code API
+    └─ Semantic Scholar API
     ↓
 合并去重（基于 arXiv ID / DOI / 标题）
+    ↓
+GitHub Search API 查找代码仓库（基于论文标题）
     ↓
 LLM 打分筛选（相关性 + 代码 + 学术 + 时效）
     ↓
@@ -234,7 +236,9 @@ LLM 打分筛选（相关性 + 代码 + 学术 + 时效）
 ```
 
 **错误处理**：
-- 如果 LLM 返回格式不符（非 JSON 或缺少字段），使用正则提取分数，理由设为"格式错误"
+- 如果 LLM 返回格式不符（非 JSON 或缺少字段），使用正则提取分数：
+  - 正则规则：`\b([0-3]?[0-9]|40)\b`（匹配 0-40 之间的整数）
+  - 取第一个匹配的数字作为分数
 - 如果无法提取分数，默认给 20 分（中等相关性）
 - 记录格式错误日志，便于后续优化 Prompt
 
@@ -376,12 +380,11 @@ AI：找到 5 篇相关论文（总分 ≥ 60）：
 **实现方式**：
 定期推送需要外部调度器，Claude Code Skills 本身不支持 cron。
 
-**推荐方案（按平台）**：
-- **macOS**：使用 launchd（系统原生，开机自启）
-- **Linux**：使用 systemd timer（系统原生，开机自启）
-- **跨平台**：使用系统 cron（简单但需手动配置）
+**推荐方案**：使用系统 cron（跨平台，配置简单）
 
-**系统 cron 示例**（最简单，推荐新手）：
+Skill 本身只提供配置示例文档，不实现调度器配置生成脚本。用户需手动配置 cron/systemd/launchd。
+
+**系统 cron 配置示例**：
    ```bash
    # 编辑 crontab
    crontab -e
@@ -482,12 +485,8 @@ feedparser        # arXiv RSS 解析
 anthropic         # Claude API（翻译和打分）
 python-dateutil   # 日期处理
 Levenshtein       # 标题去重
-
-# 可选依赖（推荐安装）
-PyMuPDF           # PDF 图片提取（当 arXiv HTML 版本不可用时的 fallback）
+PyMuPDF           # PDF 图片提取（arXiv HTML 不可用时的 fallback）
 ```
-
-**注意**：如果不安装 PyMuPDF，论文图片提取将跳过 PDF fallback，直接标注"该论文暂无图片"。
 
 ### 关键函数签名
 
