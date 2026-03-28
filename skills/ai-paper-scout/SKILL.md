@@ -16,7 +16,9 @@ pip install -r requirements.txt
 
 ## 配置
 
-复制配置模板：
+**在 Claude Code 中运行时无需配置**，会自动使用内置 API。
+
+如需自定义配置，复制配置模板：
 
 ```bash
 cp config.example.json config.json
