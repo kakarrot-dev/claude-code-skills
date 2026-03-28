@@ -6,12 +6,11 @@
 
 ```
 skillsets/
-├── skills/              # Skills 源代码（16个）
+├── skills/              # Skills 源代码（14个）
 │   ├── _shared/                     # 共享工具库（新增）
 │   ├── audio-transcriber/           # 音频转录器（新增）
 │   ├── git-commit-analyzer/         # Git 提交分析器（新增）
 │   ├── image-generator/             # AI 图片生成器（新增）
-│   ├── ai-paper-scout/              # AI 论文搜索推荐（新增）
 │   ├── daily-report/                # 项目日报生成器（已重构）
 │   ├── douyin-content-analyzer/     # 抖音视频转录分析（已重构）
 │   ├── xiaohongshu-replicator/      # 小红书笔记生成（已重构）
@@ -61,7 +60,7 @@ make help
 
 ## Skills 一览
 
-**总计**: 15 个主 skill + 26 个子 skill
+**总计**: 14 个主 skill + 26 个子 skill
 
 ### 🆕 新增独立 Skills（2026-03-27 重构）
 
@@ -211,5 +210,5 @@ Private repository - All rights reserved
 
 ---
 
-**当前 Skills：** 15 个主 skill + 26 个子 skill
-**最后更新：** 2026-03-27
+**当前 Skills：** 14 个主 skill + 26 个子 skill
+**最后更新：** 2026-03-28
