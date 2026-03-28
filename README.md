@@ -61,7 +61,7 @@ make help
 
 ## Skills 一览
 
-**总计**: 15 个主 skill + 26 个子 skill
+**总计**: 15 个主 skill + 22 个子 skill
 
 ### 🆕 新增独立 Skills
 
@@ -113,13 +113,9 @@ make help
 | `douyin-content-analyzer` | 抖音视频 Whisper 转录，自动调用 knowledge-writer 生成文档 | `/douyin-content-analyzer` |
 | `obsidian-knowledge-writer` | 通用知识库写入：内容分析→结构化文档→保存到 Obsidian | `/obsidian-knowledge-writer` |
 | `obsidian-markdown-formatter` | 批量格式化已有文档，规范属性和排版 | `/obsidian-markdown-formatter` |
-| `ai-paper-hub` | AI 论文/教程采集翻译中心，双语双文档存储到 VitePress | `/ai-paper-hub` |
 
 **obsidian-markdown-formatter 子 skill：**
 `analyze`（AI 内容分析）· `format`（Markdown 格式化）· `archive`（智能归档）
-
-**ai-paper-hub 子 skill：**
-`search`（多源搜索+教程推荐）· `translate`（全文翻译+双语格式化）· `publish`（VitePress 发布+索引更新）
 
 ### 协作流程
 
@@ -129,7 +125,6 @@ make help
 🎬 视频创作：图片 → video-prompt-generator → Kling/Sora 提示词
 📋 格式规范：已有文档 → obsidian-markdown-formatter → 规范文档
 📄 文档生成：前端页面/Figma 设计稿 → demo-doc-generator → 产品文档+用户指南
-📚 论文采集：关键词/URL → ai-paper-hub → 双语 Markdown 文档
 🔬 论文调研：项目路径 → ai-paper-scout → 5篇论文落地方案（按项目记忆去重）
 ```
 
