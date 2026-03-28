@@ -595,3 +595,83 @@ AI Paper Scout 是一个通用的论文搜索与推荐工具，核心优势：
 
 实现周期：2-3 天（MVP），1 周（完整版）
 
+
+**配置加载逻辑**：
+1. 检查 `config.json` 是否存在
+   - 不存在 → 提示用户运行 `cp config.example.json config.json` 并配置 API Key
+2. 检查必需的 API Key（anthropic）
+   - 缺失 → 尝试从环境变量 `ANTHROPIC_API_KEY` 读取
+   - 仍缺失 → 报错退出，提示配置方法
+3. 检查可选的 API Key（semantic_scholar, github）
+   - 缺失 → 跳过对应平台，记录警告日志
+   - semantic_scholar 缺失 → 仅使用 arXiv
+   - github 缺失 → 代码实现维度得 0 分
+
+**环境变量支持**：
+- `ANTHROPIC_API_KEY` - Claude API（必需）
+- `SEMANTIC_SCHOLAR_API_KEY` - Semantic Scholar API（可选）
+- `GITHUB_TOKEN` - GitHub Search API（可选）
+
+
+**GitHub Search 策略**：
+
+1. **优先使用精确标识符**：
+   - 如果论文有 arXiv ID，搜索：`arxiv:{arxiv_id}`
+   - 如果论文有 DOI，搜索：`doi:{doi}`
+
+2. **标题搜索（fallback）**：
+   - 预处理标题：
+     - 移除冠词（a, an, the）
+     - 移除标点符号
+     - 提取核心术语（前 5 个实词）
+   - 搜索查询：`{processed_title} in:readme`
+
+3. **结果筛选**：
+   - Star > 50（避免低质量仓库）
+   - README 包含论文标题关键词（相似度 > 0.7）
+   - 如果找到多个仓库，按 Star 数排序取第一个
+
+
+**LLM 打分错误处理（优化版）**：
+
+1. **格式错误时重试**：
+   - 第一次返回格式不符 → 重试一次，使用更严格的 prompt：
+     ```
+     你必须严格按照 JSON 格式返回：{"score": 数字, "reason": "文字"}
+     不要添加任何其他内容。
+     ```
+   - 第二次仍失败 → 使用正则提取分数
+
+2. **正则提取规则**：
+   - 正则：`\b([0-3]?[0-9]|40)\b`（匹配 0-40 之间的整数）
+   - 取第一个匹配的数字作为分数
+   - 理由设为"格式错误，自动提取"
+
+3. **无法提取时的处理**：
+   - 默认给 10 分（低相关性，更保守）
+   - 在最终输出中标注"⚠️ 相关性评分不可靠"
+   - 记录错误日志，包含原始 LLM 响应
+
+
+**图片提取 Fallback 失败判定**：
+
+1. **arXiv HTML 版本判定**：
+   - 访问 `https://arxiv.org/html/{arxiv_id}`
+   - HTTP 404 → 无 HTML 版本，进入 fallback
+   - HTTP 200 但无 `<img>` 标签 → 无图片，进入 fallback
+   - 图片 URL 返回 404 → 标记为失败，进入 fallback
+
+2. **PyMuPDF 提取判定**：
+   - PDF 下载失败（HTTP 非 200）→ 失败
+   - PDF 解析失败（PyMuPDF 抛异常）→ 失败
+   - 提取到 0 张图片 → 失败
+   - 成功提取 ≥ 1 张图片 → 成功，停止 fallback
+
+3. **Semantic Scholar 预览图判定**：
+   - API 返回 `openGraphImageUrl` 字段 → 成功
+   - 字段为空或 null → 失败
+
+4. **最终处理**：
+   - 三层都失败 → 仍生成文档，标注"该论文暂无图片，请查看原文"
+   - 无图片不影响文档生成，但在推荐理由中提示用户
+
