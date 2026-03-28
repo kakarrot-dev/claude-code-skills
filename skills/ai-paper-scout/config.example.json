@@ -1,0 +1,11 @@
+{
+  "anthropic_api_key": "your-api-key-here",
+  "semantic_scholar_api_key": "optional-api-key",
+  "github_token": "optional-github-token",
+  "default_project": "boss-agi",
+  "search_settings": {
+    "max_results": 10,
+    "months_back": 6,
+    "min_score": 60
+  }
+}
