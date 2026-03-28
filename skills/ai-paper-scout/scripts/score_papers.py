@@ -1,25 +1,70 @@
 import anthropic
 import re
 import time
+from datetime import datetime
 
-def score_paper(paper, api_key, max_retries=3):
-    """使用 Claude 评估论文相关性（0-40分）"""
+def score_paper(paper, api_key, github_repo=None, max_retries=3):
+    """完整的 4 维度打分"""
     client = anthropic.Anthropic(api_key=api_key)
 
-    prompt = f"""评估这篇论文的相关性（0-40分）：
+    # 1. 相关性（0-40分）
+    relevance_prompt = f"""评估论文相关性（0-40分）：
 
 标题：{paper['title']}
 摘要：{paper.get('abstract', 'N/A')[:500]}
 
-评分标准：
-- 40分：核心技术直接相关
-- 30分：相关领域重要进展
-- 20分：边缘相关
-- 10分：弱相关
-- 0分：不相关
+只返回数字。"""
 
-只返回数字分数。"""
+    relevance = _call_llm(client, relevance_prompt, max_retries)
 
+    # 2. 代码实现（0-30分）
+    if github_repo:
+        code_score = 30
+    else:
+        code_score = 0
+
+    # 3. 学术质量（0-20分）
+    citations = paper.get('citation_count', 0)
+    if citations >= 100:
+        quality_score = 20
+    elif citations >= 50:
+        quality_score = 15
+    elif citations >= 10:
+        quality_score = 10
+    else:
+        quality_score = 5
+
+    # 4. 时效性（0-10分）
+    pub_date = paper.get('published')
+    if pub_date:
+        try:
+            from dateutil import parser as date_parser
+            pub = date_parser.parse(pub_date)
+            days_ago = (datetime.now(pub.tzinfo) - pub).days
+            if days_ago <= 30:
+                time_score = 10
+            elif days_ago <= 90:
+                time_score = 7
+            elif days_ago <= 180:
+                time_score = 5
+            else:
+                time_score = 2
+        except:
+            time_score = 5
+    else:
+        time_score = 5
+
+    total = relevance + code_score + quality_score + time_score
+    return {
+        "total": total,
+        "relevance": relevance,
+        "code": code_score,
+        "quality": quality_score,
+        "time": time_score
+    }
+
+def _call_llm(client, prompt, max_retries):
+    """调用 LLM 并提取分数"""
     for attempt in range(max_retries):
         try:
             response = client.messages.create(
@@ -27,16 +72,12 @@ def score_paper(paper, api_key, max_retries=3):
                 max_tokens=50,
                 messages=[{"role": "user", "content": prompt}]
             )
-
             text = response.content[0].text.strip()
             match = re.search(r'\d+', text)
             if match:
-                score = int(match.group())
-                return min(max(score, 0), 40)
-
-        except Exception as e:
+                return int(match.group())
+        except Exception:
             if attempt == max_retries - 1:
                 return 0
             time.sleep(2)
-
     return 0

@@ -3,6 +3,8 @@ import feedparser
 from datetime import datetime, timedelta
 from dateutil import parser as date_parser
 import Levenshtein
+import re
+import time
 
 def search_arxiv(keywords, months_back=6, max_results=10):
     """搜索 arXiv 论文"""
@@ -90,3 +92,46 @@ def deduplicate_papers(papers):
         unique.append(paper)
 
     return unique
+
+def search_github_repo(paper, github_token=None):
+    """搜索论文对应的 GitHub 代码仓库"""
+    headers = {"Authorization": f"token {github_token}"} if github_token else {}
+
+    # 优先使用 arXiv ID
+    if paper.get("arxiv_id"):
+        query = paper["arxiv_id"]
+    else:
+        # 预处理标题：移除特殊字符，取前5个关键词
+        title = re.sub(r'[^\w\s]', '', paper["title"])
+        words = title.split()[:5]
+        query = " ".join(words)
+
+    url = "https://api.github.com/search/repositories"
+    params = {"q": query, "sort": "stars", "per_page": 3}
+
+    try:
+        resp = requests.get(url, headers=headers, params=params, timeout=10)
+        if resp.status_code != 200:
+            return None
+
+        for repo in resp.json().get("items", []):
+            if repo["stargazers_count"] < 50:
+                continue
+
+            # 检查 README 相似度
+            readme_url = f"https://api.github.com/repos/{repo['full_name']}/readme"
+            readme_resp = requests.get(readme_url, headers=headers, timeout=10)
+            if readme_resp.status_code == 200:
+                readme = readme_resp.json().get("content", "")
+                if paper["title"][:30].lower() in readme.lower():
+                    return {
+                        "url": repo["html_url"],
+                        "stars": repo["stargazers_count"],
+                        "description": repo.get("description", "")
+                    }
+
+        time.sleep(1)  # 避免限流
+    except Exception:
+        pass
+
+    return None

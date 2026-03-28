@@ -25,6 +25,18 @@ def generate_markdown(paper, output_dir, translate_fn=None):
     title_slug = paper['title'][:50].replace(' ', '-').replace('/', '-')
 
     # 英文版
+    github_section = ""
+    if paper.get('github'):
+        gh = paper['github']
+        github_section = f"\n**GitHub**: [{gh['url']}]({gh['url']}) ⭐ {gh['stars']}\n"
+
+    score_breakdown = paper.get('score_breakdown', {})
+    score_detail = f"""**Score**: {paper.get('score', 0)}/100
+- Relevance: {score_breakdown.get('relevance', 0)}/40
+- Code: {score_breakdown.get('code', 0)}/30
+- Quality: {score_breakdown.get('quality', 0)}/20
+- Timeliness: {score_breakdown.get('time', 0)}/10"""
+
     en_content = f"""# {paper['title']}
 
 **Authors**: {', '.join(paper.get('authors', [])[:3])}
@@ -34,8 +46,8 @@ def generate_markdown(paper, output_dir, translate_fn=None):
 **arXiv ID**: {arxiv_id}
 
 **PDF**: {paper.get('pdf_url', 'N/A')}
-
-**Score**: {paper.get('score', 0)}/100
+{github_section}
+{score_detail}
 
 ## Abstract
 
@@ -50,6 +62,11 @@ def generate_markdown(paper, output_dir, translate_fn=None):
         cn_title = translate_fn(paper['title'])
         cn_abstract = translate_fn(paper.get('abstract', '')[:500])
 
+        cn_github = ""
+        if paper.get('github'):
+            gh = paper['github']
+            cn_github = f"\n**代码仓库**: [{gh['url']}]({gh['url']}) ⭐ {gh['stars']}\n"
+
         cn_content = f"""# {cn_title}
 
 **作者**: {', '.join(paper.get('authors', [])[:3])}
@@ -59,8 +76,8 @@ def generate_markdown(paper, output_dir, translate_fn=None):
 **arXiv ID**: {arxiv_id}
 
 **PDF**: {paper.get('pdf_url', 'N/A')}
-
-**评分**: {paper.get('score', 0)}/100
+{cn_github}
+{score_detail}
 
 ## 摘要
 

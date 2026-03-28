@@ -6,7 +6,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 
 from config_loader import load_config, validate_config
-from search_papers import search_arxiv, search_semantic_scholar, deduplicate_papers
+from search_papers import search_arxiv, search_semantic_scholar, deduplicate_papers, search_github_repo
 from score_papers import score_paper
 from translate_paper import translate_content, generate_markdown
 
@@ -38,12 +38,20 @@ def main():
     # 打分
     print("\n⭐ 评分中...")
     for paper in all_papers:
-        score = score_paper(paper, config['anthropic_api_key'])
-        paper['score'] = score
-        print(f"  {paper['title'][:60]}... -> {score}/40")
+        # 搜索 GitHub 仓库
+        github_repo = search_github_repo(paper, config.get('github_token'))
+        if github_repo:
+            paper['github'] = github_repo
+            print(f"  🔗 找到代码: {github_repo['url']}")
+
+        # 4 维度打分
+        scores = score_paper(paper, config['anthropic_api_key'], github_repo)
+        paper['score'] = scores['total']
+        paper['score_breakdown'] = scores
+        print(f"  {paper['title'][:60]}... -> {scores['total']}/100")
 
     # 过滤低分
-    filtered = [p for p in all_papers if p['score'] >= 20]
+    filtered = [p for p in all_papers if p['score'] >= 60]
     print(f"\n✅ 过滤后: {len(filtered)} 篇")
 
     # 翻译并生成文档
