@@ -8,7 +8,7 @@ import hashlib
 from pathlib import Path
 from datetime import datetime
 
-MEMORY_DIR = Path(__file__).parent.parent / "memory"
+MEMORY_DIR = Path.home() / ".claude" / "memory" / "ai-paper-scout"
 
 def get_memory_file(project_path):
     """获取项目的记忆文件路径"""

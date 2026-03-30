@@ -1,74 +1,65 @@
-# 论文搜索策略
+# 论文搜索策略补充
 
-## 搜索来源
+SKILL.md 已包含搜索流程概述，本文档提供脚本用法和高级技巧。
 
-### 1. arXiv
-- **URL**: https://arxiv.org/
-- **API**: http://export.arxiv.org/api/query
-- **优势**: 最全面的预印本库，更新快
-- **搜索策略**:
-  - 使用 API 直接搜索
-  - 限制最近 6 个月
-  - 优先分类: cs.AI, cs.LG, cs.CL, cs.CV
-- **内容获取**: PDF 链接直接可用
+## 脚本用法
 
-### 2. Papers with Code
-- **URL**: https://paperswithcode.com/
-- **优势**: 有代码实现，可直接参考
-- **搜索策略**:
-  - 使用 WebSearch 搜索 "site:paperswithcode.com <关键词>"
-  - 使用 WebFetch 获取页面内容
-  - 提取 GitHub 链接和 star 数
-- **内容获取**: 页面包含论文摘要和链接
+### search_papers.py
 
-### 3. Hugging Face Papers
-- **URL**: https://huggingface.co/papers
-- **优势**: 有 demo 和模型，易于实验
-- **搜索策略**:
-  - 使用 WebSearch 搜索 "site:huggingface.co/papers <关键词>"
-  - 使用 WebFetch 获取论文详情
-  - 提取 Space demo 链接
-- **内容获取**: 页面包含完整摘要
+```bash
+# 聚合搜索（arXiv + Semantic Scholar 去重）
+python search_papers.py "transformer optimization" --source all
 
-### 4. Semantic Scholar
-- **URL**: https://www.semanticscholar.org/
-- **优势**: 学术搜索引擎，引用关系清晰
-- **搜索策略**:
-  - 使用 WebSearch 搜索 "site:semanticscholar.org <关键词>"
-  - 使用 WebFetch 获取论文页面
-  - 提取引用数和相关论文
-- **内容获取**: 页面包含摘要和 PDF 链接
+# 仅 arXiv
+python search_papers.py "RAG retrieval" --source arxiv
 
-## 关键词生成策略
+# 仅 Semantic Scholar（按引用数排序）
+python search_papers.py "recommendation cold start" --source ss
+```
 
-基于项目分析结果，生成 3-5 组关键词：
+返回字段：`title`, `abstract`, `url`, `pdf_url`, `published`, `authors`, `source`
+Semantic Scholar 额外返回：`citation_count`, `arxiv_id`
 
-### 技术栈关键词
-- 框架名 + 优化/加速/改进
-- 例: "pytorch optimization", "react performance"
+### analyze_project.py
 
-### 问题导向关键词
-- 识别的瓶颈 + 解决方案
-- 例: "latency reduction inference", "cold start recommendation"
+```bash
+python analyze_project.py /path/to/project
+```
 
-### 领域特定关键词
-- 产品类型 + AI 技术
-- 例: "chatbot retrieval augmented generation", "image generation diffusion"
+支持的依赖文件：package.json、requirements.txt、pyproject.toml、setup.py、go.mod、Cargo.toml、pom.xml、build.gradle(.kts)、composer.json、Gemfile
 
-### 组合策略
-- 技术栈 + 问题 + 方法
-- 例: "transformer pytorch inference optimization"
+### paper_memory.py
 
-## 论文筛选标准
+```bash
+# 查看项目已生成的论文
+python paper_memory.py list /path/to/project
+```
 
-- 发表时间: 最近 6 个月优先
-- 引用数: 参考但不强制（新论文引用少）
-- 代码可用性: 有代码实现优先
-- 相关度: 与项目技术栈匹配度高
+记忆存储位置：`~/.claude/memory/ai-paper-scout/{project_hash}.json`
 
-## 内容获取方法
+## 关键词组合技巧
 
-1. **优先级**: arXiv PDF > HTML 版本 > 摘要
-2. **PDF 处理**: 下载后使用 Read 工具读取
-3. **HTML 处理**: 使用 WebFetch 直接获取
-4. **失败处理**: 降级到摘要，标注"仅摘要"
+好的搜索需要 3-5 组关键词，覆盖不同角度：
+
+| 类型 | 模式 | 示例 |
+|------|------|------|
+| 技术栈 + 优化 | `{框架} optimization/acceleration` | `pytorch inference optimization` |
+| 问题 + 方案 | `{瓶颈} reduction/solution` | `latency reduction LLM serving` |
+| 领域 + 方法 | `{产品类型} {AI 技术}` | `chatbot retrieval augmented generation` |
+| 组合 | `{技术栈} {问题} {方法}` | `transformer cold start few-shot` |
+
+技巧：
+- 用英文关键词搜索覆盖面更广
+- 加 "2024" 或 "2025" 可进一步过滤时效性
+- Semantic Scholar 按引用数排序适合找经典方法，arXiv 按日期排序适合找最新进展
+
+## Papers with Code / Hugging Face
+
+这两个源没有稳定 API，通过 WebSearch + WebFetch 获取：
+
+```
+WebSearch: "site:paperswithcode.com {关键词}"
+WebSearch: "site:huggingface.co/papers {关键词}"
+```
+
+从搜索结果中提取论文标题、链接、GitHub star 数（PwC）或 Space demo 链接（HF）。

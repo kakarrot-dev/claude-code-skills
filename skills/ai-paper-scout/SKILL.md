@@ -16,8 +16,8 @@ description: 分析项目技术栈和架构，从 arXiv/Papers with Code/Hugging
 - 本地路径 → 直接分析
 
 **技术栈识别**
-自动读取并分析：
-- `package.json` / `requirements.txt` / `go.mod` / `Cargo.toml` 等依赖文件
+运行 `python scripts/analyze_project.py <项目路径>` 自动检测，或手动读取：
+- `package.json` / `requirements.txt` / `pyproject.toml` / `setup.py` / `go.mod` / `Cargo.toml` / `pom.xml` / `build.gradle` / `composer.json` / `Gemfile` 等依赖文件
 - `README.md` / `docs/` 目录中的架构文档
 - 主要代码文件（识别框架、库的 import 语句）
 
@@ -50,11 +50,13 @@ description: 分析项目技术栈和架构，从 arXiv/Papers with Code/Hugging
 - 领域特定（如 "recommendation system cold start"）
 
 **多源搜索**
-并行搜索以下来源，每个来源获取 2-3 篇，总计 10 篇：
+并行搜索以下来源，总计筛选出最相关的 5-10 篇：
 
-1. **arXiv**（通过 arXiv API）
-   - 搜索最近 6 个月的论文
-   - 优先 cs.AI, cs.LG, cs.CL 分类
+1. **arXiv + Semantic Scholar**（通过 `scripts/search_papers.py`）
+   - 运行 `python scripts/search_papers.py "<关键词>" --source all`
+   - arXiv：按提交日期过滤最近 6 个月，优先 cs.AI/cs.LG/cs.CL
+   - Semantic Scholar：按引用数排序，自动去重
+   - 脚本会聚合两个源并去重返回
 
 2. **Papers with Code**（通过 WebSearch + WebFetch）
    - 搜索有代码实现的论文
@@ -64,13 +66,11 @@ description: 分析项目技术栈和架构，从 arXiv/Papers with Code/Hugging
    - 搜索 huggingface.co/papers
    - 优先有 Space demo 的论文
 
-4. **Semantic Scholar**（通过 WebSearch + WebFetch）
-   - 搜索高引用论文
-   - 获取摘要和 PDF 链接
+详细用法见 `references/search-strategy.md`。
 
 **记忆去重**
 - 使用 `scripts/paper_memory.py` 按项目记录已生成的论文
-- 每个项目有独立的记忆文件（存储在 `memory/{项目hash}.json`）
+- 每个项目有独立的记忆文件（存储在 `~/.claude/memory/ai-paper-scout/{项目hash}.json`）
 - 根据标题和作者生成唯一 ID
 - 过滤掉该项目已生成过的论文，只保留新论文
 - 每次运行生成 5 篇新论文的落地文档
@@ -130,7 +130,7 @@ description: 分析项目技术栈和架构，从 arXiv/Papers with Code/Hugging
 另外生成一个 `README.md` 索引文件，列出本次生成的论文和优先级建议。
 
 **记忆机制**：
-- 已生成的论文记录在 `skills/ai-paper-scout/memory/generated_papers.json`
+- 已生成的论文记录在 `~/.claude/memory/ai-paper-scout/` 目录下
 - 同一篇论文（相同标题和作者）只生成一次
 - 每次运行自动过滤已生成的论文，确保输出的都是新内容
 

@@ -4,120 +4,112 @@
     {
       "id": 1,
       "prompt": "我们团队在做一个基于 LangChain 的 RAG 应用，用的是 Python + FastAPI，向量数据库是 Pinecone。现在遇到两个问题：1) 检索召回率不高，用户问的问题经常找不到相关文档；2) 生成的答案有时候会出现幻觉。能帮我找一些最新的论文，看看有什么改进方法吗？项目在 ~/projects/rag-chatbot",
-      "expected_output": "分析项目技术栈（Python/FastAPI/LangChain/Pinecone），识别 RAG 召回率和幻觉问题，搜索 10 篇相关论文（检索增强、幻觉缓解、向量检索优化等方向），生成包含具体实施步骤的落地方案",
+      "expected_output": "分析项目技术栈（Python/FastAPI/LangChain/Pinecone），识别 RAG 召回率和幻觉问题，搜索相关论文，生成 5 篇落地文档 + README 索引",
       "files": [],
       "assertions": [
         {
-          "name": "生成了项目分析文件",
-          "check": "输出目录包含 project-analysis.md 文件"
+          "name": "生成了 5 篇论文落地文档",
+          "check": "ai-paper-scout-output/ 目录包含 01-*.md 到 05-*.md 共 5 个文件"
         },
         {
-          "name": "生成了论文列表文件",
-          "check": "输出目录包含 papers-list.md 文件"
-        },
-        {
-          "name": "生成了落地指导方案",
-          "check": "输出目录包含 implementation-guide.md 文件"
+          "name": "生成了 README 索引",
+          "check": "ai-paper-scout-output/README.md 存在，包含论文清单表格和优先级"
         },
         {
           "name": "识别了正确的技术栈",
-          "check": "project-analysis.md 中提到 Python、FastAPI、LangChain、Pinecone"
+          "check": "README.md 项目概况部分提到 Python、FastAPI、LangChain、Pinecone"
         },
         {
           "name": "识别了核心问题",
-          "check": "project-analysis.md 中明确提到召回率和幻觉两个问题"
-        },
-        {
-          "name": "找到了足够数量的论文",
-          "check": "papers-list.md 包含至少 8 篇论文（目标 10 篇，允许少量失败）"
+          "check": "README.md 中明确提到召回率和幻觉两个问题"
         },
         {
           "name": "论文与问题相关",
-          "check": "papers-list.md 中至少 5 篇论文与 RAG/检索/幻觉相关"
+          "check": "至少 3 篇论文标题或内容与 RAG/检索增强/幻觉缓解相关"
         },
         {
-          "name": "提供了具体实施步骤",
-          "check": "implementation-guide.md 包含至少 3 个方案，每个方案有明确的步骤列表"
+          "name": "每篇文档包含 5 个标准部分",
+          "check": "每篇 01-05 文档包含：论文概述、技术深度解析、项目应用分析、落地实施方案、代码示例和参考"
         },
         {
-          "name": "包含优先级评估",
-          "check": "implementation-guide.md 包含优先级表格，有影响力/可行性/成本评分"
+          "name": "落地方案有具体步骤",
+          "check": "每篇文档的'落地实施方案'部分包含 5-8 个编号步骤"
         },
         {
-          "name": "提供了学习路径",
-          "check": "implementation-guide.md 包含必读论文清单和代码仓库链接"
+          "name": "README 包含优先级建议",
+          "check": "README.md 包含 P0/P1/P2 优先级分类的实施建议"
         }
       ]
     },
     {
       "id": 2,
       "prompt": "帮我分析这个仓库 https://github.com/vercel/next.js 找一些前沿的 AI 论文，看看能不能用 AI 技术优化前端开发体验",
-      "expected_output": "克隆 Next.js 仓库，分析其技术栈和架构，搜索前端 AI 应用相关论文（代码生成、UI 自动化、性能优化等），生成针对前端框架的 AI 增强方案",
+      "expected_output": "克隆 Next.js 仓库，分析技术栈，搜索前端 AI 应用相关论文，生成 5 篇落地文档 + README 索引",
       "files": [],
       "assertions": [
         {
-          "name": "生成了完整的三个文件",
-          "check": "输出目录包含 project-analysis.md、papers-list.md、implementation-guide.md"
+          "name": "生成了 5 篇论文落地文档",
+          "check": "ai-paper-scout-output/ 目录包含 01-*.md 到 05-*.md 共 5 个文件"
         },
         {
-          "name": "识别了 Next.js 技术栈",
-          "check": "project-analysis.md 中提到 React、Next.js、TypeScript 等前端技术"
+          "name": "生成了 README 索引",
+          "check": "ai-paper-scout-output/README.md 存在，包含论文清单表格"
         },
         {
-          "name": "找到了前端相关的 AI 论文",
-          "check": "papers-list.md 中至少 5 篇论文与前端/UI/代码生成/性能优化相关"
+          "name": "识别了前端技术栈",
+          "check": "README.md 中提到 React、Next.js、TypeScript"
         },
         {
-          "name": "论文数量达标",
-          "check": "papers-list.md 包含至少 8 篇论文"
+          "name": "论文与前端 AI 相关",
+          "check": "至少 3 篇论文与代码生成/UI 自动化/前端性能优化/开发体验相关"
         },
         {
-          "name": "提供了前端场景的落地方案",
-          "check": "implementation-guide.md 中的方案针对前端开发体验优化"
+          "name": "每篇文档结构完整",
+          "check": "每篇文档包含 5 个标准部分（概述/技术解析/应用分析/实施方案/代码参考）"
         },
         {
-          "name": "包含优先级评估",
-          "check": "implementation-guide.md 包含优先级表格"
+          "name": "README 包含优先级建议",
+          "check": "README.md 包含分优先级的实施建议"
         }
       ]
     },
     {
       "id": 3,
       "prompt": "我们公司做推荐系统的，技术栈是 PyTorch + Redis + Kafka，现在冷启动问题很严重，新用户和新商品的推荐效果很差。另外实时推荐的延迟也有点高，能不能找一些论文研究一下怎么优化？",
-      "expected_output": "识别推荐系统技术栈和冷启动、延迟两个核心问题，搜索推荐系统相关论文（冷启动解决方案、实时推理优化、图神经网络等），生成包含优先级评估的实施方案",
+      "expected_output": "识别推荐系统技术栈和冷启动/延迟问题，搜索相关论文，生成 5 篇落地文档 + README 索引",
       "files": [],
       "assertions": [
         {
-          "name": "生成了完整的三个文件",
-          "check": "输出目录包含 project-analysis.md、papers-list.md、implementation-guide.md"
+          "name": "生成了 5 篇论文落地文档",
+          "check": "ai-paper-scout-output/ 目录包含 01-*.md 到 05-*.md 共 5 个文件"
+        },
+        {
+          "name": "生成了 README 索引",
+          "check": "ai-paper-scout-output/README.md 存在"
         },
         {
           "name": "识别了推荐系统技术栈",
-          "check": "project-analysis.md 中提到 PyTorch、Redis、Kafka"
+          "check": "README.md 中提到 PyTorch、Redis、Kafka"
         },
         {
-          "name": "识别了冷启动和延迟问题",
-          "check": "project-analysis.md 中明确提到冷启动和实时推荐延迟两个问题"
+          "name": "识别了两个核心问题",
+          "check": "README.md 中明确提到冷启动和延迟两个问题"
         },
         {
-          "name": "找到了推荐系统相关论文",
-          "check": "papers-list.md 中至少 6 篇论文与推荐系统/冷启动/实时推理相关"
+          "name": "论文覆盖两个问题",
+          "check": "至少 2 篇论文关于冷启动，至少 1 篇关于实时推理/延迟优化"
         },
         {
-          "name": "论文数量达标",
-          "check": "papers-list.md 包含至少 8 篇论文"
+          "name": "每篇文档结构完整",
+          "check": "每篇文档包含 5 个标准部分"
         },
         {
-          "name": "方案针对性强",
-          "check": "implementation-guide.md 中至少有 2 个方案分别针对冷启动和延迟问题"
+          "name": "落地方案可执行",
+          "check": "每篇文档的实施方案包含具体步骤、资源需求和技术风险"
         },
         {
-          "name": "包含优先级评估",
-          "check": "implementation-guide.md 包含优先级表格，有综合得分"
-        },
-        {
-          "name": "提供了学习路径",
-          "check": "implementation-guide.md 包含必读论文和代码仓库"
+          "name": "README 包含优先级建议",
+          "check": "README.md 包含按时间或重要性分级的实施建议（如立即/中期/长期 或 P0/P1/P2）"
         }
       ]
     }
