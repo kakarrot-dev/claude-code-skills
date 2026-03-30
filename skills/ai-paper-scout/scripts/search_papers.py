@@ -2,6 +2,7 @@
 """
 搜索 AI 论文的辅助脚本
 支持 arXiv API 和 Semantic Scholar API
+增强时效性判断和前沿性评分
 """
 
 import json
@@ -10,13 +11,68 @@ import urllib.request
 import urllib.parse
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta
+from typing import Dict, List
 
 
-def search_arxiv(query, max_results=5, months=6):
-    """搜索 arXiv 论文，支持真实日期过滤"""
+def calculate_freshness(published_date: str) -> Dict:
+    """计算论文新鲜度和分类标签"""
+    try:
+        pub_date = datetime.strptime(published_date[:10], "%Y-%m-%d")
+        days_ago = (datetime.now() - pub_date).days
+
+        if days_ago <= 30:
+            category = "🔥 最新突破"
+            freshness_score = 1.0
+        elif days_ago <= 90:
+            category = "⚡ 近期热点"
+            freshness_score = 0.8
+        elif days_ago <= 180:
+            category = "📈 半年内"
+            freshness_score = 0.6
+        elif days_ago <= 365:
+            category = "📚 一年内"
+            freshness_score = 0.4
+        else:
+            category = "📖 经典方法"
+            freshness_score = 0.2
+
+        return {
+            "days_ago": days_ago,
+            "category": category,
+            "freshness_score": freshness_score,
+            "published_display": f"{published_date[:10]} ({days_ago}天前)"
+        }
+    except:
+        return {
+            "days_ago": 999,
+            "category": "❓ 未知",
+            "freshness_score": 0.0,
+            "published_display": published_date
+        }
+
+
+def calculate_frontier_score(paper: Dict) -> float:
+    """计算前沿性评分 (0-100)"""
+    freshness = paper.get('freshness_info', {}).get('freshness_score', 0.5)
+    citations = paper.get('citation_count', 0)
+
+    # 时效性权重 70%，引用数权重 30%
+    time_score = freshness * 70
+
+    # 引用数归一化（对数缩放）
+    if citations > 0:
+        import math
+        citation_score = min(30, math.log10(citations + 1) * 10)
+    else:
+        citation_score = 0
+
+    return round(time_score + citation_score, 1)
+
+
+def search_arxiv(query, max_results=5, months=3):
+    """搜索 arXiv 论文，默认最近3个月"""
     base_url = "http://export.arxiv.org/api/query?"
 
-    # 日期过滤：通过 submittedDate 范围限制
     date_from = (datetime.now() - timedelta(days=months * 30)).strftime("%Y%m%d")
     date_to = datetime.now().strftime("%Y%m%d")
     date_filter = f" AND submittedDate:[{date_from} TO {date_to}]"
@@ -49,14 +105,17 @@ def search_arxiv(query, max_results=5, months=6):
             if title_el is None or id_el is None:
                 continue
 
+            published = published_el.text.strip()[:10] if published_el is not None else ''
+
             paper = {
                 'title': ' '.join(title_el.text.strip().split()),
                 'abstract': ' '.join(summary_el.text.strip().split()) if summary_el is not None else '',
                 'url': id_el.text.strip(),
                 'pdf_url': id_el.text.strip().replace('/abs/', '/pdf/') + '.pdf',
-                'published': published_el.text.strip()[:10] if published_el is not None else '',
+                'published': published,
                 'authors': [],
-                'source': 'arxiv'
+                'source': 'arxiv',
+                'freshness_info': calculate_freshness(published)
             }
 
             for author in entry.findall('atom:author', ns):
@@ -64,6 +123,7 @@ def search_arxiv(query, max_results=5, months=6):
                 if name_el is not None:
                     paper['authors'].append(name_el.text.strip())
 
+            paper['frontier_score'] = calculate_frontier_score(paper)
             papers.append(paper)
 
         return papers
@@ -74,17 +134,17 @@ def search_arxiv(query, max_results=5, months=6):
 
 
 def search_semantic_scholar(query, max_results=5, year_from=None):
-    """搜索 Semantic Scholar 论文（免费 API，无需 key）"""
+    """搜索 Semantic Scholar 论文，默认最近1年"""
     base_url = "https://api.semanticscholar.org/graph/v1/paper/search"
 
     if year_from is None:
-        year_from = (datetime.now() - timedelta(days=180)).strftime("%Y")
+        year_from = (datetime.now() - timedelta(days=365)).strftime("%Y")
 
     params = {
         "query": query,
         "limit": max_results,
         "year": f"{year_from}-",
-        "fields": "title,abstract,url,year,authors,citationCount,externalIds,openAccessPdf",
+        "fields": "title,abstract,url,year,authors,citationCount,externalIds,openAccessPdf,publicationDate",
         "sort": "citationCount:desc"
     }
 
@@ -102,18 +162,21 @@ def search_semantic_scholar(query, max_results=5, year_from=None):
         for item in data.get('data', []):
             arxiv_id = (item.get('externalIds') or {}).get('ArXiv', '')
             pdf_info = item.get('openAccessPdf') or {}
+            pub_date = item.get('publicationDate', '') or f"{item.get('year', '')}-01-01"
 
             paper = {
                 'title': item.get('title', ''),
                 'abstract': item.get('abstract', ''),
                 'url': item.get('url', ''),
                 'pdf_url': pdf_info.get('url', ''),
-                'published': str(item.get('year', '')),
+                'published': pub_date,
                 'authors': [a.get('name', '') for a in (item.get('authors') or [])],
                 'citation_count': item.get('citationCount', 0),
                 'arxiv_id': arxiv_id,
-                'source': 'semantic_scholar'
+                'source': 'semantic_scholar',
+                'freshness_info': calculate_freshness(pub_date)
             }
+            paper['frontier_score'] = calculate_frontier_score(paper)
             papers.append(paper)
 
         return papers
@@ -123,12 +186,12 @@ def search_semantic_scholar(query, max_results=5, year_from=None):
         return []
 
 
-def search_all(query, max_per_source=3, months=6):
-    """聚合搜索：arXiv + Semantic Scholar，去重后返回"""
+def search_all(query, max_per_source=3, months=3):
+    """聚合搜索：arXiv + Semantic Scholar，去重后按前沿性排序"""
     arxiv_papers = search_arxiv(query, max_results=max_per_source, months=months)
     ss_papers = search_semantic_scholar(query, max_results=max_per_source)
 
-    # 按标题去重（取小写前 50 字符作为 key）
+    # 按标题去重
     seen = set()
     merged = []
     for p in arxiv_papers + ss_papers:
@@ -136,6 +199,9 @@ def search_all(query, max_per_source=3, months=6):
         if key not in seen:
             seen.add(key)
             merged.append(p)
+
+    # 按前沿性评分排序
+    merged.sort(key=lambda x: x.get('frontier_score', 0), reverse=True)
 
     return merged
 
