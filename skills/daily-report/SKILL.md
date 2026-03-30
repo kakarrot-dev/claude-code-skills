@@ -86,25 +86,29 @@ description: 从 Git 提交记录生成项目日报、文档变更、版本变�
 按照 [报告格式规范](references/report-formats.md) 生成日报文档。
 
 **写作原则**：
+- 必须包含完整 frontmatter（version/title/author/lastUpdated）
+- author 字段通过 `git config user.name` 动态获取
 - 简报风，像人写给领导的工作汇报
-- 个人产出高度归纳，不逐条罗列 commit
+- 个人产出按主题归纳，不按日期罗列
 - 去掉技术细节，只保留业务描述
+- 多分支开发时标注分支名
 
-文件路径：`{文档输出路径}/YYYY-MM-DD-日报.md`
+文件路径：`{文档输出路径}/项目追踪/YYYY-MM-DD/日报.md`
 
 ### Step 6: 生成文档变更记录
 
 按时间倒序排列，文件路径去掉 `docs/src/` 前缀。
 
-文件路径：`{文档输出路径}/项目追踪/YYYY-MM-DD-文档变更.md`
+文件路径：`{文档输出路径}/项目追踪/YYYY-MM-DD/文档变更.md`
 
 ### Step 7: 生成版本变更记录
 
 过滤规则：
 - 跳过 merge commit
 - 保留 feat/fix/refactor/perf/chore/docs
+- 多分支时分组展示
 
-文件路径：`{文档输出路径}/项目追踪/YYYY-MM-DD-版本变更.md`
+文件路径：`{文档输出路径}/项目追踪/YYYY-MM-DD/版本变更.md`
 
 ### Step 8: 生成功能迭代文档
 
