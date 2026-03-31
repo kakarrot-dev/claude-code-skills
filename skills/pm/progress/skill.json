@@ -1,4 +1,0 @@
-{
-  "name": "pm:progress",
-  "description": "从 Git 仓库提交记录生成 AI 智能日报，自动接续上次覆盖范围，确保每条 commit 不遗漏。"
-}

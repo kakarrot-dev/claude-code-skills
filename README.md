@@ -17,7 +17,7 @@ skillsets/
 │   ├── xiaohongshu-replicator/      # 小红书笔记生成（已重构）
 │   ├── image-prompt-generator/      # 图片提示词生成器
 │   ├── video-prompt-generator/      # 视频提示词生成器
-│   ├── pm/                          # 产品 AI 团队
+│   ├── pm/                          # 产品管理工作流（已重构）
 │   ├── obsidian-knowledge-writer/   # 知识库文档生成
 │   ├── obsidian-markdown-formatter/ # Markdown 格式化
 │   ├── style-dna-builder/           # 视觉风格 DNA 提取
