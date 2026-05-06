@@ -1,6 +1,10 @@
-# 日报游标
+# boss-agi 进度游标
 
-- last_until: 2026-03-30T23:59:59+08:00
-- last_commit: e7c7cff
-- last_report: docs/src/项目追踪/2026-03-30/日报.md
-- current_version: 0.5.0
+## 最近一次采集
+
+- **last_until**: 2026-04-03T00:00:00+08:00
+- **last_report_date**: 2026-04-02
+
+## 说明
+
+下次运行时将从 `last_until` 时间点开始采集新提交。

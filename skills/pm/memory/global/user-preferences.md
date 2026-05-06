@@ -12,11 +12,23 @@
 
 ## 审查关注点
 <!-- 记录用户在产品审查时的关注重点 -->
-- 暂无记录
+- 审查喜欢"产品 + 架构双角度"覆盖 — 不仅要问"用户用着顺不顺"，也要看模块解耦、可观测性、通道收敛
+- 报告写在 `docs/superpowers/reviews/YYYY-MM-DD-<topic>.md`，与 plans/specs 同父目录
+- 基线对比是第一手材料 — 先把上轮审查的每一条核对「已修/部分/未修」再谈新发现
 
 ## 文档详细程度
 <!-- 记录用户偏好的文档详细程度 -->
-- 暂无记录
+- 审查报告允许长（本次近 300 行），但要分级（P0/P1/P2）+ 证据（file_path:line）+ 修复批次
+- plan 文档每个任务含完整代码块，不接受 TBD/placeholder
+- 不喜欢末尾总结段、客套话，也不要用 emoji 装饰
+- 回复代码改动时只说改了啥，不贴完整代码（除非明确要）
+
+## 执行流程
+<!-- 记录用户偏好的执行方式 -->
+- 小批量修复（6h 内）喜欢直接在 `main` 分支提交，不用单独开 feature branch
+- subagent-driven-development 模式下偏好 Sonnet implementer + Opus reviewer 的混搓（成本/质量平衡）
+- 多任务批次接受 fixup commit 作为 reviewer minor nits 的修正方式（不要求 squash）
+- 进度通过 TaskCreate/TaskUpdate 显式呈现，不要在回复里贴代码块展示每个任务
 
 ---
-*最后更新：2026-02-11*
+*最后更新：2026-04-17*
