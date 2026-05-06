@@ -1,4 +1,4 @@
 {
   "name": "pm",
-  "description": "协调产品开发工作流程，包括需求分析、设计协调、原型实现和项目日报，支持需求驱动/产品审查/快速执行/AI架构/项目日报五种模式。当需要分析需求、写产品文档、出设计方案、做原型、生成项目日报、或讨论产品功能规划时使用。"
+  "description": "产品管理工作流协调器。4 种工作模式（new 0→1 / iterate 1→∞ / review 产品验收 / develop 原型开发）+ 3 个独立工具（progress-report / competitive-analysis / ai-architecture）。HTML 评审稿是 PRD 的唯一权威源，前 3 个模式产出 HTML 评审稿，develop 模式按评审稿落地代码 demo。当需要做新功能、迭代优化、产品验收、写产品文档、出设计方案、做原型、生成日报、AI 架构设计时使用。"
 }

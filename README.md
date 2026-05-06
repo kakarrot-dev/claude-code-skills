@@ -6,7 +6,7 @@
 
 ```
 skillsets/
-├── skills/              # Skills 源代码（15个）
+├── skills/              # Skills 源代码（16个）
 │   ├── _shared/                     # 共享工具库
 │   ├── ai-paper-scout/              # AI 论文调研器（新增）
 │   ├── audio-transcriber/           # 音频转录器
@@ -18,6 +18,7 @@ skillsets/
 │   ├── image-prompt-generator/      # 图片提示词生成器
 │   ├── video-prompt-generator/      # 视频提示词生成器
 │   ├── pm/                          # 产品管理工作流（已重构）
+│   ├── obsidian-article-translator/ # 英文 Markdown 文章翻译为简体中文
 │   ├── obsidian-knowledge-writer/   # 知识库文档生成
 │   ├── obsidian-markdown-formatter/ # Markdown 格式化
 │   ├── style-dna-builder/           # 视觉风格 DNA 提取
@@ -61,7 +62,7 @@ make help
 
 ## Skills 一览
 
-**总计**: 15 个主 skill + 22 个子 skill
+**总计**: 16 个主 skill + 22 个子 skill
 
 ### 🆕 新增独立 Skills
 
@@ -100,11 +101,19 @@ make help
 
 | Skill | 描述 | 调用方式 |
 |-------|------|---------|
-| `pm` | 产品开发流程协调器 v5.0 - 双轨制：传统产品/AI 产品 | `/pm` |
+| `pm` | 产品开发流程协调器 v6.0 - 4 模式 + 3 工具，HTML 评审稿为 PRD 唯一权威源 | `/pm` |
 | `daily-report` | 项目日报生成器，Git 提交 → 日报+文档变更+版本变更+功能迭代 | `/daily-report` |
 
-**pm 子 skill：**
-`discover`（需求挖掘）· `discuss`（需求讨论）· `analyze`（需求分析）· `confirm`（需求确认）· `prototype-design`（原型设计）· `prototype-build`（原型制作）· `prd`（PRD）· `scenario-doc`（场景文档）
+**pm 子 skill（11 个）：**
+
+模式（产品视角）：
+`modes/new`（0→1 新功能）· `modes/iterate`（1→∞ 迭代）· `modes/review`（产品验收）· `modes/develop`（原型开发）
+
+共享工作单元：
+`shared/brainstorm`（产品视角头脑风暴）· `shared/html-review`（HTML 评审稿）· `shared/implementation-spec`（实施文档）· `shared/demo-builder`（demo 代码）
+
+独立工具（直接调用）：
+`tools/progress-report`（项目日报）· `tools/competitive-analysis`（竞品分析）· `tools/ai-architecture`（AI 架构设计）
 
 ### 知识库工具
 
@@ -113,6 +122,7 @@ make help
 | `douyin-content-analyzer` | 抖音视频 Whisper 转录，自动调用 knowledge-writer 生成文档 | `/douyin-content-analyzer` |
 | `obsidian-knowledge-writer` | 通用知识库写入：内容分析→结构化文档→保存到 Obsidian | `/obsidian-knowledge-writer` |
 | `obsidian-markdown-formatter` | 批量格式化已有文档，规范属性和排版 | `/obsidian-markdown-formatter` |
+| `obsidian-article-translator` | 英文 Markdown 文章翻译为简体中文，完整保留 Obsidian 元素 | `/obsidian-article-translator` |
 
 **obsidian-markdown-formatter 子 skill：**
 `analyze`（AI 内容分析）· `format`（Markdown 格式化）· `archive`（智能归档）
@@ -126,6 +136,7 @@ make help
 📋 格式规范：已有文档 → obsidian-markdown-formatter → 规范文档
 📄 文档生成：前端页面/Figma 设计稿 → demo-doc-generator → 产品文档+用户指南
 🔬 论文调研：项目路径 → ai-paper-scout → 5篇论文落地方案（按项目记忆去重）
+👔 产品开发：想法 → /pm（new/iterate）→ HTML 评审稿 → /pm develop → 实施文档 → 代码 demo
 ```
 
 ## Skill 开发流程
@@ -208,5 +219,5 @@ Private repository - All rights reserved
 
 ---
 
-**当前 Skills：** 15 个主 skill + 26 个子 skill
-**最后更新：** 2026-03-28
+**当前 Skills：** 16 个主 skill + 29 个子 skill
+**最后更新：** 2026-05-06
