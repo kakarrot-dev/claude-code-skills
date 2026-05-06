@@ -62,7 +62,7 @@ make help
 
 ## Skills 一览
 
-**总计**: 16 个主 skill + 22 个子 skill
+**总计**: 16 个主 skill + 25 个子 skill
 
 ### 🆕 新增独立 Skills
 
@@ -86,7 +86,7 @@ make help
 `scan`（扫描去重）· `analyze-visual`（3D 空间分析）· `analyze-items`（物品识别）· `analyze-aesthetics`（设计美学）· `cluster`（聚类写入）
 
 **xiaohongshu-replicator 子 skill：**
-`analyze-note`（文案分析）· `analyze-images`（配图分析）· `generate-copy`（文案生成）· `generate-prompts`（提示词生成）· `generate-images`（批量生图）· `review`（审核选图）
+`plan`（选题策划）· `copy`（文案生成）· `generate`（批量生图）· `review`（审核选图）· `cover`（封面合成）
 
 ### 文档生成工具
 
@@ -101,19 +101,16 @@ make help
 
 | Skill | 描述 | 调用方式 |
 |-------|------|---------|
-| `pm` | 产品开发流程协调器 v6.0 - 4 模式 + 3 工具，HTML 评审稿为 PRD 唯一权威源 | `/pm` |
+| `pm` | 产品管理工作流协调器 - 4 模式（new/iterate/review/develop），HTML 评审稿为 PRD 唯一权威源 | `/pm` |
 | `daily-report` | 项目日报生成器，Git 提交 → 日报+文档变更+版本变更+功能迭代 | `/daily-report` |
 
-**pm 子 skill（11 个）：**
+**pm 子 skill（8 个）：**
 
 模式（产品视角）：
 `modes/new`（0→1 新功能）· `modes/iterate`（1→∞ 迭代）· `modes/review`（产品验收）· `modes/develop`（原型开发）
 
 共享工作单元：
 `shared/brainstorm`（产品视角头脑风暴）· `shared/html-review`（HTML 评审稿）· `shared/implementation-spec`（实施文档）· `shared/demo-builder`（demo 代码）
-
-独立工具（直接调用）：
-`tools/progress-report`（项目日报）· `tools/competitive-analysis`（竞品分析）· `tools/ai-architecture`（AI 架构设计）
 
 ### 知识库工具
 
@@ -219,5 +216,5 @@ Private repository - All rights reserved
 
 ---
 
-**当前 Skills：** 16 个主 skill + 29 个子 skill
+**当前 Skills：** 16 个主 skill + 25 个子 skill
 **最后更新：** 2026-05-06
