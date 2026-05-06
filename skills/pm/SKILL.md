@@ -1,13 +1,13 @@
 ---
 name: pm
-description: 产品管理工作流协调器。提供 4 种工作模式（new / iterate / review / develop）和 3 个独立工具（progress-report / competitive-analysis / ai-architecture）。HTML 评审稿是 PRD 的唯一权威源，前 3 个模式产出 HTML 评审稿，develop 模式按评审稿落地代码 demo。
+description: 产品管理工作流协调器。4 种工作模式（new / iterate / review / develop）。HTML 评审稿是 PRD 的唯一权威源，前 3 个模式产出 HTML 评审稿，develop 模式按评审稿落地代码 demo。
 ---
 
 # 产品经理（PM）
 
 ## 概述
 
-产品管理工作流协调中心，4 个工作模式 + 3 个独立工具。
+产品管理工作流协调中心，4 个工作模式。
 
 **触发方式：** `/pm` 或自然语言描述需求
 
@@ -15,29 +15,22 @@ description: 产品管理工作流协调器。提供 4 种工作模式（new / i
 
 | 模式 | 子 skill | 适用场景 | 流程 |
 |---|---|---|---|
-| `pm:new` | `modes/new` | 0→1 新功能/新模块（无现有产品） | brainstorm（JTBD）→ html-review |
-| `pm:iterate` | `modes/iterate` | 1→∞ 迭代（已有产品要改） | 现状走查 → brainstorm（痛点）→ html-review |
-| `pm:review` | `modes/review` | 已开发代码做产品验收 | product-review → 问题清单 → 逐题 brainstorm → html-review |
+| `pm:new` | `modes/new` | 0→1 新功能/新模块（无现有产品） | brainstorm（JTBD + localhost 浏览器选方案）→ html-review |
+| `pm:iterate` | `modes/iterate` | 1→∞ 迭代（已有产品要改） | 现状走查 → brainstorm（痛点 + localhost 浏览器选方案）→ html-review |
+| `pm:review` | `modes/review` | 已开发代码做产品验收 | product-review → 问题清单 → 逐题 brainstorm（浏览器对比修复方案）→ html-review |
 | `pm:develop` | `modes/develop` | 把评审稿落地为代码 demo | implementation-spec → demo-builder |
 
 **核心约定：**
 
 - **前 3 个模式（new / iterate / review）严格遵循 `references/product-mindset.md`**：只看场景与体验，不讨论技术
+- **brainstorm 强制开启 localhost 浏览器预览**：视觉/布局类方案选择必须在浏览器里并列对比，需求大纲确认前推最后一屏；纯文字问题（JTBD、用户故事）仍在终端
 - **develop 模式严格遵循 `references/dev-mindset.md`**：严格还原评审稿与实施文档，不二次发挥
-- **HTML 评审稿是 PRD 的唯一权威源**，落库 `<项目根>/docs/pm/YYYY-MM-DD-<module>-review.html`
+- **HTML 评审稿是 PRD 的唯一权威源**，由 `shared/html-review` 在 brainstorm 通过后产出，落库 `<项目根>/docs/pm/YYYY-MM-DD-<module>-review.html`
 - **实施文档**与评审稿同目录、同 slug、`-spec.md` 结尾
-
-## 3 个独立工具（直接调用，不走模式）
-
-| 工具 | 子 skill | 用途 |
-|---|---|---|
-| `pm:progress` | `tools/progress-report` | 从 Git 提交生成项目日报、文档变更追踪、版本变更、功能迭代 |
-| `pm:competitive` | `tools/competitive-analysis` | 竞品分析 |
-| `pm:ai-architect` | `tools/ai-architecture` | AI 底层架构设计（上下文/RAG/Agent/记忆系统） |
 
 ## 意图路由
 
-听到这些关键词 → 路由到对应模式或工具：
+听到这些关键词 → 路由到对应模式：
 
 | 关键词 | 路由 |
 |---|---|
@@ -45,9 +38,6 @@ description: 产品管理工作流协调器。提供 4 种工作模式（new / i
 | "改进/优化/迭代/扩展"、"这个功能体验不好" | `modes/iterate` |
 | "审查/验收/找问题/检查质量" | `modes/review` |
 | "把评审稿做成代码/开发原型/落地 demo" | `modes/develop` |
-| "出日报/进度/提交记录/团队周报" | `tools/progress-report` |
-| "竞品分析/对比 X 公司" | `tools/competitive-analysis` |
-| "AI 架构/RAG/Agent/上下文工程/记忆系统" | `tools/ai-architecture` |
 
 含混时主动追问一句：
 
@@ -98,9 +88,37 @@ description: 产品管理工作流协调器。提供 4 种工作模式（new / i
 
 写入 `memory/projects/{项目名}/{config.md, decisions.md, lessons.md}`。
 
-### 3. 听需求 → 路由
+### 3. 展示 4 模式卡片（强制 · 每次 /pm 都要展示）
 
-按"意图路由"表分发到模式或工具。
+加载项目上下文之后、听需求之前，**必须**先把 4 个工作模式以卡片表格形式展示给用户：
+
+```
+👔 PM · 项目已加载（或新项目引导完成）
+📂 {项目名} · 分支 {branch}
+🧠 已加载 config / decisions / lessons / user-preferences
+
+**最近上下文摘要：**
+- {1-3 行从 decisions.md 末尾提炼的最新进展 / 待提交文档}
+
+---
+
+请选择本次工作模式：
+
+| 模式 | 触发情境 | 流程 |
+|---|---|---|
+| `pm:new` | 0→1 新功能/新模块（无现有产品） | brainstorm → html-review |
+| `pm:iterate` | 1→∞ 迭代（已有产品要改） | 现状走查 → brainstorm → html-review |
+| `pm:review` | 已开发代码做产品验收 | product-review → 逐题 brainstorm → html-review |
+| `pm:develop` | 把评审稿落地为代码 demo | implementation-spec → demo-builder |
+
+直接说需求即可，含混我会追问澄清。
+```
+
+即使用户在 `/pm` 后直接给了具体需求，也要先展示卡片做一次确认（除非用户明确说了模式名，如"iterate"、"new"等）。
+
+### 4. 听需求 → 路由
+
+按"意图路由"表分发到模式。
 
 ## 验收机制（每个阶段后展示）
 
@@ -172,7 +190,7 @@ memory/
 
 ### 启动
 1. 识别项目，加载 / 引导配置
-2. 听需求，路由模式/工具
+2. 听需求，路由到模式
 3. 给状态卡确认进入
 
 ### 执行中
@@ -208,8 +226,6 @@ A: 任何验收环节都可以调整，触发该阶段的返工
 - 🎨 html-review（产品设计师 + 文档工程师）
 - 🔧 implementation-spec（技术 Lead）
 - ⚙️ demo-builder（原型工程师）
-- 🧠 ai-architecture（AI 架构师）
-- 📊 progress-report（日报生成器）
 - 🔎 product-review（产品审查员）
 - ✅ 完成 / ❌ 失败 / ⏸️ 暂停 / 🔄 返工
 

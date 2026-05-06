@@ -110,7 +110,7 @@ user-invocable: false
 
 预览方式（任选）：
 - 直接 open <文件路径>（macOS / Windows 双击）
-- 启动 brainstorming server 在浏览器看（如 brainstorm 时开了 server，可继续用）
+- brainstorm 阶段已开的 localhost server 仍在运行，可推送到 screen_dir/review-final.html 继续在浏览器看
 
 请走查后回复：
 - "通过" → 进入 develop 模式落地代码
@@ -140,12 +140,10 @@ user-invocable: false
 
 ## 与 brainstorm 的衔接
 
-如果 brainstorm 阶段开了 server：
-- 评审稿生成后，可以推送到 `screen_dir/review-final.html`（完整 HTML，不走 frame）
-- 也可以提示用户直接 `open` 文件
+brainstorm 阶段强制开 server，到本步骤时 server 必然在运行：
 
-如果没开 server：
-- 提示 `open docs/pm/<文件名>` 即可
+- 评审稿生成后，**推送到 `screen_dir/review-final.html`**（完整 HTML，不走 frame），让用户在已熟悉的浏览器窗口里直接看到最终稿
+- 同时给出文件路径，方便用户单独 `open` 或后续分享
 
 ## 退出
 

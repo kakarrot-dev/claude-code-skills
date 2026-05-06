@@ -31,11 +31,11 @@ user-invocable: false
     └─ 与用户对齐"我们说的是同一个东西"
     ↓
 shared/brainstorm（mode=iterate, extra_context=现状摘要）
-    ├─ 起步问对话方式（开/不开浏览器）
-    ├─ 1→∞ 开局问题集（痛点 / 改动边界 / 一致性 vs 打破 / 迭代 vs 重做）
+    ├─ 起步自动拉起 localhost 浏览器预览（强制）
+    ├─ 1→∞ 开局问题集（痛点 / 改动边界 / 一致性 vs 打破 / 迭代 vs 重做，纯文字在终端）
     ├─ 按需深挖（competitive-analysis 调用 tools/competitive-analysis）
-    ├─ 逐页深挖（保留哪些 / 改哪些 / 加哪些）
-    └─ 输出需求大纲，用户验收
+    ├─ 逐页深挖（"保留 vs 改 vs 加" 等视觉/布局方案推一屏到浏览器对比）
+    └─ 输出需求大纲（浏览器最后一屏 + 终端验收卡）
     ↓
 shared/html-review（input=outline）
     ├─ 同 new 模式
