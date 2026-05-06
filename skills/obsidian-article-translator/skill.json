@@ -1,0 +1,4 @@
+{
+  "name": "obsidian-article-translator",
+  "description": "把英文 Markdown 文章翻译成简体中文，输出为 `{原名}.cn.md`，完整保留 Obsidian 元素（frontmatter、内链、标签、代码块、图片、脚注、表格）。当用户需要翻译英文文章、英译中、翻译 md 文件、翻译技术文档/博客/新闻/论文、或把 Obsidian 英文笔记翻译成中文时使用。"
+}

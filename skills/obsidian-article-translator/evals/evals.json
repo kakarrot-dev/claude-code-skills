@@ -1,0 +1,12 @@
+{
+  "skill_name": "obsidian-article-translator",
+  "evals": [
+    {
+      "id": 0,
+      "name": "karpathy-llm-wiki-tech-article",
+      "prompt": "请把这篇英文文章翻译成简体中文：/Users/kk/Library/CloudStorage/OneDrive-个人/知识库/raw/articles/2026-04/How to Build Karpathy's LLM Wiki The Complete Guide to AI-Maintained Knowledge Bases.md",
+      "expected_output": "生成 `{原名}.cn.md` 文件，完整保留 Obsidian 元素（frontmatter 结构、[[内链]]、#标签、代码块、图片、脚注、表格），title 和部分 frontmatter 翻译为中文，专有名词保留英文，关键术语首次出现加括号标注原文",
+      "files": []
+    }
+  ]
+}

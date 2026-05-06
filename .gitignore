@@ -44,3 +44,6 @@ __pycache__/
 # Test outputs
 test-output/
 skills/douyin-content-analyzer/douyin_analysis/
+
+# Skill-creator eval workspaces
+.evals/
