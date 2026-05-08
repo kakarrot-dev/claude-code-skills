@@ -86,7 +86,7 @@ make link
 
 ### 关键子 skill 流水线
 
-- **`pm`** — `modes/{new,iterate,review,develop}` 编排四个工作模式；`shared/{brainstorm,html-review,implementation-spec,demo-builder}` 为可复用的工作单元。HTML 评审稿是 PRD 的唯一权威源。
+- **`pm`** — `modes/{new,iterate,review,develop}` 编排四个工作模式；`shared/{brainstorm,html-review,implementation-spec,demo-builder,screenshot}` 为可复用的工作单元。HTML 评审稿是 PRD 的唯一权威源。
 - **`xiaohongshu-replicator`** — `plan` → `copy` → `generate` → `review` → `cover`
 - **`style-dna-builder`** — `scan` → `analyze-visual` → `analyze-items` → `analyze-aesthetics` → `cluster`
 - **`demo-doc-generator`** — `capture` / `figma-capture` → `product-spec` / `user-guide`
