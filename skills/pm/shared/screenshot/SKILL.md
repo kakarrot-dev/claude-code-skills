@@ -57,6 +57,23 @@ bash skills/pm/shared/screenshot/capture.sh strategy-list --seq 3
   - `菜单项 hover 加 bg-soft 高亮`
   - `空状态缺 illustration + 文案`
 
+## 环境前置（macOS 权限）
+
+`screencapture` 需要终端进程拥有 **Screen Recording** 权限，否则会报：
+
+```
+could not create image from display
+```
+
+授权方法：
+
+1. 打开 **系统设置 → 隐私与安全性 → 屏幕录制**
+2. 把当前终端 App（Terminal / iTerm / Warp / 或 Claude Code 所在的 IDE）打勾
+3. 退出并重启该终端 App
+4. 再次调用 capture.sh 验证
+
+未授权时脚本检测到截图文件未生成，会退出码 1 + 报 `❌ 截图取消或失败`。
+
 ## 平台限制
 
 - **首期仅 macOS**。`uname` 检查非 Darwin 直接退出码 2
