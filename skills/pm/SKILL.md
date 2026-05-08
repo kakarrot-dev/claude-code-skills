@@ -160,11 +160,13 @@ description: 产品管理工作流协调器。4 种工作模式（new / iterate 
 |---|---|
 | HTML 评审稿 | `<项目根>/docs/pm/YYYY-MM-DD-<module>-review.html` |
 | 实施文档 | `<项目根>/docs/pm/YYYY-MM-DD-<module>-spec.md` |
+| 截图资源 | `<项目根>/docs/pm/assets/YYYY-MM-DD-<module>/*.png` |
 | 产品审查报告 | `<项目根>/docs/superpowers/reviews/YYYY-MM-DD-<module>-review-report.md` |
 | 头脑风暴中间产物 | `<项目根>/.superpowers/brainstorm/`（gitignore） |
 | 设计/实施计划 | `<项目根>/docs/plans/YYYY-MM-DD-<topic>-design.md` |
 
 提醒新项目把 `.superpowers/` 加到 `.gitignore`。
+注意：`docs/pm/assets/` **进 git**（评审稿是 PRD 权威源，截图同属 PRD）。
 
 ## 记忆系统
 
