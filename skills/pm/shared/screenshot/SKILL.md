@@ -32,10 +32,10 @@ review 模式审查员发现 UI / 交互 / 边界态问题，需要把现场截�
 ## 使用示例
 
 ```bash
-# 普通交互式选窗（鼠标变十字，空格切窗口模式）
+# 普通交互式选窗（直接进入窗口选择模式，点击目标窗口即可）
 bash skills/pm/shared/screenshot/capture.sh strategy-list
 
-# 延时 5 秒截窗，期间审查员手动 hover / 展开下拉 / 弹窗
+# 延时 5 秒，倒计时结束后自动【全屏】截图，期间可手动 hover / 展开下拉
 bash skills/pm/shared/screenshot/capture.sh strategy-list --delay 5
 
 # 强制指定序号
@@ -68,4 +68,4 @@ bash skills/pm/shared/screenshot/capture.sh strategy-list --seq 3
 
 ## 退出
 
-把截图相对路径与引用语句返回给调用方。
+把截图相对路径与引用语句打印到终端，供审查员手动复制粘贴到对应文档。

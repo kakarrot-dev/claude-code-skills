@@ -22,8 +22,12 @@ SEQ_ARG=""
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    --delay) DELAY="$2"; shift 2 ;;
-    --seq)   SEQ_ARG="$2"; shift 2 ;;
+    --delay)
+      [[ -n "${2:-}" ]] || { echo "❌ --delay 需要一个整数值"; exit 1; }
+      DELAY="$2"; shift 2 ;;
+    --seq)
+      [[ -n "${2:-}" ]] || { echo "❌ --seq 需要一个整数值"; exit 1; }
+      SEQ_ARG="$2"; shift 2 ;;
     *) echo "未知参数：$1"; exit 1 ;;
   esac
 done
@@ -34,9 +38,15 @@ SLUG="$DATE-$MODULE"
 DIR="$PROJECT_ROOT/docs/pm/assets/$SLUG"
 mkdir -p "$DIR"
 
+# 校验 SEQ_ARG 为非负整数
+if [ -n "$SEQ_ARG" ] && ! [[ "$SEQ_ARG" =~ ^[0-9]+$ ]]; then
+  echo "❌ --seq 必须是非负整数（实际：$SEQ_ARG）"
+  exit 1
+fi
+
 # 自动序号
 if [ -z "$SEQ_ARG" ]; then
-  NEXT=$(find "$DIR" -maxdepth 1 -name '*.png' | wc -l | tr -d ' ')
+  NEXT=$(find "$DIR" -maxdepth 1 -name '*.png' | wc -l | tr -d '[:space:]')
   SEQ=$(printf "%02d" $((NEXT + 1)))
 else
   SEQ=$(printf "%02d" "$SEQ_ARG")
@@ -44,10 +54,17 @@ fi
 
 OUT="$DIR/$SEQ.png"
 
+# 校验 DELAY 为非负整数
+if [ -n "$DELAY" ] && ! [[ "$DELAY" =~ ^[0-9]+$ ]]; then
+  echo "❌ --delay 必须是非负整数（实际：$DELAY）"
+  exit 1
+fi
+
 # 截图
 if [ -n "$DELAY" ]; then
-  echo "⏱  ${DELAY}s 后自动截窗口，请尽快触发交互状态（hover / 展开菜单 / 弹窗等）"
-  screencapture -T "$DELAY" -W "$OUT"
+  echo "⏱  ${DELAY}s 后自动全屏截图，请尽快触发交互状态（hover / 展开菜单 / 弹窗等）"
+  echo "   提示：截图后可手动裁剪到目标窗口"
+  screencapture -T "$DELAY" "$OUT"
 else
   screencapture -i -W "$OUT"
 fi
