@@ -83,7 +83,12 @@
     </div>
   </section>
 
-  <!-- 更多页面区块 -->
+  <!-- 更多页面区块；review 模式在此插入截图区块示例：
+  <figure class="screenshot-figure">
+    <img class="screenshot" src="assets/2026-05-08-foo/01.png" alt="">
+    <figcaption>登录按钮点击无响应</figcaption>
+  </figure>
+  -->
 
   <section id="edge-cases" class="block">
     <h2>N. 边界态汇总</h2>
@@ -242,11 +247,34 @@ body {
   font-size: 13px;
   color: var(--text-muted);
 }
+
+.screenshot-figure {
+  margin: 16px 0;
+}
+
+.screenshot-figure .screenshot {
+  max-width: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  display: block;
+}
+
+.screenshot-figure figcaption {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
 ```
 
 ## 结构化清单 JSON Schema
 
 底部 `<script type="application/json" id="pm-spec">` 必须遵循以下结构：
+
+**字段适用模式：**
+- `pages[]`：`new` / `iterate` 模式必填
+- `fixes[]`：`review` 模式必填（章节按问题分组而非页面）
+- 同一份评审稿不同时使用 `pages` 与 `fixes`
 
 ```json
 {
@@ -288,6 +316,19 @@ body {
       ],
       "user_story": "string",
       "acceptance": ["string", ...]
+    }
+  ],
+  "fixes": [
+    {
+      "id": "string",
+      "issue_id": "string",
+      "title": "string",
+      "screenshot": {
+        "src": "string (相对 HTML 文件的路径，如 assets/2026-05-08-foo/01.png)",
+        "caption": "string (≤25 字，{对象} {问题或修复动作})"
+      },
+      "fix_description": "string",
+      "acceptance": ["string"]
     }
   ],
   "edge_cases": [
