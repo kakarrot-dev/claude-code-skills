@@ -162,7 +162,7 @@ brainstorm 阶段强制开 server，到本步骤时 server 必然在运行：
 <section class="fix-block" id="fix-1">
   <h3>#1 侧栏菜单 hover 无反馈</h3>
   <figure class="screenshot-figure">
-    <img src="assets/YYYY-MM-DD-sidebar/01.png" alt="侧栏菜单" class="screenshot" />
+    <img class="screenshot" src="assets/YYYY-MM-DD-sidebar/01.png" alt="侧栏菜单" />
     <figcaption>菜单项 hover 加 bg-soft 高亮</figcaption>
   </figure>
   <div class="mock-frame"><!-- 修后 UI --></div>

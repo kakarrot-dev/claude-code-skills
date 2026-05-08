@@ -79,6 +79,7 @@ user-invocable: false
 bash skills/pm/shared/screenshot/capture.sh <module-slug>
 
 # 延时截图（捕获 hover / 下拉展开 / 弹窗状态）
+# 注：延时模式截全屏，截后用 Preview / Skitch 等工具裁剪到目标窗口
 bash skills/pm/shared/screenshot/capture.sh <module-slug> --delay 5
 ```
 

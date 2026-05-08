@@ -173,6 +173,20 @@ body {
   background: var(--bg-soft);
 }
 
+.fix-block {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px;
+  background: var(--bg-soft);
+  margin: 64px 0;
+}
+
+.fix-block h3 {
+  margin-top: 0;
+  margin-bottom: 16px;
+  font-size: 18px;
+}
+
 .mock-frame {
   background: white;
   border: 1px solid var(--border);
