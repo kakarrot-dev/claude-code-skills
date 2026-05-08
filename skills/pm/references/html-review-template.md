@@ -83,12 +83,7 @@
     </div>
   </section>
 
-  <!-- 更多页面区块；review 模式在此插入截图区块示例：
-  <figure class="screenshot-figure">
-    <img class="screenshot" src="assets/2026-05-08-foo/01.png" alt="">
-    <figcaption>登录按钮点击无响应</figcaption>
-  </figure>
-  -->
+  <!-- 更多页面区块 -->
 
   <section id="edge-cases" class="block">
     <h2>N. 边界态汇总</h2>
@@ -264,7 +259,19 @@ body {
   font-size: 13px;
   color: var(--text-muted);
   line-height: 1.5;
+  text-align: left;
 }
+```
+
+### review 模式专用：截图区块
+
+每个修复区块（fix-block）内必须用以下结构嵌入截图（生成时删除占位注释）：
+
+```html
+<figure class="screenshot-figure">
+  <img class="screenshot" src="assets/2026-05-08-strategy/01.png" alt="" />
+  <figcaption>策略列表 状态标签错位</figcaption>
+</figure>
 ```
 
 ## 结构化清单 JSON Schema
@@ -324,11 +331,11 @@ body {
       "issue_id": "string",
       "title": "string",
       "screenshot": {
-        "src": "string (相对 HTML 文件的路径，如 assets/2026-05-08-foo/01.png)",
-        "caption": "string (≤25 字，{对象} {问题或修复动作})"
+        "src": "string (相对 HTML 文件的路径，如 assets/2026-05-08-strategy/01.png)",
+        "caption": "string (≤ 25 字，{对象} {问题或修复动作})"
       },
       "fix_description": "string",
-      "acceptance": ["string"]
+      "acceptance": ["string", ...]
     }
   ],
   "edge_cases": [
