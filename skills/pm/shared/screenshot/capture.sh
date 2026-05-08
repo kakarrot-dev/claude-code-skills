@@ -32,17 +32,23 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
-PROJECT_ROOT=$(git rev-parse --show-toplevel 2>/dev/null || pwd)
-DATE=$(date +%Y-%m-%d)
-SLUG="$DATE-$MODULE"
-DIR="$PROJECT_ROOT/docs/pm/assets/$SLUG"
-mkdir -p "$DIR"
+# 校验 DELAY 为非负整数
+if [ -n "$DELAY" ] && ! [[ "$DELAY" =~ ^[0-9]+$ ]]; then
+  echo "❌ --delay 必须是非负整数（实际：$DELAY）"
+  exit 1
+fi
 
 # 校验 SEQ_ARG 为非负整数
 if [ -n "$SEQ_ARG" ] && ! [[ "$SEQ_ARG" =~ ^[0-9]+$ ]]; then
   echo "❌ --seq 必须是非负整数（实际：$SEQ_ARG）"
   exit 1
 fi
+
+PROJECT_ROOT=$(git rev-parse --show-toplevel 2>/dev/null || pwd)
+DATE=$(date +%Y-%m-%d)
+SLUG="$DATE-$MODULE"
+DIR="$PROJECT_ROOT/docs/pm/assets/$SLUG"
+mkdir -p "$DIR"
 
 # 自动序号
 if [ -z "$SEQ_ARG" ]; then
@@ -53,12 +59,6 @@ else
 fi
 
 OUT="$DIR/$SEQ.png"
-
-# 校验 DELAY 为非负整数
-if [ -n "$DELAY" ] && ! [[ "$DELAY" =~ ^[0-9]+$ ]]; then
-  echo "❌ --delay 必须是非负整数（实际：$DELAY）"
-  exit 1
-fi
 
 # 截图
 if [ -n "$DELAY" ]; then
