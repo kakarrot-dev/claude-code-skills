@@ -1,6 +1,6 @@
 ---
 name: pm:html-review
-description: 把头脑风暴产出的需求大纲转化为流式纵向单页 HTML 评审稿，每个 UI 区块下方嵌入 PRD 描述（用户故事/字段/状态/验收），底部嵌结构化清单 JSON。HTML 是 PRD 的唯一权威源。由 pm 主入口 modes/new、modes/iterate、modes/review 调用。
+description: 把头脑风暴产出的需求大纲转化为流式纵向单页 HTML 评审稿，每个 UI 区块下方嵌入 PRD 描述（用户故事/字段/状态/验收），底部嵌结构化清单 JSON。HTML 是 PRD 的唯一权威源。由 pm 主入口 modes/new、modes/iterate、modes/review 调用。 review 模式产出按 issue_id 分组的修复评审稿（含截图 figure）。
 user-invocable: false
 ---
 
@@ -162,7 +162,7 @@ brainstorm 阶段强制开 server，到本步骤时 server 必然在运行：
 <section class="fix-block" id="fix-1">
   <h3>#1 侧栏菜单 hover 无反馈</h3>
   <figure class="screenshot-figure">
-    <img src="assets/2026-05-08-sidebar/01.png" alt="侧栏菜单" class="screenshot" />
+    <img src="assets/YYYY-MM-DD-sidebar/01.png" alt="侧栏菜单" class="screenshot" />
     <figcaption>菜单项 hover 加 bg-soft 高亮</figcaption>
   </figure>
   <div class="mock-frame"><!-- 修后 UI --></div>
@@ -170,15 +170,17 @@ brainstorm 阶段强制开 server，到本步骤时 server 必然在运行：
 </section>
 ```
 
+**id 关联约定：** `<section id="fix-{N}">` 中的 `fix-{N}` 必须与底部 JSON `fixes[].id` 一致，确保锚点跳转与机读清单同步。
+
 ### 截图合规检查（生成后强制）
 
-生成 HTML 后**必须扫描**：
+生成 HTML 后**必须扫描**：扫描方式：逐行扫描生成的 HTML 文本，对 `<img` 标签和 `<figure class="screenshot-figure">` 块做正则/子串匹配判断。
 
 - 任何裸 `<img>` 元素（不在 `<figure class="screenshot-figure">` 内）→ 警告
 - 任何 `<figure class="screenshot-figure">` 缺 `<figcaption>` 或 caption 内容为空 → 警告
 - caption 包含 `@xxx` → 警告（违反 review 模式约定）
 
-警告后允许用户决定是否补全。
+不合格项**默认必须补全**；若用户明确跳过，记录为已知合规豁免（写入审查报告备注）。
 
 ## 退出
 
