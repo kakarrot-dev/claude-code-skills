@@ -4,7 +4,7 @@
 
 收录了一组覆盖 AI 内容创作、知识库管理、产品开发、技术调研和文档生成等场景的 Claude Code Skills。仓库通过符号链接挂载到 `~/.claude/skills`，在 Claude Code 中通过 `/skill-name` 直接调用。
 
-**统计：** 16 个主 skill · 25 个子 skill
+**统计：** 16 个主 skill · 26 个子 skill
 
 ## 目录
 
@@ -72,7 +72,7 @@ make link
 
 | Skill | 说明 |
 |-------|------|
-| `pm` | 产品工作流协调器，包含 `new` / `iterate` / `review` / `develop` 四个模式 |
+| `pm` | 产品工作流协调器，4 模式（`new` / `iterate` / `review` / `develop`）；`review` 支持截图取证（macOS）+ 快速 / 完整 双清单 |
 | `daily-report` | 基于 Git 提交生成日报，附文档、版本、功能迭代追踪 |
 | `git-commit-analyzer` | 独立的 Git 提交分析与代码报告生成 |
 | `demo-doc-generator` | 自动截图 Demo 页面并生成产品文档与用户指南，支持 localhost / Figma / 本地图片 |
@@ -115,6 +115,7 @@ skillsets/
 - 目录、文件、skill 名称统一使用 `kebab-case`
 - 子 skill 使用冒号分隔：`parent:sub`
 - 设计文档遵循：`docs/plans/YYYY-MM-DD-<topic>-design.md`
+- 实施计划遵循：`docs/superpowers/plans/YYYY-MM-DD-<topic>.md`
 
 ## 开发指南
 
