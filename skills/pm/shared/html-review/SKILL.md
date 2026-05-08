@@ -145,6 +145,41 @@ brainstorm 阶段强制开 server，到本步骤时 server 必然在运行：
 - 评审稿生成后，**推送到 `screen_dir/review-final.html`**（完整 HTML，不走 frame），让用户在已熟悉的浏览器窗口里直接看到最终稿
 - 同时给出文件路径，方便用户单独 `open` 或后续分享
 
+## 修复方案的 HTML 评审稿（review 模式）
+
+跟 new / iterate 模式产出的评审稿略有不同：
+
+- 章节按 **issue_id** 分组，不按页面分组
+- 每个问题区块包含：
+  - **现象重述截图**：用 `<figure class="screenshot-figure">` + `<figcaption>` 渲染
+  - **修后 UI Mock**：`mock-frame` 容器内的 HTML/CSS
+  - **修后 PRD**：精简版（仅关键交互 + 验收）
+- 底部 JSON 清单的 `pages[]` 用 `fixes[]` 替代，每个 fix 关联一个 issue_id
+
+### Figure 渲染示例
+
+```html
+<section class="fix-block" id="fix-1">
+  <h3>#1 侧栏菜单 hover 无反馈</h3>
+  <figure class="screenshot-figure">
+    <img src="assets/2026-05-08-sidebar/01.png" alt="侧栏菜单" class="screenshot" />
+    <figcaption>菜单项 hover 加 bg-soft 高亮</figcaption>
+  </figure>
+  <div class="mock-frame"><!-- 修后 UI --></div>
+  <div class="prd"><!-- 修后 PRD --></div>
+</section>
+```
+
+### 截图合规检查（生成后强制）
+
+生成 HTML 后**必须扫描**：
+
+- 任何裸 `<img>` 元素（不在 `<figure class="screenshot-figure">` 内）→ 警告
+- 任何 `<figure class="screenshot-figure">` 缺 `<figcaption>` 或 caption 内容为空 → 警告
+- caption 包含 `@xxx` → 警告（违反 review 模式约定）
+
+警告后允许用户决定是否补全。
+
 ## 退出
 
 把 HTML 文件路径返回给调用方。
