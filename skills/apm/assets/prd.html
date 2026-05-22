@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<!--
+  阶段 8 最终 PRD · HTML 正式交付物模板(APM 的最终交付)。
+  由 stages/stage-8 填充。功能以原型真实行为为准，不臆造；上游有但原型没有的项进「需求-原型差异表」。
+  AI 教育安全限制单列成章，阶段 7「带风险放行」项必须列明。截图引 ../assets/ 相对路径。
+  硬阻断：无可运行原型或阶段 7 Gate 报告 → 不出最终 PRD，只出草稿/缺口清单。
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>{{产品名}} · 产品需求文档 PRD</title>
+  <style>
+    :root{--bg:#fff;--bg-soft:#fafafa;--border:#e4e4e7;--text:#18181b;--text-muted:#71717a;--accent:#18181b;--warning:#f59e0b;--radius:8px;}
+    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB",sans-serif;color:var(--text);background:var(--bg);max-width:960px;margin:0 auto;padding:40px 24px 120px;line-height:1.7;}
+    h1{font-size:30px;margin-bottom:4px;} h2{font-size:21px;border-bottom:1px solid var(--border);padding-bottom:6px;} h3{font-size:16px;}
+    .subtitle{color:var(--text-muted);}
+    .review-header{border-bottom:1px solid var(--border);padding-bottom:24px;margin-bottom:24px;}
+    .toc{position:sticky;top:0;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--border);display:flex;gap:14px;font-size:13px;flex-wrap:wrap;z-index:10;}
+    .toc a{color:var(--text-muted);text-decoration:none;} .toc a:hover{color:var(--accent);}
+    .block{margin:48px 0;}
+    table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0;}
+    th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--border);vertical-align:top;}
+    th{background:var(--bg-soft);font-weight:600;}
+    .meta{font-size:14px;color:var(--text-muted);}
+    .safety td:first-child{font-weight:600;white-space:nowrap;}
+    .risk{background:#fff8eb;}
+    .feature-block{border:1px solid var(--border);border-radius:var(--radius);padding:24px;background:var(--bg-soft);margin:24px 0;}
+    .screenshot-figure{margin:16px 0;} .screenshot-figure img{max-width:100%;border:1px solid var(--border);border-radius:var(--radius);display:block;}
+    .screenshot-figure figcaption{margin-top:6px;font-size:13px;color:var(--text-muted);}
+    .gap{border-left:3px solid var(--warning);padding-left:14px;color:var(--text-muted);}
+  </style>
+</head>
+<body>
+  <header class="review-header">
+    <h1>{{产品名}} · 产品需求文档(PRD)</h1>
+    <p class="subtitle">APM 最终交付物 · 基于已验收可运行原型反向固化</p>
+  </header>
+  <nav class="toc">
+    <a href="#info">文档信息</a><a href="#overview">产品概述</a><a href="#users">用户与场景</a>
+    <a href="#diff">需求-原型差异</a><a href="#features">功能需求</a><a href="#ai">AI 功能</a>
+    <a href="#safety">安全限制</a><a href="#nonfunc">非功能</a><a href="#evidence">证据附录</a><a href="#gaps">信息缺口</a>
+  </nav>
+
+  <section id="info" class="block">
+    <h2>0. 文档信息</h2>
+    <p class="meta">版本 {{vN}} · 作者 {{}} · 日期 {{}} · 目标读者 {{}}</p>
+  </section>
+
+  <section id="overview" class="block">
+    <h2>1. 产品概述</h2>
+    <p>背景与业务目标(源自 AI 原生业务蓝图，阶段1)：{{}}</p>
+    <p>产品价值 / 成功指标：{{}}</p>
+  </section>
+
+  <section id="users" class="block">
+    <h2>2. 用户与场景</h2>
+    <p>角色：学生 / 教师 / 家长 / 校方 / 内容方</p>
+    <p>用户场景故事(源自需求分析报告，阶段2)：{{}}</p>
+  </section>
+
+  <section id="diff" class="block">
+    <h2>3. 需求-原型差异表</h2>
+    <table><thead><tr><th>上游需求/设计项</th><th>原型状态(已实现/缺失/偏差)</th><th>处理(写入PRD/返工/标缺口)</th><th>来源</th></tr></thead>
+    <tbody><tr><td></td><td></td><td></td><td></td></tr></tbody></table>
+  </section>
+
+  <section id="features" class="block">
+    <h2>4. 功能需求(反向固化自原型)</h2>
+    <div class="feature-block">
+      <h3>{{功能/页面名}}</h3>
+      <table>
+        <tr><th>功能描述</th><td></td></tr>
+        <tr><th>流程</th><td></td></tr>
+        <tr><th>状态(默认/加载/空/错误/权限)</th><td></td></tr>
+        <tr><th>关键交互</th><td></td></tr>
+        <tr><th>数据口径(mock 约定)</th><td></td></tr>
+        <tr><th>边界与异常</th><td></td></tr>
+        <tr><th>权限/角色差异</th><td></td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section id="ai" class="block">
+    <h2>5. AI 功能说明</h2>
+    <!-- 每个 AI 功能套 AI 功能产品级设计框架 10 维度决策表(能力边界/置信度/透明度/可解释/错误处理/纠错/反馈/自动化vs控制/隐私/可评估) -->
+    <table><thead><tr><th>维度</th><th>决策</th><th>理由</th></tr></thead><tbody><tr><td></td><td></td><td></td></tr></tbody></table>
+  </section>
+
+  <section id="safety" class="block">
+    <h2>6. AI 教育安全限制</h2>
+    <table class="safety"><thead><tr><th>安全维度</th><th>限制/边界</th><th>来源(Gate 报告)</th></tr></thead><tbody>
+      <tr><td>年龄适配</td><td></td><td></td></tr><tr><td>内容安全</td><td></td><td></td></tr>
+      <tr><td>幻觉危害</td><td></td><td></td></tr><tr><td>价值观</td><td></td><td></td></tr>
+      <tr><td>隐私</td><td></td><td></td></tr><tr><td>教师/家长介入</td><td></td><td></td></tr>
+      <tr><td>人类兜底</td><td></td><td></td></tr>
+      <tr class="risk"><td>带风险放行项</td><td>{{阶段7 每一项带风险放行必须在此列明}}</td><td>阶段7 Gate</td></tr>
+    </tbody></table>
+  </section>
+
+  <section id="nonfunc" class="block">
+    <h2>7. 非功能需求与约束</h2>
+    <p>性能 / 兼容 / 原型 vs 生产差异说明：{{}}</p>
+  </section>
+
+  <section id="evidence" class="block">
+    <h2>8. 证据附录</h2>
+    <figure class="screenshot-figure">
+      <img src="../assets/{{date-slug}}/01.png" alt="" />
+      <figcaption>{{原型关键画面}}</figcaption>
+    </figure>
+    <p>阶段 7 测试/Gate 结论摘要：{{}}</p>
+  </section>
+
+  <section id="gaps" class="block">
+    <h2>9. 信息缺口(独立模式)</h2>
+    <p class="gap">缺失的需求/设计证据：{{}}</p>
+  </section>
+</body>
+</html>

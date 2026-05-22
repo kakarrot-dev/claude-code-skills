@@ -4,7 +4,7 @@
 
 收录了一组覆盖 AI 内容创作、知识库管理、产品开发、技术调研和文档生成等场景的 Claude Code Skills。仓库通过符号链接挂载到 `~/.claude/skills`，在 Claude Code 中通过 `/skill-name` 直接调用。
 
-**统计：** 16 个主 skill · 26 个子 skill
+**统计：** 17 个主 skill · 32 个子 skill
 
 ## 目录
 
@@ -73,6 +73,7 @@ make link
 | Skill | 说明 |
 |-------|------|
 | `pm` | 产品工作流协调器，4 模式（`new` / `iterate` / `review` / `develop`）；`review` 支持截图取证（macOS）+ 快速 / 完整 双清单 |
+| `apm` | AI 教育产品经理工作流，第一性原理重定义业务，8 阶段链式（业务定义 → 需求 → 设计 → 评审 → 原型架构 → 原型 → 测试安全 Gate → PRD），原型验证、PRD 交付 |
 | `daily-report` | 基于 Git 提交生成日报，附文档、版本、功能迭代追踪 |
 | `git-commit-analyzer` | 独立的 Git 提交分析与代码报告生成 |
 | `demo-doc-generator` | 自动截图 Demo 页面并生成产品文档与用户指南，支持 localhost / Figma / 本地图片 |
@@ -87,6 +88,7 @@ make link
 ### 关键子 skill 流水线
 
 - **`pm`** — `modes/{new,iterate,review,develop}` 编排四个工作模式；`shared/{brainstorm,html-review,implementation-spec,demo-builder,screenshot}` 为可复用的工作单元。HTML 评审稿是 PRD 的唯一权威源。
+- **`apm`** — AI 教育垂直版 PM：`stages/{1..8}` 链式编排（业务定义 → … → PRD）；`shared/{dialogue-engine,html-review,implementation-spec,demo-builder,product-review,screenshot}` 为可复用工作单元。原型用于验证需求/流程/边界，PRD 为最终交付。
 - **`xiaohongshu-replicator`** — `plan` → `copy` → `generate` → `review` → `cover`
 - **`style-dna-builder`** — `scan` → `analyze-visual` → `analyze-items` → `analyze-aesthetics` → `cluster`
 - **`demo-doc-generator`** — `capture` / `figma-capture` → `product-spec` / `user-guide`

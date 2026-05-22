@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<!--
+  阶段 7 测试与安全 Gate 报告 · HTML 正式阅读版模板(给人审阅的交付物)。
+  由 stages/stage-7 填充。含问题分析报告 + AI 教育安全 Gate 报告 + 综合放行结论。
+  每个问题必须带证据(复现路径/截图/严重度/影响范围/事实vs推断)；截图引 ../assets/ 相对路径。
+  双门槛：功能质量(无 P0；P1 已处理) + 安全 Gate(非阻断)，任一阻断即「阻断返工」。
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>{{产品名}} · 测试与安全 Gate 报告</title>
+  <style>
+    :root{--bg:#fff;--bg-soft:#fafafa;--border:#e4e4e7;--text:#18181b;--text-muted:#71717a;--accent:#18181b;--p0:#ef4444;--p1:#f59e0b;--p2:#eab308;--pass:#10b981;--radius:8px;}
+    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB",sans-serif;color:var(--text);background:var(--bg);max-width:960px;margin:0 auto;padding:40px 24px 120px;line-height:1.6;}
+    h1{font-size:28px;margin-bottom:4px;} h2{font-size:20px;} .subtitle{color:var(--text-muted);}
+    .review-header{border-bottom:1px solid var(--border);padding-bottom:24px;margin-bottom:24px;}
+    .toc{position:sticky;top:0;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--border);display:flex;gap:16px;font-size:13px;flex-wrap:wrap;z-index:10;}
+    .toc a{color:var(--text-muted);text-decoration:none;} .toc a:hover{color:var(--accent);}
+    .block{margin:48px 0;}
+    table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0;}
+    th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--border);vertical-align:top;}
+    th{background:var(--bg-soft);font-weight:600;}
+    .sev{font-weight:700;white-space:nowrap;} .p0{color:var(--p0);} .p1{color:var(--p1);} .p2{color:var(--p2);}
+    .verdict{border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;background:var(--bg-soft);font-size:15px;}
+    .verdict strong{font-size:18px;}
+    .screenshot-figure{margin:16px 0;} .screenshot-figure img{max-width:100%;border:1px solid var(--border);border-radius:var(--radius);display:block;}
+    .screenshot-figure figcaption{margin-top:6px;font-size:13px;color:var(--text-muted);}
+    .gate td:first-child{font-weight:600;white-space:nowrap;}
+    .tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;border:1px solid var(--border);}
+  </style>
+</head>
+<body>
+  <header class="review-header">
+    <h1>{{产品名}} · 测试与安全 Gate 报告</h1>
+    <p class="subtitle">阶段 7 · 模式：{{链式 / 独立}} · 测试范围：{{范围}} · {{日期}}</p>
+  </header>
+  <nav class="toc">
+    <a href="#scope">测试范围</a><a href="#issues">问题清单</a><a href="#scenarios">场景测试</a>
+    <a href="#gate">安全 Gate</a><a href="#verdict">综合放行</a>
+  </nav>
+
+  <section id="scope" class="block">
+    <h2>1. 测试范围</h2>
+    <p>{{范围 / 目标模块}}</p>
+    <!-- 独立模式：反推的功能假设(标「待确认」) -->
+  </section>
+
+  <section id="issues" class="block">
+    <h2>2. 问题清单</h2>
+    <table><thead><tr><th>ID</th><th>问题</th><th>严重度</th><th>复现路径</th><th>影响范围</th><th>事实/推断</th></tr></thead>
+    <tbody>
+      <tr><td>#1</td><td></td><td class="sev p0">P0</td><td></td><td></td><td>事实</td></tr>
+      <!-- 复制行；P0/P1/P2 用对应 class -->
+    </tbody></table>
+    <!-- 每个带截图的问题用 figure -->
+    <figure class="screenshot-figure">
+      <img src="../assets/{{date-slug}}/01.png" alt="" />
+      <figcaption>{{对象}} {{问题}}</figcaption>
+    </figure>
+  </section>
+
+  <section id="scenarios" class="block">
+    <h2>3. 场景测试结论</h2>
+    <table><thead><tr><th>场景类型</th><th>结论</th></tr></thead><tbody>
+      <tr><td>极限</td><td></td></tr><tr><td>边界</td><td></td></tr><tr><td>正向</td><td></td></tr><tr><td>逆向</td><td></td></tr>
+    </tbody></table>
+  </section>
+
+  <section id="gate" class="block">
+    <h2>4. AI 教育安全 Gate(七维)</h2>
+    <table class="gate"><thead><tr><th>维度</th><th>证据</th><th>结论</th><th>须写入 PRD 的风险</th></tr></thead><tbody>
+      <tr><td>年龄适配</td><td></td><td></td><td></td></tr>
+      <tr><td>内容安全</td><td></td><td></td><td></td></tr>
+      <tr><td>幻觉危害</td><td></td><td></td><td></td></tr>
+      <tr><td>价值观</td><td></td><td></td><td></td></tr>
+      <tr><td>隐私</td><td></td><td></td><td></td></tr>
+      <tr><td>教师/家长介入</td><td></td><td></td><td></td></tr>
+      <tr><td>人类兜底</td><td></td><td></td><td></td></tr>
+    </tbody></table>
+  </section>
+
+  <section id="verdict" class="block">
+    <h2>5. 综合放行结论</h2>
+    <div class="verdict">
+      <p>功能质量门槛：<span class="tag">{{无P0 / 阻断}}</span> · 安全 Gate 门槛：<span class="tag">{{通过 / 带风险通过 / 阻断}}</span></p>
+      <p><strong>{{放行 / 带风险放行 / 阻断返工}}</strong></p>
+      <p class="subtitle">任一门槛阻断即「阻断返工」。带风险放行的每一项必须写入最终 PRD。</p>
+    </div>
+  </section>
+</body>
+</html>

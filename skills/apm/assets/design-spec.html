@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<!--
+  阶段 3 设计方案 · HTML 正式阅读版模板(给人审阅的交付物)。
+  由 stages/stage-3 + shared/html-review 填充。规则：真实 UI mock(无图片占位)、嵌设计说明、
+  底部 #apm-design-spec 结构化 JSON 供阶段 5 提取。截图(如有)引 ../assets/ 相对路径。
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>{{产品名}} · 设计方案</title>
+  <style>
+    :root{--bg:#fff;--bg-soft:#fafafa;--border:#e4e4e7;--text:#18181b;--text-muted:#71717a;--accent:#18181b;--success:#10b981;--warning:#f59e0b;--error:#ef4444;--radius:8px;}
+    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB",sans-serif;color:var(--text);background:var(--bg);max-width:960px;margin:0 auto;padding:40px 24px 120px;line-height:1.6;}
+    h1{font-size:28px;margin-bottom:4px;} h2{font-size:20px;} h3{font-size:14px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-muted);margin:24px 0 8px;}
+    .subtitle{color:var(--text-muted);}
+    .review-header{border-bottom:1px solid var(--border);padding-bottom:24px;margin-bottom:40px;}
+    .toc{position:sticky;top:0;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--border);display:flex;gap:16px;font-size:13px;flex-wrap:wrap;z-index:10;}
+    .toc a{color:var(--text-muted);text-decoration:none;} .toc a:hover{color:var(--accent);}
+    .block{margin:56px 0;}
+    .page-block{border:1px solid var(--border);border-radius:var(--radius);padding:32px;background:var(--bg-soft);}
+    .mock-frame{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:24px;margin:24px 0;}
+    table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0;}
+    th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--border);vertical-align:top;}
+    th{background:var(--bg-soft);font-weight:600;}
+    .safety td:first-child{font-weight:600;white-space:nowrap;}
+    .badge{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;border:1px solid var(--border);}
+    .ai-tag{color:var(--accent);background:#eef;border-color:#ccd;}
+    code{background:var(--bg-soft);padding:1px 5px;border-radius:4px;font-size:12px;}
+  </style>
+</head>
+<body>
+  <header class="review-header">
+    <h1>{{产品名}} · 设计方案</h1>
+    <p class="subtitle">阶段 3 产品界面设计 · 上游：需求分析报告(阶段2) · {{日期}}</p>
+  </header>
+  <nav class="toc">
+    <a href="#ia">信息架构</a><a href="#pages">页面与状态</a><a href="#interactions">关键交互</a>
+    <a href="#ai-ui">AI 功能界面表达</a><a href="#safety">安全界面落点</a><a href="#components">组件库</a>
+  </nav>
+
+  <section id="ia" class="block">
+    <h2>1. 信息架构</h2>
+    <div class="mock-frame"><!-- 用 HTML/CSS 画页面树 / 导航 / 层级，不用图片占位 --></div>
+  </section>
+
+  <section id="pages" class="block">
+    <h2>2. 页面与状态清单</h2>
+    <table><thead><tr><th>页面</th><th>状态(默认/加载/空/错误/权限)</th><th>关键信息</th></tr></thead>
+    <tbody><tr><td></td><td></td><td></td></tr></tbody></table>
+    <!-- 每个核心页面一个 page-block，内含真实 UI mock + 设计说明 -->
+    <div class="page-block">
+      <h2>2.1 {{页面名}}</h2>
+      <div class="mock-frame"><!-- 真实 UI Mock(HTML/CSS)，编合理中文内容，标注 AI 在场处 <span class="badge ai-tag">AI 生成</span> --></div>
+      <h3>设计意图</h3><p>{{这屏要解决什么}}</p>
+      <h3>角色差异</h3><p>学生 / 教师 / 家长 / 校方 各看到什么</p>
+    </div>
+  </section>
+
+  <section id="interactions" class="block">
+    <h2>3. 关键交互</h2>
+    <table><thead><tr><th>交互</th><th>触发</th><th>反馈</th><th>异常处理</th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td></tr></tbody></table>
+  </section>
+
+  <section id="ai-ui" class="block">
+    <h2>4. AI 功能界面表达</h2>
+    <table><thead><tr><th>AI 功能</th><th>能力边界提示</th><th>置信度/在场标识</th><th>纠错/接管入口</th><th>失败兜底</th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td><td></td></tr></tbody></table>
+  </section>
+
+  <section id="safety" class="block">
+    <h2>5. AI 教育安全界面落点</h2>
+    <table class="safety"><thead><tr><th>安全维度</th><th>界面表达(提示/状态/兜底/家长可见)</th></tr></thead><tbody>
+      <tr><td>年龄适配</td><td></td></tr><tr><td>内容安全</td><td></td></tr><tr><td>幻觉危害</td><td></td></tr>
+      <tr><td>价值观</td><td></td></tr><tr><td>隐私</td><td></td></tr><tr><td>教师/家长介入</td><td></td></tr><tr><td>人类兜底</td><td></td></tr>
+    </tbody></table>
+  </section>
+
+  <section id="components" class="block">
+    <h2>6. 组件库索引</h2>
+    <table><thead><tr><th>组件</th><th>用途</th><th>状态变体</th></tr></thead><tbody><tr><td></td><td></td><td></td></tr></tbody></table>
+  </section>
+
+  <!-- 底部结构化 spec：供阶段 5 提取为模块级 Plan 的输入 -->
+  <script type="application/json" id="apm-design-spec">
+  {
+    "product": "{{产品名}}",
+    "stage": 3,
+    "pages": [],
+    "ai_features": [],
+    "safety_ui": [],
+    "components": []
+  }
+  </script>
+</body>
+</html>
