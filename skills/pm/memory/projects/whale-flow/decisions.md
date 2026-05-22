@@ -199,3 +199,74 @@
 **未做但已规划**：
 - 选题调研专属体验、hermes-runner 定时/事件触发运行时——独立排期
 - 列表"已完成"接入真实 listRecentRuns 接口——本轮 mock 空数组
+
+## 2026-05-06 · 自动化策略列表 + 新建/编辑页评审稿 v2 迭代（spec 完成，未实施）
+
+**触发**：用户基于 v1 评审稿（`docs/pm/2026-05-06-automation-list-create-iterate-review.html`）提了 7 条迭代 + 1 条 HITL 节点配置追问，要求把改动都纳入 v2。
+
+**5 条 v2 新决策（用户全程主导，4 道选择题敲定 + 1 条 HITL 授权）**：
+1. **强约束「先解析后保存」**：底部按钮砍到 2 个（⚙ 解析策略 + 💾 保存并执行），保存并执行需解析通过且 SOP 未再变动才点亮；取代原"测试运行 / 保存 / 保存并运行"三按钮。意图是把"写不通的 SOP 入库"问题在编辑环节就拦截
+2. **简介由 AI 解析后自动填入**：未解析为空 + placeholder；解析后 AI 填入 + 紫色 chip「✨ AI 已生成 · 可改」；PM 手改后 chip 隐藏，手改值优先于下次解析覆盖
+3. **解析策略 Modal 三段结构**：① 步骤目录树（SOP 一级 + 内置工具/智能体子步骤合并 · 树形）+ ② 变量填写（SOP {{占位符}} + 工具参数合并；强提醒未填完不让跑）+ ③ 真实运行 timeline（含 HITL 模拟，PM 扮演运营点 yes/no）。Modal 可折叠回主页（不阻塞），右上浮"解析中"浮标
+4. **恢复「归档」概念（推翻 v1 砍归档决策）**：types.Strategy.status 含 active / archived；删除按钮全部替换为归档（可逆 · 一键 toast 含 5s 撤销）；列表顶部加「📦 归档库 (N)」入口；归档库支持一键恢复 + ⋯ 永久删除（永久删除入口收敛到归档库内）
+5. **HITL 节点 5 字段配置**：问题文案 / ✓ 文案 / ✗ 文案 / ✓ 行为（继续/跳指定步/终止）/ ✗ 行为（终止/跳过当前/跳指定步）；默认值开箱可用（"确认继续？" / "确认"→继续 / "拒绝"→终止）；右栏「② 引用资源」HITL 节点行 inline 展开（不弹 Modal）；解析 Modal 模拟 + 运行时 HITL UI 都沿用同一份配置
+
+**Brainstorming 经验**：
+- 用户 4 道选择题（归档入口位置 / 归档界面 / 变量来源 / 目录树位置）用 ABCD 推荐项快速收敛 → "Q1 A Q2 A Q3 C Q4 C" 一行回完，避免视觉 mockup brainstorm 的反复
+- HITL 配置作为追问场景，给出 ABC 三候选 + 推荐 + "纳入这版评审稿 vs 拆分"反问，PM 一句"可以 根据你的理解"授权，我自己定 5 字段 + inline 展开形态
+
+**评审稿落库**：
+- 文件：`docs/pm/2026-05-06-automation-list-create-iterate-review.html`（1716 行 · v2 在 v1 1090 行基础上 +626 行）
+- 章节：1 概览 / 2 IA / 3.1 列表 / 3.2 新建编辑 / 3.3 解析策略 Modal（新）/ 3.4 归档库（新）/ 3.5 HITL 配置（新）/ 3.6 永久删除 Modal（原 3.3 改场景）/ 4 边界态（16 条）/ 5 决策汇总（19 条）+ JSON spec v2.0
+- 5 个 commit 分批落地（c659e9b6 / bfb09b57 / 79e8fbde / 66886493 / b8b1f301），每批一 commit 防止改动丢失
+
+**编辑过程关键经验**：
+- 中途某次（"对于人机交互需要用户选择 yes/no 的设置该怎么设计？"对话切换前后）整份文件被回滚到原始 1090 行状态，所有 Edit 改动消失。git working tree clean。怀疑是用户切换或某种 hook 触发的 reset。后续改用"每完成一组 Edit 立刻 git add + commit"的保护性策略，没再丢失。
+- old_string 中文标点要严格匹配（中文冒号「：」vs 半角冒号「:」、中文逗号「，」vs 半角「,」），多次 Edit 因半角误用失败。从 Read 结果直接复制原文最稳。
+
+**未实施（develop 阶段才做）**：
+- 渲染层组件改造（按钮砍到 2 个、ParseStrategyModal、HitlConfigInlinePanel、ArchiveView、StrictDeleteConfirmModal）
+- types.Strategy.status 加 archived；relevant store actions（archiveStrategy / restoreArchivedStrategy / hardDeleteArchivedStrategy）
+- AI 简介生成接口（demo 阶段可走 mock 函数）
+- 解析策略 Modal 真实 run + HITL 模拟（demo 阶段可复用现有 RunStream 组件）
+
+## 2026-05-06 · 自动化策略 v2 评审稿 develop 落地（4 commit · 已 push origin/dzw_demo）
+
+**触发**：上一条决策中 v2 评审稿（HTML 1716 行）落库后，用户启动 develop 模式："根据新版评审稿进行界面迭代"。
+
+**实施方式**：先增量补 spec（v1 spec 末尾追加 §13 v2 增量 268 行），再分 4 批 commit 落地代码。
+
+**4 个代码 commit**：
+- `6d3f3c1b feat: 阶段 5 落地归档机制`（决策 14/16/17 · 11 文件 / 1118 insert）
+  - types 加 HitlNodeConfig + Strategy 三新字段（descriptionGeneratedByAI / archivedAt / hitlConfig）
+  - IPC 加 archive/restore/hardDelete/listArchived 四方法 + 本地 archive/restore/deleted 三 Map 维护 mock 状态
+  - mock 加 2 条 archived 示例（早鸟优惠预热 / 竞品热门拆解）+ stg_review_summary 补 archivedAt
+  - StrategyRowMoreMenu 删除项改归档项；StrategyListRow.onDelete → onArchive prop 重命名
+  - AutomationHome handleArchive（toast 5s undo）+ ArchiveLibraryButton；移除主列表 StrictDeleteConfirmModal
+  - 新建 ArchiveView 独立 view + RestoreConflictDialog + AutomationModule view kind 'archive'
+- `6e8444f2 feat: 阶段 6 落地编辑页强约束「先解析后保存」`（决策 11/12/13/19 · 7 文件 / 952 insert）
+  - ActionBar 砍 3 → 2 按钮（解析策略 + 保存并执行 · saveAndRunEnabled 派生）
+  - MetaSection 简介加 placeholder + 紫色 ✨ chip（descriptionGeneratedByAI 控显隐）
+  - 新建 ParseStrategyModal 三段（步骤目录树 + 变量填写 + 真实运行 timeline · HITL inline yes/no）
+  - 新建 ParseStaleNotice + ParseFloatingIndicator
+  - CreateStrategyView 状态机重构（parseState 5 态 + parseSnapshot stale 检测）
+  - 删除 DryRunResultInline.tsx 文件
+- `214b476d feat: 阶段 7 落地 HITL 5 字段 inline + 编辑页归档收口`（决策 14/15/17/18 · 6 文件 / 493 insert）
+  - 新建 HitlConfigInlinePanel（5 字段表单 + jump-to-step 步骤选择器 + 恢复默认）
+  - ResourcesPanel 重构：tools 中过滤 hitl.await-confirm；新增 HITL 组（按 SOP 内出现顺序生成 hitl-0/1...）；inline ✎ 展开
+  - 新建 ArchiveSection 替代 DangerDeleteSection（普通底色 · 不再红色危险段）
+  - CreateStrategyView 移除 StrictDeleteConfirmModal + handleConfirmDelete + deleteOpen state；onDeleted prop 改名 onArchived
+  - 删除 DangerDeleteSection.tsx 文件
+- `da5c606c fix: 运行详情顶栏加「← 自动化」按钮 · 修复 R1 决策盲区`（用户实操反馈后修 · 2 文件 / 25 insert）
+
+**关键执行决策**：
+1. **批 1+2 合并执行**：原 spec 设计批 1=基础设施 / 批 2=归档库 view，但合并成一个 commit 体验完整（避免单 commit 看到「菜单变归档但点不进归档库」中间状态）
+2. **mock 解析全在 ParseStrategyModal 内部**：BUILTIN_SUB_STEPS 写死 8 个内置资源的子步骤元数据，BUILTIN_TOOL_PARAMS 写死 2 个工具参数样例；setTimeout 1.2s 推进步骤；HITL 节点用 ref+Promise resolver 模式（同 v1 askUnknownTools 模式）
+3. **本地 mock 状态用三 Map**：archive 用 `localArchivedStrategies: Map<id, snapshot>`，restore 用 `localRestoredStrategyIds: Set`，hardDelete 用 `localDeletedStrategyIds: Set`；applyLocalStatus(list) 叠加返回。这样 demo 阶段不接 NeDB 也能完整走通 archive/restore/hardDelete 全链路
+4. **ArchiveView 不复用 StrategyListRow**：原 spec §13.11 决策点 1 建议加 mode='archive'，落地时改为独立 ArchiveRow 内联组件（行尾按钮差异较大：「↩ 恢复」绿底 + ⋯ 菜单只含复制/永久删除而无归档）
+5. **AI 简介 mock 取 SOP 第一行 + 工具数**：mockAiDescription 取首行去 # 前缀，截 40 字 + 工具数追加，总长 ≤ 80
+6. **HITL 节点 key 按出现次数生成**：parseSopRefs 默认去重 hitl.await-confirm，但评审稿要求"SOP 中第二次出现 @hitl.await-confirm 在右栏作为独立行展示"，所以 ResourcesPanel 单独再扫一遍 SOP 数 hitl 出现次数，生成 hitl-0/hitl-1...
+
+**v2 决策 19 条全覆盖**：D11-D19 落地证据见 spec §13.9；前 10 条由 v1 阶段 0~4 已落地。
+
+**累计指标**：4 个代码 commit（不含 fix）+ 5 个 docs commit · +2588/-298 行 · 新建 9 文件 / 删除 2 文件 · typecheck 一次过 · 51 测试文件/258 测试全过 · 已 push origin/dzw_demo（1d294a65..da5c606c）

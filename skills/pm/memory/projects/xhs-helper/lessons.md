@@ -13,7 +13,22 @@
 - **教训：** 以后怎么避免
 -->
 
-暂无记录。
+### Explore 子代理对现状的 file:line 引用要二次核对
+- **场景：** iterate 模式现状走查阶段，派 Explore 子代理对照新需求清单核对现有实现
+- **问题：** 子代理报告 `content/extractor.js:109-140` 有"未登录跳过采集"逻辑，但实际文件只有 106 行根本没这个分支。spec 沿用了这个错误，主线程实现 D3 登录翻转时才发现"没有要删的代码"
+- **解决：** 现状走查后，对于 spec 中明确要"删除/修改"的具体 file:line，主线程在写 spec 前快速 Read 一次核对
+- **教训：** Explore 子代理的报告作为线索，不是 ground truth。spec.md 中引用 file:line 必须主线程验证过才落库
+
+### Spec enum 字面量要穷举完整，否则下游实现会自由发挥
+- **场景：** spec §4.3 ACTIVE_COLLECT 的 target 枚举列了 'note-list / comments / creator-profile / creator-notes / keyword / page-notes'，但子代理 Y 实现快捷面板时按"采笔记"按钮发了 'note-detail'，落到 SW 的 default 分支
+- **问题：** 子代理基于自身 prompt 自由命名，spec 没列就当作合理新增
+- **解决：** 本轮影响小（走 default 不报错，触发了消息 forward）。下次 spec 写 enum 字段时附"如需新增请回到 brainstorm"声明
+- **教训：** 枚举类字段在 spec 中要标"完整列表，新增需要回到 brainstorm"，避免子代理自由扩展
+
+### iterate 模式的"框架性问题"可以一次抛 4 个，但避免轮太多
+- **场景：** 中转站重构的 brainstorm 阶段，连续用了 3 轮 × 4 个 AskUserQuestion 把 12 条产品决策（D1-D12）锁定，每轮约 4 个独立维度的框架问题
+- **观察：** 用户对"推荐 + 备选 3 选项"的问答形式接受度很高，3 轮 12 个决策都顺畅通过
+- **教训：** 决策框架性问题可以一组 4 个抛，但每组之间要给"决策回放"形成上下文衔接；3 轮以内可控，超过 3 轮容易疲劳
 
 ---
-*最后更新：2025-07-11*
+*最后更新：2026-05-11*

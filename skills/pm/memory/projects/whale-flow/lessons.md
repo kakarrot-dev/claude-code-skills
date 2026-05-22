@@ -52,6 +52,42 @@
 - 完成大改造（重命名/搬迁）后，PM 顺手更新 config.md 的目录结构段
 - 写 prompt 时，目录结构尽量给"模块名 + 大致位置"而不是精确路径，让 subagent 自己 glob/grep 确认（节约维护成本）
 
+### 8. 评审稿"返回由 sidebar 提供"的盲区（R1 决策实操踩坑）
+
+**现象**（2026-05-06 v2 落地后用户实操）：v1 R1 评审稿决策"完全去掉 RunDetailView 的 48px main-head · 返回由 sidebar 提供"，落地后用户进入运行详情页发现根本回不去主列表 —— 左侧 sidebar 是全局账号视图（私信/投流/账号 + 账号列表），切换它只换数据范围，不会回到自动化策略主列表。用户卡死。
+
+**根因**：评审稿写"sidebar 提供返回"时，PM 与设计假设有一个能返回主列表的 sidebar 入口（类比 VS Code 那种"侧边栏 = 模块切换"），但实际 whale-flow 的 sidebar 是另一种语义（"全局账号上下文切换"）。两种语义混淆导致决策无法落地。
+
+**修复**：在 RunStatusBar 最左加「← 自动化」按钮（紧凑形态：ArrowLeft 13px + 文字 + 灰色 / hover 高亮），不破坏 R2 4 字段终端美学。
+
+**对策**：
+- 评审稿提"返回由 X 提供"类去除常规导航的决策时，PM 必须当场在 mockup 里画出"用户怎么 X"的具体路径，不能仅写"由 X 负责"
+- develop 模式 builder 落地这类决策时，做完顺手开客户端走一遍"返回路径"再 commit，不要只信 typecheck pass
+- 用户实操反馈"无法返回"是非常高价值的信号，立刻就修不要等下一轮迭代
+
+### 9. mock 状态用三 Map 比单一 Set 干净（archive/restore/hardDelete 三态）
+
+**现象**（2026-05-06 v2 IPC 落地）：v1 deleteStrategy 用单一 `localDeletedStrategyIds: Set` 维护"本地软删除"，简单直接。但 v2 引入 archive 后状态变三态：active / archived / hardDeleted，且 archive ↔ restore 可双向切换。如果硬塞进单 Set，逻辑会很乱（"已 deleted 的能否 restore？" 等边界情况）。
+
+**对策**：
+- archive 用 `localArchivedStrategies: Map<id, snapshot>`（保存归档时的快照，含 archivedAt）
+- restore 用 `localRestoredStrategyIds: Set`（覆盖 mock seeds 中原始 status='archived' 的项）
+- hardDelete 仍用 `localDeletedStrategyIds: Set`（永久过滤）
+- 提供 applyLocalStatus(list) 统一叠加，返回最终视图
+
+3 个数据结构语义清晰、互不干扰、`listStrategies` 和 `listArchivedStrategies` 都能复用同一函数。
+
+### 10. ParseStrategyModal mock 用 Promise resolver ref 同步 React 异步流
+
+**现象**（2026-05-06 v2 ParseStrategyModal）：解析 mock run 是个 for 循环 setTimeout 1.2s 推进每步，遇到 HITL 节点要"暂停等用户点 yes/no"。这个"等用户输入"的 Promise 怎么和 React state 协同？
+
+**对策**：用 `hitlResolverRef = useRef<((c: 'yes'|'no') => void) | null>` 模式：
+1. 运行到 HITL 步：`const choice = await new Promise((resolve) => { hitlResolverRef.current = resolve })`
+2. UI 渲染 yes/no 按钮：`onClick={() => hitlResolverRef.current?.('yes')}`
+3. 点击后 Promise resolve，for 循环继续推进
+
+这模式 v1 已经在 askUnknownTools 用过（resolve "strip"|"asis"|"cancel"），是 React 异步交互的标准 pattern。
+
 ### 7. Subagent 干研究 + 主会话动代码 = 性价比最高
 
 **现象**（2026-05-02 W0-W4 全程）：3 份大型文档（审查 308 行 + PRD 290 行 + plan 1680 行）由 general-purpose Sonnet subagent 写；5 批代码改动（W0-W4，涉及 6 个文件、净减 ~150 行）由主会话直接落地。typecheck 一次过、commit 干净、5 批全 push 成功。
