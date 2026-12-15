@@ -18,8 +18,8 @@
 
 ## 安装
 
-> [!WARNING]
-> `make link` 会先删除 `~/.claude/skills/` 下的同名目录（含全部内容）、文件或指向别处的链接，再创建符号链接。脚本不会询问或备份。
+> [!NOTE]
+> `make link` 会保留 `~/.claude/skills/` 下已有的同名文件、目录和链接。指向当前仓库对应目录的链接可以重复使用。
 
 先克隆仓库，查看 `skills/` 下的目录名。只想浏览源码可以停在这里。
 
@@ -28,11 +28,13 @@ git clone https://github.com/kakarrot-dev/Claude-Code-Skills.git ~/Developer/ski
 ls ~/Developer/skillsets/skills/
 ```
 
-对照 `~/.claude/skills/` 检查同名项，包括 `_shared` 和 `skill-creator`。先把需要保留的内容移到别处。确认所有同名项都可以替换后，再运行以下命令安装全部技能。
+把技能和共享工具目录 `_shared` 链接到 Claude Code。
 
 ```bash
 cd ~/Developer/skillsets && make link
 ```
+
+看到 `All skills linked successfully!` 就可以开始使用。遇到 `Conflict` 时，脚本会列出冲突路径，继续链接其他项，最后以非零状态退出。逐个核对这些路径，保留所需内容，解决冲突后重新运行 `make link`。
 
 ## 使用
 
@@ -48,7 +50,7 @@ cd ~/Developer/skillsets && make link
 
 | 命令 | 说明 |
 |------|------|
-| `make link` | 链接全部技能，[先检查同名目录的删除风险](#安装) |
+| `make link` | 链接技能和共享工具，[保留并报告同名冲突](#安装) |
 | `make new` | 脚手架创建新 skill |
 | `make validate` | 用 `jq` 检查 `skill.json`，并确认 `SKILL.md` 非空 |
 | `make test` | 目前只运行 `make validate` |
@@ -199,7 +201,7 @@ user-invocable: false
 - [ ] `SKILL.md` 存在且 frontmatter 合法
 - [ ] 子 skill 标记 `user-invocable: false`
 - [ ] `make validate` 通过
-- [ ] 已[检查同名项](#安装)，确认可以替换后再执行 `make link`
+- [ ] 已运行 `make link` 并[核对安装结果](#安装)，没有未解决的同名冲突
 - [ ] 在 Claude Code 中 `/skill-name` 能正常触发
 - [ ] 已更新本文档的 Skills 一览
 

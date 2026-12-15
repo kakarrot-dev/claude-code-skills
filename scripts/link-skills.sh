@@ -20,6 +20,7 @@ mkdir -p "${CLAUDE_SKILLS_DIR}"
 log "Linking skills from ${SKILLS_DIR} to ${CLAUDE_SKILLS_DIR}"
 
 # 遍历 skills 目录下的所有子目录
+conflicts=0
 for skill_path in "${SKILLS_DIR}"/*; do
     # 跳过非目录文件
     [[ ! -d "${skill_path}" ]] && continue
@@ -28,21 +29,25 @@ for skill_path in "${SKILLS_DIR}"/*; do
     target_link="${CLAUDE_SKILLS_DIR}/${skill_name}"
 
     # 如果符号链接已存在且指向正确位置，跳过
-    if [[ -L "${target_link}" ]] && [[ "$(readlink "${target_link}")" == "${skill_path}" ]]; then
+    if [[ -L "${target_link}" && "${target_link}" -ef "${skill_path}" ]]; then
         log "  ✓ ${skill_name} already linked correctly"
         continue
     fi
 
-    # 如果目标已存在但不是正确的符号链接，警告
+    # 保留用户文件和失效链接，继续安装其余项
     if [[ -e "${target_link}" ]] || [[ -L "${target_link}" ]]; then
-        log "  ⚠️  ${skill_name} exists, removing old link/file"
-        rm -rf "${target_link}"
+        printf '[link] Conflict, kept existing path: %s\n' "${target_link}" >&2
+        conflicts=$((conflicts + 1))
+        continue
     fi
 
     # 创建符号链接
-    ln -s "${skill_path}" "${target_link}"
+    ln -s "${skill_path}" "${CLAUDE_SKILLS_DIR}/"
     log "  ✓ ${skill_name} linked"
 done
 
+if (( conflicts > 0 )); then
+    err "Skipped ${conflicts} conflicting path(s). Review the paths above and rerun make link."
+fi
+
 log "🎉 All skills linked successfully!"
-log "📊 Total skills: $(find "${SKILLS_DIR}" -mindepth 1 -maxdepth 1 -type d | wc -l | xargs)"
