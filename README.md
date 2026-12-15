@@ -1,10 +1,13 @@
-# Skillsets
-
-> 个人 Claude Code Skills 开发与管理仓库。
+<div align="center">
+  <img src=".github/assets/logo.svg" alt="Skillsets 标志" width="88" height="88">
+  <h1>Skillsets</h1>
+  <p>个人 Claude Code Skills 开发与管理仓库。</p>
+  <a href="#安装"><img src="https://img.shields.io/badge/Claude_Code-Skills-2c6f75?style=flat-square" alt="安装 Claude Code Skills"></a>
+  <a href="#skills-一览"><img src="https://img.shields.io/badge/主技能-17-b7791f?style=flat-square" alt="17 个主技能"></a>
+  <a href="#关键子-skill-流水线"><img src="https://img.shields.io/badge/子技能-32-403d36?style=flat-square" alt="32 个子技能"></a>
+</div>
 
 收录了一组覆盖 AI 内容创作、知识库管理、产品开发、技术调研和文档生成等场景的 Claude Code Skills。仓库通过符号链接挂载到 `~/.claude/skills`，在 Claude Code 中通过 `/skill-name` 直接调用。
-
-**统计：** 17 个主 skill · 32 个子 skill
 
 ## 目录
 
