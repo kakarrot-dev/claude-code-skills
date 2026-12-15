@@ -18,13 +18,21 @@
 
 ## 安装
 
+> [!WARNING]
+> `make link` 会先删除 `~/.claude/skills/` 下的同名目录（含全部内容）、文件或指向别处的链接，再创建符号链接。脚本不会询问或备份。
+
+先克隆仓库，查看 `skills/` 下的目录名。只想浏览源码可以停在这里。
+
 ```bash
-git clone https://github.com/kakarrot0109/Claude-Code-Skills.git ~/Developer/skillsets
-cd ~/Developer/skillsets
-make link
+git clone https://github.com/kakarrot-dev/Claude-Code-Skills.git ~/Developer/skillsets
+ls ~/Developer/skillsets/skills/
 ```
 
-`make link` 会把 `skills/` 下的所有 skill 符号链接到 `~/.claude/skills/`，使其在 Claude Code 中可用。
+对照 `~/.claude/skills/` 检查同名项，包括 `_shared` 和 `skill-creator`。先把需要保留的内容移到别处。确认所有同名项都可以替换后，再运行以下命令安装全部技能。
+
+```bash
+cd ~/Developer/skillsets && make link
+```
 
 ## 使用
 
@@ -40,10 +48,10 @@ make link
 
 | 命令 | 说明 |
 |------|------|
-| `make link` | 符号链接 skills 到 `~/.claude/skills` |
+| `make link` | 链接全部技能，[先检查同名目录的删除风险](#安装) |
 | `make new` | 脚手架创建新 skill |
-| `make validate` | 校验 SKILL.md 格式与 frontmatter |
-| `make test` | 运行 skill 测试 |
+| `make validate` | 用 `jq` 检查 `skill.json`，并确认 `SKILL.md` 非空 |
+| `make test` | 目前只运行 `make validate` |
 | `make help` | 查看所有命令 |
 
 ## Skills 一览
@@ -163,7 +171,7 @@ user-invocable: false
 
 1. **设计** — 在 `docs/plans/YYYY-MM-DD-<skill-name>-design.md` 撰写设计文档
 2. **实现** — 编写 `SKILL.md`（以及子 skill、脚本、参考文档）
-3. **校验** — 运行 `make validate` 检查格式与 frontmatter
+3. **校验** — 运行 `make validate`，再手动核对 frontmatter
 4. **测试** — 在 Claude Code 中调用 `/skill-name` 验证触发
 5. **文档** — 更新本文档的 Skills 一览
 6. **发布** — 提交并推送
@@ -182,21 +190,17 @@ user-invocable: false
 
 ### CI
 
-GitHub Actions 在每次推送到 `main` 或创建 PR 时自动校验：
-
-- 每个 skill 都存在 `SKILL.md`
-- frontmatter 包含必需字段（`name`、`description`）
-- 子 skill 声明了 `user-invocable: false`
+改动 `skills/**` 并推送到 `main`、`feature/**` 或向 `main` 提交 PR 时，[GitHub Actions](.github/workflows/skill-test.yml) 会逐个检查 `skills/` 的一级子目录。每个目录需要非空的 `SKILL.md` 和包含 `name`、`description` 的 `skill.json`。子 skill 的 `user-invocable` 需要手动核对。
 
 ### 新增 / 重命名 / 删除 skill 的检查清单
 
 - [ ] `SKILL.md` 存在且 frontmatter 合法
 - [ ] 子 skill 标记 `user-invocable: false`
 - [ ] `make validate` 通过
-- [ ] 已重新执行 `make link`
+- [ ] 已[检查同名项](#安装)，确认可以替换后再执行 `make link`
 - [ ] 在 Claude Code 中 `/skill-name` 能正常触发
 - [ ] 已更新本文档的 Skills 一览
 
 ## License
 
-私有仓库，保留所有权利。
+保留所有权利。
