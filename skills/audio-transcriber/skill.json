@@ -1,0 +1,4 @@
+{
+  "name": "audio-transcriber",
+  "description": "使用 Whisper API 转录音频文件为文本，支持多语言和时间戳。当需要音频转文字、视频字幕提取、会议记录转录时使用。"
+}

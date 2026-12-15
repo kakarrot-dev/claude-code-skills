@@ -1,17 +1,13 @@
 ---
 name: image-generator
-description: 统一的 AI 图片生成接口，支持 Poe/Gemini/DALL-E 等多平台。当需要生成图片、批量生图、或调用图片 API 时使用。
+description: 通过 Poe API 生成单张或批量图片，支持图片提示词测试。当需要生成图片、批量生图或调用 Poe 图片生成接口时使用。
 ---
 
 # AI 图片生成器
 
 ## 概述
 
-统一的 AI 图片生成接口，支持多平台。
-
-**支持平台**：
-- Poe API (nano-banana-pro)
-- 未来可扩展：Gemini, DALL-E
+使用 Poe API 生成图片，默认模型为 `nano-banana-pro`。Gemini 和 DALL-E 暂未接入。
 
 ---
 

@@ -23,19 +23,24 @@
 ## 二、格式校验
 
 ### 2.1 使用 make validate
-```bash
-# 校验所有 skills
-make validate
 
-# 校验单个 skill
-python scripts/validate_skills.py skills/skill-name
+在仓库根目录运行，需要 Bash、Make 和 `jq`。GitHub Actions 也使用这条命令。
+
+```bash
+make validate
+```
+
+只校验单个技能时，传入它的目录。例如检查 `ai-paper-scout`。
+
+```bash
+./scripts/validate-skill.sh skills/ai-paper-scout
 ```
 
 ### 2.2 校验内容
-- frontmatter 格式正确
-- 必需字段存在（name, description）
-- YAML 语法正确
-- 文件编码为 UTF-8
+
+`make validate` 检查 `skills/` 下的一级技能目录，跳过共享工具库 `_shared/`。每个技能需要非空的 `SKILL.md`，以及格式正确、含 `name` 和 `description` 的 `skill.json`。全部通过时会显示 `All skills validated successfully!`。
+
+另行核对 `SKILL.md` 的 UTF-8 编码和 YAML frontmatter。检查 `name` 是否与目录名一致，`description` 是否准确说明用途和触发条件。子技能还需核对 `user-invocable: false`。
 
 ---
 

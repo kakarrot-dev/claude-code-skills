@@ -1,0 +1,4 @@
+{
+  "name": "ai-paper-scout",
+  "description": "分析项目技术栈和架构，从 arXiv/Papers with Code/Hugging Face/Semantic Scholar 搜索 AI 前沿论文（获取完整内容），生成结合项目的落地指导方案。当用户提到「找 AI 论文」「前沿技术」「论文调研」「技术选型」「AI 落地」或提供仓库地址要求技术升级时使用。"
+}

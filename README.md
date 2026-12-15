@@ -62,7 +62,7 @@ cd ~/Developer/skillsets && make link
 |-------|------|
 | `image-prompt-generator` | 为 Gemini Image / Flux / Midjourney 生成摄影级提示词，支持多参考图分析 |
 | `video-prompt-generator` | 为 Kling / Seedance / Veo / Sora 生成电影级视频提示词 |
-| `image-generator` | 统一的图片生成接口，支持 Poe / Gemini / DALL-E |
+| `image-generator` | 通过 Poe API 生成单张或批量图片，测试图片提示词 |
 | `style-dna-builder` | 批量分析参考图、聚类去重，提取可复用的视觉基因 |
 | `xiaohongshu-replicator` | 小红书笔记全流程生成：选题、文案、生图、审核、封面 |
 
@@ -190,7 +190,9 @@ user-invocable: false
 
 ### CI
 
-改动 `skills/**` 并推送到 `main`、`feature/**` 或向 `main` 提交 PR 时，[GitHub Actions](.github/workflows/skill-test.yml) 会逐个检查 `skills/` 的一级子目录。每个目录需要非空的 `SKILL.md` 和包含 `name`、`description` 的 `skill.json`。子 skill 的 `user-invocable` 需要手动核对。
+改动 `skills/**`、`Makefile`、`scripts/validate-skill.sh` 或[校验工作流](.github/workflows/skill-test.yml)时，推送到 `main`、`feature/**` 或向 `main` 提交 PR 会触发 `make validate`。
+
+本地和 CI 都检查 `skills/` 下的一级技能目录，跳过共享工具库 `_shared/`。每个主技能需要非空的 `SKILL.md` 和包含 `name`、`description` 的 `skill.json`。子技能的 `user-invocable` 需要[手动核对](docs/standards/testing-guide.md#22-校验内容)。
 
 ### 新增 / 重命名 / 删除 skill 的检查清单
 

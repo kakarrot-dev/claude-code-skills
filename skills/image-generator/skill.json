@@ -1,0 +1,4 @@
+{
+  "name": "image-generator",
+  "description": "通过 Poe API 生成单张或批量图片，支持图片提示词测试。当需要生成图片、批量生图或调用 Poe 图片生成接口时使用。"
+}

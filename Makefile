@@ -15,7 +15,8 @@ link: ## 创建符号链接到 ~/.claude/skills
 validate: ## 校验所有 skills 格式
 	@echo "🔍 Validating all skills..."
 	@errors=0; \
-	for skill in $(SKILLS_DIR)/*/; do \
+	for skill in "$(SKILLS_DIR)"/*/; do \
+		[[ "$$skill" == "$(SKILLS_DIR)/_shared/" ]] && continue; \
 		./scripts/validate-skill.sh "$$skill" || errors=$$((errors + 1)); \
 	done; \
 	if [ $$errors -eq 0 ]; then \
