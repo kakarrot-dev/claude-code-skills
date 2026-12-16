@@ -1,13 +1,13 @@
 <div align="center">
-  <img src=".github/assets/logo.svg" alt="Skillsets 标志" width="88" height="88">
-  <h1>Skillsets</h1>
-  <p>个人 Claude Code Skills 开发与管理仓库。</p>
+  <img src=".github/assets/logo.svg" alt="Claude Code Skills 标志" width="88" height="88">
+  <h1>Claude Code Skills</h1>
+  <p>在 Claude Code 里调用个人技能，完成内容创作、知识整理、产品开发和技术调研。</p>
   <a href="#安装"><img src="https://img.shields.io/badge/Claude_Code-Skills-2c6f75?style=flat-square" alt="安装 Claude Code Skills"></a>
   <a href="#skills-一览"><img src="https://img.shields.io/badge/主技能-17-b7791f?style=flat-square" alt="17 个主技能"></a>
   <a href="#关键子-skill-流水线"><img src="https://img.shields.io/badge/子技能-32-403d36?style=flat-square" alt="32 个子技能"></a>
 </div>
 
-收录了一组覆盖 AI 内容创作、知识库管理、产品开发、技术调研和文档生成等场景的 Claude Code Skills。仓库通过符号链接挂载到 `~/.claude/skills`，在 Claude Code 中通过 `/skill-name` 直接调用。
+从 [Skills 一览](#skills-一览) 选一个任务。按[安装说明](#安装)将技能链接到 `~/.claude/skills` 后，在 Claude Code 中输入 `/pm` 即可启动产品工作流。
 
 ## 目录
 
@@ -27,14 +27,14 @@
 先克隆仓库，查看 `skills/` 下的目录名。只想浏览源码可以停在这里。
 
 ```bash
-git clone https://github.com/kakarrot-dev/Claude-Code-Skills.git ~/Developer/skillsets
-ls ~/Developer/skillsets/skills/
+git clone https://github.com/kakarrot-dev/claude-code-skills.git ~/Developer/claude-code-skills
+ls ~/Developer/claude-code-skills/skills/
 ```
 
 把技能和共享工具目录 `_shared` 链接到 Claude Code。
 
 ```bash
-cd ~/Developer/skillsets && make link
+cd ~/Developer/claude-code-skills && make link
 ```
 
 看到 `All skills linked successfully!` 就可以开始使用。遇到 `Conflict` 时，脚本会列出冲突路径，继续链接其他项，最后以非零状态退出。逐个核对这些路径，保留所需内容，解决冲突后重新运行 `make link`。
@@ -110,7 +110,7 @@ cd ~/Developer/skillsets && make link
 ## 仓库结构
 
 ```
-skillsets/
+claude-code-skills/
 ├── skills/              # Skill 源代码
 │   ├── _shared/         # 共享工具与参考资料
 │   └── <skill-name>/    # 每个 skill 一个目录

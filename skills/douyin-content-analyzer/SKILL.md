@@ -214,7 +214,7 @@ output:
 **修复：**
 ```bash
 # 确保在技能目录中
-cd /Users/kakarrot/Developer/skillsets/skills/douyin-content-analyzer/
+cd ~/Developer/claude-code-skills/skills/douyin-content-analyzer/
 python3 simple_analyze.py ./video.mp4
 ```
 
@@ -285,7 +285,7 @@ python3 simple_analyze.py video2.mp4
 ### 示例1：单视频分析
 
 ```bash
-cd /Users/kakarrot/Developer/skillsets/skills/douyin-content-analyzer/
+cd ~/Developer/claude-code-skills/skills/douyin-content-analyzer/
 
 # 基础用法
 python3 simple_analyze.py "/path/to/video.mp4"

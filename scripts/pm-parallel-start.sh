@@ -5,6 +5,7 @@
 
 REQUIREMENT=$1
 ROLES=${2:-all}
+REPO_ROOT=$(cd "$(dirname "$0")/.." && pwd) || exit 1
 
 if [ -z "$REQUIREMENT" ]; then
   echo "❌ 请提供需求描述"
@@ -39,7 +40,15 @@ start_role() {
 
   echo "启动 $emoji $role_name..."
 
-  osascript -e "tell application \"Terminal\" to do script \"cd /Users/kakarrot/Developer/skillsets && echo '━━━━━━━━━━━━━━━━━━━━━━━━━━━━' && echo '$emoji $role_name' && echo '📋 需求: $REQUIREMENT' && echo '📁 输出: $OUTPUT_DIR/${role}.log' && echo '━━━━━━━━━━━━━━━━━━━━━━━━━━━━' && echo '' && claude code /pm:$role > $OUTPUT_DIR/${role}.log 2>&1\""
+  local command
+  printf -v command 'cd %q && echo %q && echo %q && echo %q && echo %q && echo %q && echo && claude code /pm:%q > %q 2>&1' \
+    "$REPO_ROOT" "━━━━━━━━━━━━━━━━━━━━━━━━━━━━" "$emoji $role_name" "📋 需求: $REQUIREMENT" \
+    "📁 输出: $OUTPUT_DIR/$role.log" "━━━━━━━━━━━━━━━━━━━━━━━━━━━━" "$role" "$OUTPUT_DIR/$role.log"
+  osascript - "$command" <<'APPLESCRIPT' || exit 1
+on run argv
+  tell application "Terminal" to do script (item 1 of argv)
+end run
+APPLESCRIPT
 
   echo "   ✅ 终端已打开"
   echo "   📄 日志: $OUTPUT_DIR/${role}.log"
@@ -83,7 +92,7 @@ echo "   tail -f $OUTPUT_DIR/designer.log"
 echo "   tail -f $OUTPUT_DIR/developer.log"
 echo ""
 echo "2️⃣  查看所有任务状态:"
-echo "   /Users/kakarrot/Developer/skillsets/scripts/pm-collect-results.sh $OUTPUT_DIR"
+printf '   %q %q\n' "$REPO_ROOT/scripts/pm-collect-results.sh" "$OUTPUT_DIR"
 echo ""
 echo "3️⃣  使用 tmux 分屏监控:"
 echo "   tmux new-session -s pm-monitor"

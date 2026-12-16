@@ -138,7 +138,7 @@ Claude 会自动：
 ### 方式 2：直接使用脚本
 
 ```bash
-cd ~/Developer/skillsets/skills/video-knowledge-extractor/
+cd ~/Developer/claude-code-skills/skills/obsidian-knowledge-writer/
 
 # 基础用法
 python3 scripts/analyze_video.py "/path/to/video.mp4"

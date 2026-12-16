@@ -14,7 +14,7 @@ user-invocable: false
 
 截图脚本: `skills/demo-doc-generator/capture/scripts/capture.py`
 
-**`{skill_dir}` 获取方式：** 此 SKILL.md 文件所在目录的上一级，即 `skills/demo-doc-generator`。Claude 在执行时，根据此 SKILL.md 的实际加载路径推导。例如，如果 SKILL.md 位于 `/Users/xxx/Developer/skillsets/skills/demo-doc-generator/capture/SKILL.md`，则 `{skill_dir}` = `/Users/xxx/Developer/skillsets/skills/demo-doc-generator`。
+**`{skill_dir}` 获取方式：** 此 SKILL.md 文件所在目录的上一级，即 `skills/demo-doc-generator`。Claude 在执行时，根据此 SKILL.md 的实际加载路径推导。例如，如果 SKILL.md 位于 `~/Developer/claude-code-skills/skills/demo-doc-generator/capture/SKILL.md`，则 `{skill_dir}` = `~/Developer/claude-code-skills/skills/demo-doc-generator`。
 
 **`{project_dir}` 获取方式：** 用户当前工作目录（即 Claude Code 的 cwd）。
 

@@ -247,4 +247,4 @@ complex-skill/
 
 **参考资料**：
 - 官方 skill-creator: `skills/skill-creator/SKILL.md`
-- 重构计划: `docs/plans/2026-03-27-skillsets-refactoring-plan.md`
+- [Claude Code Skills 仓库结构](../../README.md#仓库结构)

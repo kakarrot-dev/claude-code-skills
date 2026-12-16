@@ -1,4 +1,4 @@
-# Skillsets
+# Claude Code Skills
 
 Claude Code Skills 开发和管理仓库。通过符号链接到 `~/.claude/skills` 使用。
 

@@ -704,14 +704,14 @@ grep -n "review\|截图\|shared/" README.md | head -20
 - [ ] **Step 3: 运行 make link**
 
 ```bash
-cd /Users/kk/Development/skillsets && make link
+cd ~/Developer/claude-code-skills && make link
 ```
 预期：所有 skill 符号链接成功，包含 `pm`。
 
 - [ ] **Step 4: 运行 make validate**
 
 ```bash
-cd /Users/kk/Development/skillsets && make validate
+cd ~/Developer/claude-code-skills && make validate
 ```
 预期：`✅ All skills validated successfully!`
 
@@ -755,7 +755,7 @@ npm run dev:client
 
 ```bash
 cd /Users/kk/Development/whale-flow
-bash /Users/kk/Development/skillsets/skills/pm/shared/screenshot/capture.sh test-capture
+bash ~/Developer/claude-code-skills/skills/pm/shared/screenshot/capture.sh test-capture
 ```
 
 预期行为：
@@ -776,7 +776,7 @@ ls /Users/kk/Development/whale-flow/docs/pm/assets/$(date +%Y-%m-%d)-test-captur
 - [ ] **Step 5: 实测 --delay 延时截图**
 
 ```bash
-bash /Users/kk/Development/skillsets/skills/pm/shared/screenshot/capture.sh test-capture --delay 5
+bash ~/Developer/claude-code-skills/skills/pm/shared/screenshot/capture.sh test-capture --delay 5
 ```
 
 操作：
@@ -812,17 +812,17 @@ rmdir /Users/kk/Development/whale-flow/docs/pm 2>/dev/null || true
 
 ## Task 8: 最终验收
 
-- [ ] **Step 1: 检查 skillsets 工作区干净**
+- [ ] **Step 1: 检查 claude-code-skills 工作区干净**
 
 ```bash
-cd /Users/kk/Development/skillsets && git status
+cd ~/Developer/claude-code-skills && git status
 ```
 预期：whale-flow memory 的修改还在（与本次无关），其他都已 commit。
 
 - [ ] **Step 2: 查看本次所有 commit**
 
 ```bash
-cd /Users/kk/Development/skillsets && git log --oneline main ^origin/main
+cd ~/Developer/claude-code-skills && git log --oneline main ^origin/main
 ```
 预期：5-7 条 commit（spec + 5-6 个实施 commit）。
 
